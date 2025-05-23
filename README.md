@@ -1,5 +1,10 @@
 # CSCI-3130-group-12-summer
 
+## Inter Project Notes
+
+### AGP version
+To ensure this project can be worked on from everyone's editor, the AGP version is "8.9.2".
+It is ok to sync your editor to be able to work this however, **DO NOT Update the AGP version** if asked (by android studio).
 
 
 ## Getting started
