@@ -1,21 +1,32 @@
 package com.example.quickcash3130;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
-import java.util.regex.Matcher;
+import java.util.Objects;
 import java.util.regex.Pattern;
 
 public class Registration extends AppCompatActivity {
@@ -28,7 +39,10 @@ public class Registration extends AppCompatActivity {
     EditText passwordField;
     EditText confirmPasswordField;
     Button signUpButton;
+    RadioButton employerRadioButton;
+    RadioButton employeeRadioButton;
 
+    final String TAG = "REGISTRATION";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,18 +65,56 @@ public class Registration extends AppCompatActivity {
         passwordField = findViewById(R.id.registrationPasswordInputField);
         confirmPasswordField = findViewById(R.id.registrationConfirmPasswordInputField);
         signUpButton = findViewById(R.id.registrationSubmitBtn);
+        employerRadioButton = findViewById(R.id.employerRadioBtn);
+        employeeRadioButton = findViewById(R.id.employeeRadioButton);
 
         // Handle signup form
         signUpButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                userSignUp();
+                attemptSignUp();
             }
         });
     }
 
-    private void userSignUp(){
+    private void attemptSignUp(){
+        String email = emailField.getText().toString().trim();
+        String password = passwordField.getText().toString().trim();
+
         checkInputFieldsValidity();
+        fAuth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        // If Registration Process Was Successful
+                        if (task.isSuccessful()) {
+                            Log.d(TAG, "[Success] New User w/ Email Created");
+                            Toast.makeText(Registration.this,"Account Created Successfully.", Toast.LENGTH_SHORT).show();
+                            FirebaseUser user = fAuth.getCurrentUser();
+                            if (user != null) {
+                                // Create User Metadata in Firebase Realtime Database
+                                createUserMetadata(user);
+                                // Navigate to Main Activity
+                                startActivity(new Intent(Registration.this, MainActivity.class));
+                                // Finish Registration Activity
+                                finish();
+                            } else {
+                                Log.d(TAG, "[Fail] User w/ email failed to be created.");
+                                Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
+                            }
+                        } else {
+                            Exception e = task.getException();
+                            if (e instanceof FirebaseAuthUserCollisionException) {
+                                Toast.makeText(Registration.this,"Email already registered.", Toast.LENGTH_SHORT).show();
+                                emailField.requestFocus();
+                            } else {
+                                // If Registration Process Failed
+                                Log.d(TAG, "[Fail] User w/ email failed to be created.", task.getException());
+                                Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }
+                });
     }
 
     private void checkInputFieldsValidity() {
@@ -71,22 +123,20 @@ public class Registration extends AppCompatActivity {
         String password = passwordField.getText().toString();
         String confirmPassword = confirmPasswordField.getText().toString();
 
-        String username_result = isValidUsername(username);
-        if (username_result != null) {
-            usernameField.setError(username_result);
+        if (!isValidUsername(username)) {
+            usernameField.setError("Min 4 chars, Max 10, no special characters allowed.");
         };
-        String email_result = isValidEmail(email);
-        if (email_result != null) {
-            emailField.setError(email_result);
+        if (!isValidEmail(email)) {
+            emailField.setError("Invalid Email");
         }
         if (!isValidPassword(password)) {
             passwordField.setError(
                     "Password must meet the following requirements:" +
-                    "\n• Be at least 8 characters long " +
-                    "\n• Include at least one lowercase letter" +
-                    "\n• Include at least one uppercase letter" +
-                    "\n• Include at least one digit (0-9)" +
-                    "\n• Include at least one special character (e.g., @, $, !, %, *, ?, &)"
+                            "\n• Be at least 8 characters long " +
+                            "\n• Include at least one lowercase letter" +
+                            "\n• Include at least one uppercase letter" +
+                            "\n• Include at least one digit (0-9)" +
+                            "\n• Include at least one special character (e.g., @, $, !, %, *, ?, &)"
             );
         }
         if (!isPasswordMatching(password, confirmPassword)) {
@@ -94,80 +144,63 @@ public class Registration extends AppCompatActivity {
         }
     }
 
-    /**
-     * Checks if the passed string is a valid email.
-     * Returns either a null or a string.
-     * If the result of this function <b>ISN'T NULL</b> then the passed value isn't valid.
-     * @param   email The email being validated.
-     * @return        Either null (which is good) or a string representing the error message.
-     * @see RegistrationUnitTests#test_email_validation
-     * @noinspection JavadocReference
-     */
-    public static String isValidEmail(String email) {
+    private boolean isValidEmail(String email) {
         String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$";
         Pattern pattern = Pattern.compile(emailRegex);
-        if (!pattern.matcher(email).matches()) {
-            return "Invalid Email!";
-        }
-        return null;
+        return pattern.matcher(email).matches();
     }
 
-    /**
-     * Checks if the passed string is a valid username.
-     * Returns either a null or a string.
-     * If the result of this function <b>ISN'T NULL</b> then the passed value isn't valid.
-     * @param   username The email being validated.
-     * @return           Either null (which is good) or a string representing the error message.
-     * @see RegistrationUnitTests#test_username_validation()
-     * @noinspection JavadocReference
-     */
-    public static String isValidUsername(String username) {
+    private boolean isValidUsername(String username) {
         String specialChars = "!@#$%^&*()_+-=[]{};':\",./<>?";
 
         if (username.isBlank()) {
-            return "Username can't be empty!";
+            return false;
         }
 
         // Checking for length requirements
-        if (username.length() < 4 || username.length() > 10) {
-            return String.format(
-                "Invalid length of Username (%s characters). Username must be between 4-10 characters.",
-                username.length()
-            );
+        if (username.length() < 4 || username.length() > 20) {
+            return false;
         }
 
         // Checking for Special Characters
         for (int i = 0; i < username.length(); i++) {
             char currentChar = username.charAt(i);
             if (specialChars.contains(String.valueOf(currentChar))){
-                return String.format(
-                    "Usernames can't contain special character (special character: '%s').",
-                    currentChar
-                );
+                return false;
             }
         }
-        return null;
+
+        return true;
     }
 
-    /**
-     * Checks if the passed string is a valid username.
-     * @param   password The email being validated.
-     * @return           Returns true if the password is valid, false otherwise.
-     * @see RegistrationUnitTests#test_password_validation()
-     * @noinspection JavadocReference
-     */
-    public static boolean isValidPassword(String password) {
+    private boolean isValidPassword(String password) {
         String passwordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$";
         Pattern pattern = Pattern.compile(passwordRegex);
         return pattern.matcher(password).matches();
     }
 
     private boolean isPasswordMatching(String password, String confirmPassword) {
-        // Some thought should be put into maybe hashing the passwords with some hashing library.
-        // One of the better password hashing methods to use (a personal preference) is argon2.
-        // [External Dependency](https://mvnrepository.com/artifact/de.mkammerer/argon2-jvm/2.1).
-        // [Implementation](https://www.baeldung.com/java-argon2-hashing).
-        // Though note that the implementation uses a different library than the one provided.
         return password.equals(confirmPassword);
+    }
+
+    private void createUserMetadata(FirebaseUser user) {
+        String userId = user.getUid();
+        String username = usernameField.getText().toString().trim();
+        String email = emailField.getText().toString().trim();
+
+        String role;
+        // Get the selected role
+        if (employerRadioButton.isChecked()) {
+            role = String.valueOf(Roles.EMPLOYER);
+        } else if (employeeRadioButton.isChecked()) {
+            role = String.valueOf(Roles.EMPLOYEE);
+        } else {
+            role = String.valueOf(Roles.EMPLOYEE);
+        }
+
+        User newUser = new User(userId, username, email, role);
+        DatabaseReference usersRef = db.getReference("users");
+        usersRef.child(userId).setValue(newUser);
+
     }
 }
