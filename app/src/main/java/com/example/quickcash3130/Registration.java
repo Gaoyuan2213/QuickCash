@@ -215,11 +215,28 @@ public class Registration extends AppCompatActivity {
     }
 
     private boolean isPasswordMatching(String password, String confirmPassword) {
-        // Some thought should be put into maybe hashing the passwords with some hashing library.
-        // One of the better password hashing methods to use (a personal preference) is argon2.
-        // [External Dependency](https://mvnrepository.com/artifact/de.mkammerer/argon2-jvm/2.1).
-        // [Implementation](https://www.baeldung.com/java-argon2-hashing).
-        // Though note that the implementation uses a different library than the one provided.
         return password.equals(confirmPassword);
     }
+
+    private void createUserMetadata(FirebaseUser user) {
+        String userId = user.getUid();
+        String username = usernameField.getText().toString().trim();
+        String email = emailField.getText().toString().trim();
+
+        String role;
+        // Get the selected role
+        if (employerRadioButton.isChecked()) {
+            role = String.valueOf(Roles.EMPLOYER);
+        } else if (employeeRadioButton.isChecked()) {
+            role = String.valueOf(Roles.EMPLOYEE);
+        } else {
+            role = String.valueOf(Roles.EMPLOYEE);
+        }
+
+        User newUser = new User(userId, username, email, role);
+        DatabaseReference usersRef = db.getReference("users");
+        usersRef.child(userId).setValue(newUser);
+
+    }
+
 }
