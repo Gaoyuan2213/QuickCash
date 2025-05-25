@@ -1,21 +1,32 @@
 package com.example.quickcash3130;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
-import java.util.regex.Matcher;
+import java.util.Objects;
 import java.util.regex.Pattern;
 
 public class Registration extends AppCompatActivity {
@@ -28,7 +39,10 @@ public class Registration extends AppCompatActivity {
     EditText passwordField;
     EditText confirmPasswordField;
     Button signUpButton;
+    RadioButton employerRadioButton;
+    RadioButton employeeRadioButton;
 
+    final String TAG = "REGISTRATION";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,18 +65,56 @@ public class Registration extends AppCompatActivity {
         passwordField = findViewById(R.id.registrationPasswordInputField);
         confirmPasswordField = findViewById(R.id.registrationConfirmPasswordInputField);
         signUpButton = findViewById(R.id.registrationSubmitBtn);
+        employerRadioButton = findViewById(R.id.employerRadioBtn);
+        employeeRadioButton = findViewById(R.id.employeeRadioButton);
 
         // Handle signup form
         signUpButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                userSignUp();
+                attemptSignUp();
             }
         });
     }
 
-    private void userSignUp(){
+    private void attemptSignUp(){
+        String email = emailField.getText().toString().trim();
+        String password = passwordField.getText().toString().trim();
+
         checkInputFieldsValidity();
+        fAuth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        // If Registration Process Was Successful
+                        if (task.isSuccessful()) {
+                            Log.d(TAG, "[Success] New User w/ Email Created");
+                            Toast.makeText(Registration.this,"Account Created Successfully.", Toast.LENGTH_SHORT).show();
+                            FirebaseUser user = fAuth.getCurrentUser();
+                            if (user != null) {
+                                // Create User Metadata in Firebase Realtime Database
+                                createUserMetadata(user);
+                                // Navigate to Main Activity
+                                startActivity(new Intent(Registration.this, MainActivity.class));
+                                // Finish Registration Activity
+                                finish();
+                            } else {
+                                Log.d(TAG, "[Fail] User w/ email failed to be created.");
+                                Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
+                            }
+                        } else {
+                            Exception e = task.getException();
+                            if (e instanceof FirebaseAuthUserCollisionException) {
+                                Toast.makeText(Registration.this,"Email already registered.", Toast.LENGTH_SHORT).show();
+                                emailField.requestFocus();
+                            } else {
+                                // If Registration Process Failed
+                                Log.d(TAG, "[Fail] User w/ email failed to be created.", task.getException());
+                                Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }
+                });
     }
 
     private void checkInputFieldsValidity() {
