@@ -81,7 +81,10 @@ public class Registration extends AppCompatActivity {
         String email = emailField.getText().toString().trim();
         String password = passwordField.getText().toString().trim();
 
-        checkInputFieldsValidity();
+        if (!checkInputFieldsValidity()) {
+            return;
+        }
+
         fAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
                     @Override
@@ -117,17 +120,20 @@ public class Registration extends AppCompatActivity {
                 });
     }
 
-    private void checkInputFieldsValidity() {
-        String username = usernameField.getText().toString();
-        String email = emailField.getText().toString();
-        String password = passwordField.getText().toString();
-        String confirmPassword = confirmPasswordField.getText().toString();
+    private boolean checkInputFieldsValidity() {
+        String username = usernameField.getText().toString().trim();
+        String email = emailField.getText().toString().trim();
+        String password = passwordField.getText().toString().trim();
+        String confirmPassword = confirmPasswordField.getText().toString().trim();
+        boolean isValid = true;
 
         if (!isValidUsername(username)) {
             usernameField.setError("Min 4 chars, Max 10, no special characters allowed.");
+            isValid = false;
         };
         if (!isValidEmail(email)) {
             emailField.setError("Invalid Email");
+            isValid = false;
         }
         if (!isValidPassword(password)) {
             passwordField.setError(
@@ -138,10 +144,13 @@ public class Registration extends AppCompatActivity {
                             "\n• Include at least one digit (0-9)" +
                             "\n• Include at least one special character (e.g., @, $, !, %, *, ?, &)"
             );
+            isValid = false;
         }
         if (!isPasswordMatching(password, confirmPassword)) {
             confirmPasswordField.setError("Passwords must match.");
+            isValid = false;
         }
+        return isValid;
     }
 
     private boolean isValidEmail(String email) {
