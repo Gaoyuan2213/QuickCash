@@ -1,6 +1,5 @@
 package com.example.quickcash3130;
 
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -26,7 +25,6 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
-import java.util.Objects;
 import java.util.regex.Pattern;
 
 public class Registration extends AppCompatActivity {
@@ -61,7 +59,7 @@ public class Registration extends AppCompatActivity {
 
         // Fields References
         usernameField = findViewById(R.id.registrationUsernameInputField);
-        emailField = findViewById(R.id.registrationEmailInputFieldField);
+        emailField = findViewById(R.id.editTextTextPassword2);
         passwordField = findViewById(R.id.registrationPasswordInputField);
         confirmPasswordField = findViewById(R.id.registrationConfirmPasswordInputField);
         signUpButton = findViewById(R.id.registrationSubmitBtn);
@@ -127,22 +125,22 @@ public class Registration extends AppCompatActivity {
         String confirmPassword = confirmPasswordField.getText().toString().trim();
         boolean isValid = true;
 
-        if (!isValidUsername(username)) {
-            usernameField.setError("Min 4 chars, Max 10, no special characters allowed.");
-            isValid = false;
+        String username_result = isValidUsername(username);
+        if (username_result != null) {
+            usernameField.setError(username_result);
         };
-        if (!isValidEmail(email)) {
-            emailField.setError("Invalid Email");
-            isValid = false;
+        String email_result = isValidEmail(email);
+        if (email_result != null) {
+            emailField.setError(email_result);
         }
         if (!isValidPassword(password)) {
             passwordField.setError(
                     "Password must meet the following requirements:" +
-                            "\n• Be at least 8 characters long " +
-                            "\n• Include at least one lowercase letter" +
-                            "\n• Include at least one uppercase letter" +
-                            "\n• Include at least one digit (0-9)" +
-                            "\n• Include at least one special character (e.g., @, $, !, %, *, ?, &)"
+                    "\n• Be at least 8 characters long " +
+                    "\n• Include at least one lowercase letter" +
+                    "\n• Include at least one uppercase letter" +
+                    "\n• Include at least one digit (0-9)" +
+                    "\n• Include at least one special character (e.g., @, $, !, %, *, ?, &)"
             );
             isValid = false;
         }
@@ -153,36 +151,69 @@ public class Registration extends AppCompatActivity {
         return isValid;
     }
 
-    private boolean isValidEmail(String email) {
+    /**
+     * Checks if the passed string is a valid email.
+     * Returns either a null or a string.
+     * If the result of this function <b>ISN'T NULL</b> then the passed value isn't valid.
+     * @param   email The email being validated.
+     * @return        Either null (which is good) or a string representing the error message.
+     * @see RegistrationUnitTests#test_email_validation
+     * @noinspection JavadocReference
+     */
+    public static String isValidEmail(String email) {
         String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$";
         Pattern pattern = Pattern.compile(emailRegex);
-        return pattern.matcher(email).matches();
+        if (!pattern.matcher(email).matches()) {
+            return "Invalid Email!";
+        }
+        return null;
     }
 
-    private boolean isValidUsername(String username) {
+    /**
+     * Checks if the passed string is a valid username.
+     * Returns either a null or a string.
+     * If the result of this function <b>ISN'T NULL</b> then the passed value isn't valid.
+     * @param   username The email being validated.
+     * @return           Either null (which is good) or a string representing the error message.
+     * @see RegistrationUnitTests#test_username_validation()
+     * @noinspection JavadocReference
+     */
+    public static String isValidUsername(String username) {
         String specialChars = "!@#$%^&*()_+-=[]{};':\",./<>?";
 
         if (username.isBlank()) {
-            return false;
+            return "Username can't be empty!";
         }
 
         // Checking for length requirements
-        if (username.length() < 4 || username.length() > 20) {
-            return false;
+        if (username.length() < 4 || username.length() > 10) {
+            return String.format(
+                "Invalid length of Username (%s characters). Username must be between 4-10 characters.",
+                username.length()
+            );
         }
 
         // Checking for Special Characters
         for (int i = 0; i < username.length(); i++) {
             char currentChar = username.charAt(i);
             if (specialChars.contains(String.valueOf(currentChar))){
-                return false;
+                return String.format(
+                    "Usernames can't contain special character (special character: '%s').",
+                    currentChar
+                );
             }
         }
-
-        return true;
+        return null;
     }
 
-    private boolean isValidPassword(String password) {
+    /**
+     * Checks if the passed string is a valid username.
+     * @param   password The email being validated.
+     * @return           Returns true if the password is valid, false otherwise.
+     * @see RegistrationUnitTests#test_password_validation()
+     * @noinspection JavadocReference
+     */
+    public static boolean isValidPassword(String password) {
         String passwordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$";
         Pattern pattern = Pattern.compile(passwordRegex);
         return pattern.matcher(password).matches();
@@ -212,4 +243,5 @@ public class Registration extends AppCompatActivity {
         usersRef.child(userId).setValue(newUser);
 
     }
+
 }
