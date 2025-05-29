@@ -48,7 +48,7 @@ public class SettingsUITest {
     public void logoutRedirectTest() {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withId(R.id.settingsBtn)).perform(click());
-        Espresso.onView(withId(R.id.logoutConfirmation)).perform(click());
+        Espresso.onView(withId(R.id.logoutConfirmBtn)).perform(click());
         UiObject label = device.findObject(new UiSelector().textContains("Log in"));
         assertTrue("Failed to redirect to login page after logout", label.exists());
     }
@@ -57,7 +57,7 @@ public class SettingsUITest {
     public void logoutToastTest() {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withId(R.id.settingsBtn)).perform(click());
-        Espresso.onView(withId(R.id.logoutConfirmation)).perform(click());
+        Espresso.onView(withId(R.id.logoutConfirmBtn)).perform(click());
         UiObject label = device.findObject(new UiSelector().textContains("Log out successful"));
         assertTrue("Failed to show toast after logout", label.exists());
     }

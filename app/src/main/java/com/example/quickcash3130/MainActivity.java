@@ -2,6 +2,7 @@ package com.example.quickcash3130;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -30,6 +31,14 @@ public class MainActivity extends AppCompatActivity {
 
         handleNavigateToRegister();
         handleValidLoginInputs();
+
+        findViewById(R.id.settingsBtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), SettingsActivity.class);
+                startActivity(intent);
+            }
+        });
 
     }
     private void handleNavigateToRegister() {
