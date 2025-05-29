@@ -1,6 +1,5 @@
 package com.example.quickcash3130;
 
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -26,7 +25,6 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
-import java.util.Objects;
 import java.util.regex.Pattern;
 
 public class Registration extends AppCompatActivity {
@@ -61,7 +59,7 @@ public class Registration extends AppCompatActivity {
 
         // Fields References
         usernameField = findViewById(R.id.registrationUsernameInputField);
-        emailField = findViewById(R.id.registrationEmailInputFieldField);
+        emailField = findViewById(R.id.editTextTextPassword2);
         passwordField = findViewById(R.id.registrationPasswordInputField);
         confirmPasswordField = findViewById(R.id.registrationConfirmPasswordInputField);
         signUpButton = findViewById(R.id.registrationSubmitBtn);
