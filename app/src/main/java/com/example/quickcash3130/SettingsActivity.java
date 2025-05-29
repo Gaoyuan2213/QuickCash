@@ -1,6 +1,9 @@
 package com.example.quickcash3130;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.RelativeLayout;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +12,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class SettingsActivity extends AppCompatActivity {
+
+    private Button logoutBtn;
+    private RelativeLayout logoutConfirmationPopup;
+    private Button logoutCancelBtn;
+    private Button logoutConfirmBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +27,25 @@ public class SettingsActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        logoutBtn = findViewById(R.id.logoutBtn);
+        logoutConfirmationPopup = findViewById(R.id.logoutConfirmationPopup);
+        logoutCancelBtn = findViewById(R.id.logoutCancelBtn);
+        logoutConfirmBtn = findViewById(R.id.logoutConfirmBtn);
+
+        logoutBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                logoutConfirmationPopup.setVisibility(View.VISIBLE);
+            }
+        });
+
+        logoutCancelBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                logoutConfirmationPopup.setVisibility(View.GONE);
+            }
         });
     }
 }
