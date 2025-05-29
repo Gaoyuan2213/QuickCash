@@ -39,7 +39,7 @@
         android:inputType="textPassword"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/registrationEmailInputFieldField" />
+        app:layout_constraintTop_toBottomOf="@+id/editTextTextPassword2" />
 
     <EditText
         android:id="@+id/registrationConfirmPasswordInputField"
@@ -78,7 +78,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
-        android:id="@+id/registrationEmailInputFieldField"
+        android:id="@+id/editTextTextPassword2"
         android:layout_width="317dp"
         android:layout_height="60dp"
         android:layout_marginTop="20dp"
