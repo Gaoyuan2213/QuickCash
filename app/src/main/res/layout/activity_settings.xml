@@ -66,4 +66,13 @@
             android:text="Log Out" />
     </RelativeLayout>
 
+    <Button
+        android:id="@+id/resetPasswordBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_editor_absoluteY="439dp" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

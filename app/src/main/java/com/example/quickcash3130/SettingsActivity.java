@@ -17,6 +17,7 @@ public class SettingsActivity extends AppCompatActivity {
     private RelativeLayout logoutConfirmationPopup;
     private Button logoutCancelBtn;
     private Button logoutConfirmBtn;
+    private Button resetPasswordBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +34,7 @@ public class SettingsActivity extends AppCompatActivity {
         logoutConfirmationPopup = findViewById(R.id.logoutConfirmationPopup);
         logoutCancelBtn = findViewById(R.id.logoutCancelBtn);
         logoutConfirmBtn = findViewById(R.id.logoutConfirmBtn);
+        resetPasswordBtn = findViewById(R.id.resetPasswordBtn);
 
         logoutBtn.setOnClickListener(new View.OnClickListener() {
             @Override
