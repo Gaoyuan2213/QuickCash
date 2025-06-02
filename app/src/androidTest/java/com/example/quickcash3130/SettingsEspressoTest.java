@@ -24,4 +24,10 @@ public class SettingsEspressoTest {
         Espresso.onView(withId(R.id.logoutConfirmationPopup))
             .check(matches(isDisplayed()));
     }
+
+    @Test
+    public void resetPasswordTest() {
+        Espresso.closeSoftKeyboard();
+        Espresso.onView(withId(R.id.resetPasswordBtn)).perform(click());
+    }
 }
