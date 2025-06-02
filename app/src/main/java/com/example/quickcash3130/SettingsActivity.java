@@ -1,5 +1,6 @@
 package com.example.quickcash3130;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -13,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class SettingsActivity extends AppCompatActivity {
 
+    private Button closeSettingsBtn;
     private Button logoutBtn;
     private RelativeLayout logoutConfirmationPopup;
     private Button logoutCancelBtn;
@@ -29,11 +31,30 @@ public class SettingsActivity extends AppCompatActivity {
             return insets;
         });
 
+        getViewElements();
+        initCloseSettingsBtn();
+        initLogoutBtn();
+    }
+
+    private void getViewElements() {
+        closeSettingsBtn = findViewById(R.id.closeSettingsBtn);
         logoutBtn = findViewById(R.id.logoutBtn);
         logoutConfirmationPopup = findViewById(R.id.logoutConfirmationPopup);
         logoutCancelBtn = findViewById(R.id.logoutCancelBtn);
         logoutConfirmBtn = findViewById(R.id.logoutConfirmBtn);
+    }
 
+    private void initCloseSettingsBtn() {
+        closeSettingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
+                SettingsActivity.this.startActivity(intent);
+            }
+        });
+    }
+
+    private void initLogoutBtn() {
         logoutBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -41,6 +62,10 @@ public class SettingsActivity extends AppCompatActivity {
             }
         });
 
+        initLogoutCancelBtn();
+    }
+
+    private void initLogoutCancelBtn() {
         logoutCancelBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
