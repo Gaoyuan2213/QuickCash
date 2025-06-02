@@ -16,11 +16,11 @@
         android:text="Clear"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.019"
-        app:layout_constraintStart_toEndOf="@+id/registrationSubmitBtn"
+        app:layout_constraintStart_toEndOf="@+id/EmailSubmitBtn"
         app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
 
     <Button
-        android:id="@+id/registrationSubmitBtn"
+        android:id="@+id/EmailSubmitBtn"
         android:layout_width="156dp"
         android:layout_height="53dp"
         android:layout_marginStart="48dp"
@@ -39,7 +39,7 @@
         android:inputType="textPassword"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPassword2" />
+        app:layout_constraintTop_toBottomOf="@+id/resetPasswordEmail" />
 
     <EditText
         android:id="@+id/registrationConfirmPasswordInputField"
@@ -78,7 +78,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
-        android:id="@+id/editTextTextPassword2"
+        android:id="@+id/resetPasswordEmail"
         android:layout_width="317dp"
         android:layout_height="60dp"
         android:layout_marginTop="20dp"
