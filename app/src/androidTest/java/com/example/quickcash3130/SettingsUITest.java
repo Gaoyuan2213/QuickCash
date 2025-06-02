@@ -4,7 +4,6 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -15,7 +14,7 @@ import androidx.test.espresso.Espresso;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
-import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
@@ -37,11 +36,11 @@ public class SettingsUITest {
     }
 
     @Test
-    public void navigateSettingsTest() {
-        Espresso.closeSoftKeyboard();
-        Espresso.onView(withId(R.id.settingsBtn)).perform(click());
-        UiObject2 label = device.findObject(By.res(LAUNCHER_PACKAGE, "settingsPage"));
-        assertNotNull("Failed to navigate to settings page", label);
+    public void navigateSettingsTest() throws UiObjectNotFoundException {
+        UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
+        settingsBtn.clickAndWaitForNewWindow();
+        UiObject label = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/settingsPage"));
+        assertTrue("Failed to navigate to settings page", label.exists());
     }
 
     @Test

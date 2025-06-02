@@ -17,6 +17,7 @@ import com.google.firebase.auth.FirebaseAuth;
 
 public class SettingsActivity extends AppCompatActivity {
 
+    private Button closeSettingsBtn;
     private Button logoutBtn;
     private RelativeLayout logoutConfirmationPopup;
     private Button logoutCancelBtn;
@@ -34,12 +35,31 @@ public class SettingsActivity extends AppCompatActivity {
             return insets;
         });
 
+        getViewElements();
+        initCloseSettingsBtn();
+        initLogoutBtn();
+    }
+
+    private void getViewElements() {
+        closeSettingsBtn = findViewById(R.id.closeSettingsBtn);
         logoutBtn = findViewById(R.id.logoutBtn);
         logoutConfirmationPopup = findViewById(R.id.logoutConfirmationPopup);
         logoutCancelBtn = findViewById(R.id.logoutCancelBtn);
         logoutConfirmBtn = findViewById(R.id.logoutConfirmBtn);
         resetPasswordBtn = findViewById(R.id.resetPasswordBtn);
+    }
 
+    private void initCloseSettingsBtn() {
+        closeSettingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
+                SettingsActivity.this.startActivity(intent);
+            }
+        });
+    }
+
+    private void initLogoutBtn() {
         logoutBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -47,6 +67,10 @@ public class SettingsActivity extends AppCompatActivity {
             }
         });
 
+        initLogoutCancelBtn();
+    }
+
+    private void initLogoutCancelBtn() {
         logoutCancelBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
