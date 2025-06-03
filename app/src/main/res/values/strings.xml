@@ -4,4 +4,5 @@
     <string name="post_job">Post a job</string>
     <string name="find_job">Find a job</string>
     <string name="welcome_text">Welcome</string>
+    <string name="logoutSuccessful">Logged out successfully!</string>
 </resources>
