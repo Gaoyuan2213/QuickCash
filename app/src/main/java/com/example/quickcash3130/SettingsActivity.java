@@ -69,6 +69,7 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
         initLogoutCancelBtn();
+        initLogoutConfirmBtn();
     }
 
     private void initLogoutCancelBtn() {
@@ -76,6 +77,16 @@ public class SettingsActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 logoutConfirmationPopup.setVisibility(View.GONE);
+            }
+        });
+    }
+
+    private void initLogoutConfirmBtn() {
+        logoutConfirmBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
+                SettingsActivity.this.startActivity(intent);
             }
         });
     }
