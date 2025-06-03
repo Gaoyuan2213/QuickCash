@@ -11,7 +11,12 @@ googleGmsGoogleServices = "4.4.2"
 firebaseDatabase = "21.0.0"
 firebaseAuth = "23.2.1"
 uiautomator = "2.3.0"
-
+firebaseFirestore = "25.1.4"
+testCore = "1.5.0"
+testRules = "1.5.0"
+testRunner = "1.5.2"
+monitor = "1.7.2"
+core = "1.6.1"
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -23,6 +28,13 @@ constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayo
 firebase-database = { group = "com.google.firebase", name = "firebase-database", version.ref = "firebaseDatabase" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth", version.ref = "firebaseAuth" }
 uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore", version.ref = "firebaseFirestore" }
+test-core = { group = "androidx.test", name = "core", version.ref = "testCore" }
+test-rules = { group = "androidx.test", name = "rules", version.ref = "testRules" }
+test-runner = { group = "androidx.test", name = "runner", version.ref = "testRunner" }
+monitor = { group = "androidx.test", name = "monitor", version.ref = "monitor" }
+core = { group = "androidx.test", name = "core", version.ref = "core" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
