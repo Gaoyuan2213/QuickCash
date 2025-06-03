@@ -152,7 +152,7 @@ public class Registration extends AppCompatActivity {
             );
             isValid = false;
         }
-        if (!isPasswordMatching(password, confirmPassword)) {
+        if (!password.equals(confirmPassword)) {
             confirmPasswordField.setError("Passwords must match.");
             isValid = false;
         }
@@ -225,10 +225,6 @@ public class Registration extends AppCompatActivity {
         String passwordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$";
         Pattern pattern = Pattern.compile(passwordRegex);
         return pattern.matcher(password).matches();
-    }
-
-    private boolean isPasswordMatching(String password, String confirmPassword) {
-        return password.equals(confirmPassword);
     }
 
     private void createUserMetadata(FirebaseUser user) {
