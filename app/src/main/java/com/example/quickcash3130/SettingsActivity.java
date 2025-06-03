@@ -19,6 +19,7 @@ public class SettingsActivity extends AppCompatActivity {
     private RelativeLayout logoutConfirmationPopup;
     private Button logoutCancelBtn;
     private Button logoutConfirmBtn;
+    private FirebaseManager firebaseManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,9 +32,14 @@ public class SettingsActivity extends AppCompatActivity {
             return insets;
         });
 
+        setFirebaseManager(new FirebaseManager());
         getViewElements();
         initCloseSettingsBtn();
         initLogoutBtn();
+    }
+
+    public void setFirebaseManager(FirebaseManager firebaseManager) {
+        this.firebaseManager = firebaseManager;
     }
 
     private void getViewElements() {
