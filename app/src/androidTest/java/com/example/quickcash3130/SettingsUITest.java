@@ -44,6 +44,16 @@ public class SettingsUITest {
     }
 
     @Test
+    public void logoutConfirmationTest() throws UiObjectNotFoundException {
+        UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
+        settingsBtn.clickAndWaitForNewWindow();
+        UiObject logoutBtn = device.findObject(new UiSelector().text("Log Out"));
+        logoutBtn.click();
+        UiObject label = device.findObject(new UiSelector().text("Are you sure you want to log out?"));
+        assertTrue("Failed to show popup to confirm logout", label.exists());
+    }
+
+    @Test
     public void logoutRedirectTest() {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withId(R.id.settingsBtn)).perform(click());
