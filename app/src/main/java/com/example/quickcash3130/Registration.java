@@ -75,7 +75,11 @@ public class Registration extends AppCompatActivity {
         });
     }
 
-    private void attemptSignUp(){
+    /**
+     * Attempts to sign up the user.
+     * Changes the UI if the sign-up wasn't successful.
+     * */
+    private void attemptSignUp() {
         String email = emailField.getText().toString().trim();
         String password = passwordField.getText().toString().trim();
 
@@ -89,7 +93,7 @@ public class Registration extends AppCompatActivity {
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         // If Registration Process Was Successful
                         if (task.isSuccessful()) {
-                            Log.d(TAG, "[Success] New User w/ Email Created");
+                            Log.i(TAG, "[Success] New User w/ Email Created");
                             Toast.makeText(Registration.this,"Account Created Successfully.", Toast.LENGTH_SHORT).show();
                             FirebaseUser user = fAuth.getCurrentUser();
                             if (user != null) {
@@ -100,7 +104,7 @@ public class Registration extends AppCompatActivity {
                                 // Finish Registration Activity
                                 finish();
                             } else {
-                                Log.d(TAG, "[Fail] User w/ email failed to be created.");
+                                Log.e(TAG, "[Fail] User w/ email failed to be created.");
                                 Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
                             }
                         } else {
@@ -110,7 +114,7 @@ public class Registration extends AppCompatActivity {
                                 emailField.requestFocus();
                             } else {
                                 // If Registration Process Failed
-                                Log.d(TAG, "[Fail] User w/ email failed to be created.", task.getException());
+                                Log.e(TAG, "[Fail] User w/ email failed to be created.", task.getException());
                                 Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
                             }
                         }
@@ -118,6 +122,10 @@ public class Registration extends AppCompatActivity {
                 });
     }
 
+    /**
+     * Checks all fields in the registration page to see if they are valid.
+     * @return A boolean representing if all the fields for the input were valid.
+     */
     private boolean checkInputFieldsValidity() {
         String username = usernameField.getText().toString().trim();
         String email = emailField.getText().toString().trim();
