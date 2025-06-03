@@ -54,11 +54,14 @@ public class SettingsUITest {
     }
 
     @Test
-    public void logoutRedirectTest() {
-        Espresso.closeSoftKeyboard();
-        Espresso.onView(withId(R.id.settingsBtn)).perform(click());
-        Espresso.onView(withId(R.id.logoutConfirmBtn)).perform(click());
-        UiObject label = device.findObject(new UiSelector().textContains("Log in"));
+    public void logoutRedirectTest() throws UiObjectNotFoundException {
+        UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
+        settingsBtn.clickAndWaitForNewWindow();
+        UiObject logoutBtn = device.findObject(new UiSelector().text("Log Out"));
+        logoutBtn.click();
+        UiObject confirmBtn = device.findObject(new UiSelector().text("Confirm"));
+        confirmBtn.clickAndWaitForNewWindow();
+        UiObject label = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/loginPage"));
         assertTrue("Failed to redirect to login page after logout", label.exists());
     }
 
