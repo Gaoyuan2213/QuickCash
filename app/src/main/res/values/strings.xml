@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Quick Cash 3130</string>
     <string name="logoutConfirmation">Are you sure you want to log out?</string>
+    <string name="post_job">Post a job</string>
+    <string name="find_job">Find a job</string>
+    <string name="welcome_text">Welcome</string>
 </resources>
