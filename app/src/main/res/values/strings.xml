@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Quick Cash 3130</string>
     <string name="logoutConfirmation">Are you sure you want to log out?</string>
+    <string name="logoutSuccessful">Logged out successfully!</string>
 </resources>
