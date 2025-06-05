@@ -66,11 +66,21 @@ public class MainActivity extends AppCompatActivity {
 
         // Check if username and password are null
         if (username.isEmpty() || password.isEmpty()) {
-            // Show error message
-            Toast.makeText(
-                    this,
-                    "Please enter a username and password",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Please enter both username and password", Toast.LENGTH_SHORT).show();
+            return;
         }
+
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(username, password)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
+                        Intent intent = new Intent(MainActivity.this, DashboardActivity.class); // User story 4
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        String message = task.getException().getMessage();
+                        Toast.makeText(MainActivity.this, "Login failed: " + message, Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 }
