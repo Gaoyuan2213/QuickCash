@@ -1,21 +1,17 @@
 package com.example.quickcash3130;
 
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.Intent;
 
 import androidx.test.core.app.ApplicationProvider;
-import androidx.test.espresso.Espresso;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
-import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
@@ -37,29 +33,35 @@ public class SettingsUITest {
     }
 
     @Test
-    public void navigateSettingsTest() {
-        Espresso.closeSoftKeyboard();
-        Espresso.onView(withId(R.id.settingsBtn)).perform(click());
-        UiObject2 label = device.findObject(By.res(LAUNCHER_PACKAGE, "settingsPage"));
-        assertNotNull("Failed to navigate to settings page", label);
+    public void navigateSettingsTest() throws UiObjectNotFoundException {
+        UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
+        settingsBtn.clickAndWaitForNewWindow();
+        UiObject label = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/settingsPage"));
+        assertTrue("Failed to navigate to settings page", label.exists());
     }
 
     @Test
-    public void logoutRedirectTest() {
-        Espresso.closeSoftKeyboard();
-        Espresso.onView(withId(R.id.settingsBtn)).perform(click());
-        Espresso.onView(withId(R.id.logoutConfirmBtn)).perform(click());
-        UiObject label = device.findObject(new UiSelector().textContains("Log in"));
+    public void logoutRedirectTest() throws UiObjectNotFoundException {
+        UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
+        settingsBtn.clickAndWaitForNewWindow();
+        UiObject logoutBtn = device.findObject(new UiSelector().text("Log Out"));
+        logoutBtn.click();
+        UiObject confirmBtn = device.findObject(new UiSelector().text("Confirm"));
+        confirmBtn.clickAndWaitForNewWindow();
+        UiObject label = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/loginPage"));
         assertTrue("Failed to redirect to login page after logout", label.exists());
     }
 
     @Test
-    public void logoutToastTest() {
-        Espresso.closeSoftKeyboard();
-        Espresso.onView(withId(R.id.settingsBtn)).perform(click());
-        Espresso.onView(withId(R.id.logoutConfirmBtn)).perform(click());
-        UiObject label = device.findObject(new UiSelector().textContains("Log out successful"));
-        assertTrue("Failed to show toast after logout", label.exists());
+    public void logoutToastTest() throws UiObjectNotFoundException {
+        UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
+        settingsBtn.clickAndWaitForNewWindow();
+        UiObject logoutBtn = device.findObject(new UiSelector().text("Log Out"));
+        logoutBtn.click();
+        UiObject confirmBtn = device.findObject(new UiSelector().text("Confirm"));
+        confirmBtn.clickAndWaitForNewWindow();
+        UiObject label = device.findObject(new UiSelector().text("Logged out successfully!"));
+        assertTrue("Failed to display toast message after logout", label.exists());
     }
 
     @Test

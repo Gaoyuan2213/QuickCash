@@ -1,0 +1,54 @@
+package com.example.quickcash3130;
+
+import android.content.Context;
+import android.content.Intent;
+import android.view.View;
+
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertEquals;
+
+import androidx.test.core.app.ApplicationProvider;
+
+
+import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.uiautomator.UiDevice;
+
+import org.junit.Before;
+import org.junit.Test;
+
+public class DashboardActivityTest {
+    private static final int LAUNCH_TIMEOUT = 5000;
+
+    private UiDevice device;
+    private Dashboard activity;
+    @Before
+    public void setup(){
+        device = UiDevice.getInstance(getInstrumentation());
+        Context context = ApplicationProvider.getApplicationContext();
+        final Intent appIntent = new Intent(context,Dashboard.class);
+
+        appIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        appIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        activity = (Dashboard) InstrumentationRegistry.getInstrumentation().startActivitySync(appIntent);
+
+
+    }
+    @Test
+    public void Ui_hide_employee(){
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+
+            activity.updateUi(Roles.EMPLOYER);
+            View Employeebtn = activity.findViewById(R.id.find);
+            assertEquals(View.GONE, Employeebtn.getVisibility());
+
+        });
+    }
+    @Test
+    public void Ui_hide_employer(){
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            activity.updateUi(Roles.EMPLOYEE);
+            View Employerbtn = activity.findViewById(R.id.post);
+            assertEquals(View.GONE,Employerbtn.getVisibility());
+        });
+    }
+}
