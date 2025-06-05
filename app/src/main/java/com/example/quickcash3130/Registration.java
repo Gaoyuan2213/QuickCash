@@ -62,7 +62,7 @@ public class Registration extends AppCompatActivity {
         emailField = findViewById(R.id.registrationEmailInput);
         passwordField = findViewById(R.id.registrationPasswordInputField);
         confirmPasswordField = findViewById(R.id.registrationConfirmPasswordInputField);
-        signUpButton = findViewById(R.id.EmailSubmitBtn);
+        signUpButton = findViewById(R.id.registrationSubmitBtn);
         employerRadioButton = findViewById(R.id.employerRadioBtn);
         employeeRadioButton = findViewById(R.id.employeeRadioButton);
 

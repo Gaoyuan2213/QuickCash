@@ -2,7 +2,6 @@ package com.example.quickcash3130;
 
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
@@ -21,9 +20,9 @@ public class ResetPasswordEspressoTest {
 
     @Test
     public void checkValidEmailTest() {
-        Espresso.onView(withId(R.id.resetPasswordEmail)).perform(typeText("garfieldthecat@email.com"));
+        Espresso.onView(withId(R.id.registrationEmailInput)).perform(typeText("garfieldthecat@email.com"));
         Espresso.closeSoftKeyboard();
-        Espresso.onView(withId(R.id.EmailSubmitBtn)).perform(click());
+        Espresso.onView(withId(R.id.registrationSubmitBtn)).perform(click());
     }
 
     @Test
