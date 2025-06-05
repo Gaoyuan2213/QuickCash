@@ -20,6 +20,7 @@ public class SettingsActivity extends AppCompatActivity {
     private RelativeLayout logoutConfirmationPopup;
     private Button logoutCancelBtn;
     private Button logoutConfirmBtn;
+    private Button resetPasswordBtn;
     private FirebaseManager firebaseManager;
 
     @Override
@@ -49,6 +50,7 @@ public class SettingsActivity extends AppCompatActivity {
         logoutConfirmationPopup = findViewById(R.id.logoutConfirmationPopup);
         logoutCancelBtn = findViewById(R.id.logoutCancelBtn);
         logoutConfirmBtn = findViewById(R.id.logoutConfirmBtn);
+        resetPasswordBtn = findViewById(R.id.resetPasswordBtn);
     }
 
     private void initCloseSettingsBtn() {
@@ -78,6 +80,13 @@ public class SettingsActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 logoutConfirmationPopup.setVisibility(View.GONE);
+            }
+        });
+
+        resetPasswordBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, ResetPassword.class));
             }
         });
     }
