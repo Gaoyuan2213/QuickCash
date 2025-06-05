@@ -29,7 +29,7 @@ public class ResetPassword extends AppCompatActivity {
         });
 
         // Field references
-        enterEmailField = findViewById(R.id.resetPasswordEmail);
+        enterEmailField = findViewById(R.id.registrationEmailInput);
         emailSubmitBtn = findViewById(R.id.EmailSubmitBtn);
 
 
