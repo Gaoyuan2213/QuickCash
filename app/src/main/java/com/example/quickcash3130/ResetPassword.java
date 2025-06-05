@@ -10,9 +10,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 public class ResetPassword extends AppCompatActivity {
     EditText enterEmailField;
     Button emailSubmitBtn;
+    FirebaseAuth fAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,5 +31,9 @@ public class ResetPassword extends AppCompatActivity {
         // Field references
         enterEmailField = findViewById(R.id.resetPasswordEmail);
         emailSubmitBtn = findViewById(R.id.EmailSubmitBtn);
+
+
     }
+
+
 }

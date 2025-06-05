@@ -61,4 +61,11 @@ public class SettingsUITest {
         UiObject label = device.findObject(new UiSelector().textContains("Log out successful"));
         assertTrue("Failed to show toast after logout", label.exists());
     }
+
+    @Test
+    public void navigateResetPasswordTest() {
+        Espresso.closeSoftKeyboard();
+        Espresso.onView(withId(R.id.resetPasswordBtn)).perform(click());
+        UiObject2 label = device.findObject(By.res(LAUNCHER_PACKAGE, "resetPasswordPage"));
+    }
 }
