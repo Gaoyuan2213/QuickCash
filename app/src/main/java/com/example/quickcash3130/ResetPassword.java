@@ -30,10 +30,10 @@ public class ResetPassword extends AppCompatActivity {
 
         // Field references
         enterEmailField = findViewById(R.id.registrationEmailInput);
-        emailSubmitBtn = findViewById(R.id.EmailSubmitBtn);
-
-
+        emailSubmitBtn = findViewById(R.id.registrationSubmitBtn);
     }
 
-
+    public static boolean checkValidEmail(String email) {
+        return false;
+    }
 }
