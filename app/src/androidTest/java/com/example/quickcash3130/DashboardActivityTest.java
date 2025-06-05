@@ -34,7 +34,7 @@ public class DashboardActivityTest {
 
     }
     @Test
-    public void Ui_hide_employee(){
+    public void uiHideEmployee(){
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
 
             activity.updateUi(Roles.EMPLOYER);
@@ -44,7 +44,7 @@ public class DashboardActivityTest {
         });
     }
     @Test
-    public void Ui_hide_employer(){
+    public void uiHideEmployer(){
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             activity.updateUi(Roles.EMPLOYEE);
             View Employerbtn = activity.findViewById(R.id.post);
