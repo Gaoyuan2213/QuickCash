@@ -20,7 +20,7 @@ public class ResetPasswordEspressoTest {
 
     @Test
     public void checkValidEmailTest() {
-        Espresso.onView(withId(R.id.registrationEmailInput)).perform(typeText("garfieldthecat@email.com"));
+        Espresso.onView(withId(R.id.resetPasswordEmail)).perform(typeText("garfieldthecat@email.com"));
         Espresso.closeSoftKeyboard();
         Espresso.onView(withId(R.id.registrationSubmitBtn)).perform(click());
     }
