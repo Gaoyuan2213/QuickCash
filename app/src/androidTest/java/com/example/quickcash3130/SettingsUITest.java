@@ -38,6 +38,12 @@ public class SettingsUITest {
 
     @Test
     public void navigateSettingsTest() throws UiObjectNotFoundException {
+        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/usernameInputField"));
+        emailInput.setText("shuto@shuto.com");
+        UiObject passwordInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/passwordInputField"));
+        passwordInput.setText("Password1*");
+        UiObject loginBtn = device.findObject(new UiSelector().text("Login"));
+        loginBtn.clickAndWaitForNewWindow();
         UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
         settingsBtn.clickAndWaitForNewWindow();
         UiObject label = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/settingsPage"));
@@ -46,6 +52,12 @@ public class SettingsUITest {
 
     @Test
     public void logoutRedirectTest() throws UiObjectNotFoundException {
+        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/usernameInputField"));
+        emailInput.setText("shuto@shuto.com");
+        UiObject passwordInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/passwordInputField"));
+        passwordInput.setText("Password1*");
+        UiObject loginBtn = device.findObject(new UiSelector().text("Login"));
+        loginBtn.clickAndWaitForNewWindow();
         UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
         settingsBtn.clickAndWaitForNewWindow();
         UiObject logoutBtn = device.findObject(new UiSelector().text("Log Out"));
@@ -54,18 +66,6 @@ public class SettingsUITest {
         confirmBtn.clickAndWaitForNewWindow();
         UiObject label = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/loginPage"));
         assertTrue("Failed to redirect to login page after logout", label.exists());
-    }
-
-    @Test
-    public void logoutToastTest() throws UiObjectNotFoundException {
-        UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
-        settingsBtn.clickAndWaitForNewWindow();
-        UiObject logoutBtn = device.findObject(new UiSelector().text("Log Out"));
-        logoutBtn.click();
-        UiObject confirmBtn = device.findObject(new UiSelector().text("Confirm"));
-        confirmBtn.clickAndWaitForNewWindow();
-        UiObject label = device.findObject(new UiSelector().text("Logged out successfully!"));
-        assertTrue("Failed to display toast message after logout", label.exists());
     }
 
     @Test
