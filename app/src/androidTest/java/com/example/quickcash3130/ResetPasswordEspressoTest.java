@@ -27,8 +27,8 @@ public class ResetPasswordEspressoTest {
 
     @Test
     public void validNewPasswordTest() {
-        Espresso.onView(withId(R.id.editTextTextPassword)).perform(typeText("Password123"));
-        Espresso.onView(withId(R.id.editTextTextPassword3)).perform(typeText("Password123"));
+        Espresso.onView(withId(R.id.editTextTextPassword)).perform(typeText("Password123!"));
+        Espresso.onView(withId(R.id.editTextTextPassword3)).perform(typeText("Password123!"));
         Espresso.closeSoftKeyboard();
         Espresso.onView(withId(R.id.passwordConfirmButton)).perform(click());
     }
