@@ -6,6 +6,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.quickcash3130.core.user_attributes.Role;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -24,15 +25,9 @@ public class Dashboard extends AppCompatActivity{
 
 
     }
-    void updateUi(Roles role){
-       if(role == Roles.EMPLOYER){
-           employerBtn.setVisibility(View.VISIBLE);
-           employeeBtn.setVisibility(View.GONE);
-           dashboardText.setText("Welcome, Employer!");
-       } else if (role == Roles.EMPLOYEE) {
-           employerBtn.setVisibility(View.GONE);
-           employeeBtn.setVisibility(View.VISIBLE);
-           dashboardText.setText("Welcome, Employee!");
-       }
+    void updateUi(Role role){
+
+       employeeBtn.setVisibility(View.GONE);
+       dashboardText.setText(role.get_welcome_message());
     }
 }

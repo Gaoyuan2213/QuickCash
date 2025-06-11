@@ -13,6 +13,8 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.UiDevice;
 
+import com.example.quickcash3130.core.user_attributes.Role;
+
 import org.junit.Before;
 import org.junit.Test;
 
@@ -37,7 +39,7 @@ public class DashboardActivityTest {
     public void uiHideEmployee(){
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
 
-            activity.updateUi(Roles.EMPLOYER);
+            activity.updateUi(Role.EMPLOYER);
             View Employeebtn = activity.findViewById(R.id.find);
             assertEquals(View.GONE, Employeebtn.getVisibility());
 
@@ -46,7 +48,7 @@ public class DashboardActivityTest {
     @Test
     public void uiHideEmployer(){
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
-            activity.updateUi(Roles.EMPLOYEE);
+            activity.updateUi(Role.EMPLOYEE);
             View Employerbtn = activity.findViewById(R.id.post);
             assertEquals(View.GONE,Employerbtn.getVisibility());
         });
