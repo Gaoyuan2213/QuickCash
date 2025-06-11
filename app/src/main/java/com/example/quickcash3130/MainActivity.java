@@ -13,6 +13,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.quickcash3130.core.rust_types.Result;
+import com.example.quickcash3130.core.user_attributes.Password;
+import com.example.quickcash3130.core.user_attributes.Username;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
@@ -52,16 +55,20 @@ public class MainActivity extends AppCompatActivity {
     private void validateLoginInputs() {
         EditText usernameInputField = findViewById(R.id.usernameInputField);
         EditText passwordInputField = findViewById(R.id.passwordInputField);
-        String username = usernameInputField.getText().toString();
-        String password = passwordInputField.getText().toString();
+        Result<Username> username = Username.from_edit_text(usernameInputField);
+        Result<Password> password = Password.from_edit_text(passwordInputField);
 
-        // Check if username and password are null
-        if (username.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Please enter both username and password", Toast.LENGTH_SHORT).show();
+        if (username.isError()) {
+            Toast.makeText(this, "Invalid Username: " + username.getError().getMessage(), Toast.LENGTH_SHORT).show();
             return;
         }
 
-        FirebaseAuth.getInstance().signInWithEmailAndPassword(username, password)
+        if (password.isError()) {
+            Toast.makeText(this, "Invalid Password: " + password.getError().getMessage(), Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(username.unwrap().to_string(), password.unwrap().to_string())
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();

@@ -58,7 +58,7 @@ public class Password {
      * Returns the inner hashed password.
      * @return The hashed password text.
      */
-    public String get_password() {
+    public String to_string() {
         return this.password;
     }
 
