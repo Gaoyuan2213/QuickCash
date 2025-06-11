@@ -4,40 +4,44 @@ package com.example.quickcash3130;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
+import com.example.quickcash3130.core.user_attributes.Email;
+import com.example.quickcash3130.core.user_attributes.Password;
+import com.example.quickcash3130.core.user_attributes.Username;
+
 public class LoginValidatorTest {
 
     @Test
     public void validEmail_returnsTrue() {
-        assertNull(Registration.isValidEmail("test@example.com"));
+        assertTrue(Email.from_string("test@example.com").isOk());
     }
 
     @Test
     public void invalidEmail_returnsError() {
-        assertNotNull(Registration.isValidEmail("test@wrong"));
+        assertFalse(Email.from_string("test@wrong").isOk());
     }
 
     @Test
     public void validPassword_returnsTrue() {
-        assertTrue(Registration.isValidPassword("Valid123!"));
+        Password.from_string("Valid123!").unwrap();
     }
 
     @Test
     public void invalidPassword_returnsFalse() {
-        assertFalse(Registration.isValidPassword("bad"));
+        assertFalse(Password.from_string("bad").isOk());
     }
 
     @Test
     public void validUsername_returnsNull() {
-        assertNull(Registration.isValidUsername("Zeph123"));
+        assertTrue(Username.from_string("Zeph123").isOk());
     }
 
     @Test
     public void invalidUsername_tooShort_returnsError() {
-        assertNotNull(Registration.isValidUsername("Z1"));
+        assertFalse(Username.from_string("Z1").isOk());
     }
 
     @Test
     public void invalidUsername_hasSpecialChar_returnsError() {
-        assertNotNull(Registration.isValidUsername("Zeph@123"));
+        assertFalse(Username.from_string("Zeph@123").isOk());
     }
 }

@@ -16,6 +16,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.quickcash3130.core.User;
+import com.example.quickcash3130.core.rust_types.Result;
+import com.example.quickcash3130.core.user_attributes.Email;
+import com.example.quickcash3130.core.user_attributes.ID;
+import com.example.quickcash3130.core.user_attributes.Password;
+import com.example.quickcash3130.core.user_attributes.Role;
+import com.example.quickcash3130.core.user_attributes.RoleList;
+import com.example.quickcash3130.core.user_attributes.Username;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -98,7 +106,10 @@ public class Registration extends AppCompatActivity {
                             FirebaseUser user = fAuth.getCurrentUser();
                             if (user != null) {
                                 // Create User Metadata in Firebase Realtime Database
-                                createUserMetadata(user);
+                                Result<User> u = createUserMetadata(user);
+                                if (u.isError()) {
+                                    Log.e(TAG, "Failed to create User!", u.getError());
+                                }
                                 // Navigate to Main Activity
                                 startActivity(new Intent(Registration.this, MainActivity.class));
                                 // Finish Registration Activity
@@ -127,124 +138,74 @@ public class Registration extends AppCompatActivity {
      * @return A boolean representing if all the fields for the input were valid.
      */
     private boolean checkInputFieldsValidity() {
-        String username = usernameField.getText().toString().trim();
-        String email = emailField.getText().toString().trim();
-        String password = passwordField.getText().toString().trim();
+        Result<Username> username = Username.from_edit_text(usernameField);
+        Result<Email> email_res = Email.from_edit_text(emailField);
+        Result<Password> password = Password.from_edit_text(passwordField);
         String confirmPassword = confirmPasswordField.getText().toString().trim();
         boolean isValid = true;
 
-        String username_result = isValidUsername(username);
-        if (username_result != null) {
-            usernameField.setError(username_result);
-        };
-        String email_result = isValidEmail(email);
-        if (email_result != null) {
-            emailField.setError(email_result);
-        }
-        if (!isValidPassword(password)) {
-            passwordField.setError(
-                    "Password must meet the following requirements:" +
-                    "\n• Be at least 8 characters long " +
-                    "\n• Include at least one lowercase letter" +
-                    "\n• Include at least one uppercase letter" +
-                    "\n• Include at least one digit (0-9)" +
-                    "\n• Include at least one special character (e.g., @, $, !, %, *, ?, &)"
-            );
+        if (username.isError()) {
+            usernameField.setError(username.getError().getMessage());
             isValid = false;
         }
-        if (!password.equals(confirmPassword)) {
+
+        if (email_res.isError()) {
+            emailField.setError(email_res.getError().getMessage());
+            isValid = false;
+        }
+        if (password.isError()) {
+            passwordField.setError(password.getError().getMessage());
+            isValid = false;
+        }
+        else if (!password.unwrap().validate_other(confirmPassword)) {
             confirmPasswordField.setError("Passwords must match.");
             isValid = false;
         }
+
         return isValid;
+
     }
 
     /**
-     * Checks if the passed string is a valid email.
-     * Returns either a null or a string.
-     * If the result of this function <b>ISN'T NULL</b> then the passed value isn't valid.
-     * @param   email The email being validated.
-     * @return        Either null (which is good) or a string representing the error message.
-     * @see RegistrationUnitTests#test_email_validation
-     * @noinspection JavadocReference
+     * Constructs user metadata from fields.
+     * Crashes the program if this gets called and one of the values isn't set properly.
+     * @param user The user the values are being added to.
+     * @return The User ID from the newly created user.
      */
-    public static String isValidEmail(String email) {
-        String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$";
-        Pattern pattern = Pattern.compile(emailRegex);
-        if (!pattern.matcher(email).matches()) {
-            return "Invalid Email!";
-        }
-        return null;
-    }
+    private Result<User> createUserMetadata(FirebaseUser user) {
 
-    /**
-     * Checks if the passed string is a valid username.
-     * Returns either a null or a string.
-     * If the result of this function <b>ISN'T NULL</b> then the passed value isn't valid.
-     * @param   username The email being validated.
-     * @return           Either null (which is good) or a string representing the error message.
-     * @see RegistrationUnitTests#test_username_validation()
-     * @noinspection JavadocReference
-     */
-    public static String isValidUsername(String username) {
-        String specialChars = "!@#$%^&*()_+-=[]{};':\",./<>?";
-
-        if (username.isBlank()) {
-            return "Username can't be empty!";
-        }
-
-        // Checking for length requirements
-        if (username.length() < 4 || username.length() > 10) {
-            return String.format(
-                "Invalid length of Username (%s characters). Username must be between 4-10 characters.",
-                username.length()
-            );
-        }
-
-        // Checking for Special Characters
-        for (int i = 0; i < username.length(); i++) {
-            char currentChar = username.charAt(i);
-            if (specialChars.contains(String.valueOf(currentChar))){
-                return String.format(
-                    "Usernames can't contain special character (special character: '%s').",
-                    currentChar
-                );
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Checks if the passed string is a valid username.
-     * @param   password The email being validated.
-     * @return           Returns true if the password is valid, false otherwise.
-     * @see RegistrationUnitTests#test_password_validation()
-     * @noinspection JavadocReference
-     */
-    public static boolean isValidPassword(String password) {
-        String passwordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$";
-        Pattern pattern = Pattern.compile(passwordRegex);
-        return pattern.matcher(password).matches();
-    }
-
-    private void createUserMetadata(FirebaseUser user) {
         String userId = user.getUid();
-        String username = usernameField.getText().toString().trim();
-        String email = emailField.getText().toString().trim();
 
-        String role;
+        Result<Username> maybe_username = Username.from_edit_text(usernameField);
+        Result<Email> maybe_email = Email.from_edit_text(emailField);
+
+        if (maybe_username.isError()) {
+            return Result.err(maybe_username.getError());
+        }
+        if (maybe_email.isError()) {
+            return Result.err(maybe_email.getError());
+        }
+
+        Role role;
         // Get the selected role
         if (employerRadioButton.isChecked()) {
-            role = String.valueOf(Roles.EMPLOYER);
+            role = Role.EMPLOYER;
         } else if (employeeRadioButton.isChecked()) {
-            role = String.valueOf(Roles.EMPLOYEE);
+            role = Role.EMPLOYEE;
         } else {
-            role = String.valueOf(Roles.EMPLOYEE);
+            role = Role.EMPLOYEE;
         }
 
-        User newUser = new User(userId, username, email, role);
+        User newUser = new User(
+                userId,
+                maybe_username.unwrap(),
+                maybe_email.unwrap(),
+                RoleList.from_role(role)
+        );
         DatabaseReference usersRef = db.getReference("users");
         usersRef.child(userId).setValue(newUser);
+
+        return Result.ok(newUser);
 
     }
 
