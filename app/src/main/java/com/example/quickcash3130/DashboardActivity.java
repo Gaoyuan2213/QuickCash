@@ -1,6 +1,9 @@
 package com.example.quickcash3130;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,6 +21,7 @@ public class DashboardActivity extends AppCompatActivity {
 
     private TextView roleTextView;
     private TextView welcomeTextView;
+    private Button settingsBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,10 +30,11 @@ public class DashboardActivity extends AppCompatActivity {
 
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
-
+        settingsBtn = findViewById(R.id.settingsBtn);
 
 
         loadUserRole();
+        initSettingsBtn();
     }
 
     private void loadUserRole() {
@@ -69,6 +74,16 @@ public class DashboardActivity extends AppCompatActivity {
             @Override
             public void onCancelled(DatabaseError error) {
                 Toast.makeText(DashboardActivity.this, "Failed to load user role", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void initSettingsBtn() {
+        settingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), SettingsActivity.class);
+                startActivity(intent);
             }
         });
     }

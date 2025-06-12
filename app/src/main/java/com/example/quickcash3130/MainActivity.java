@@ -36,15 +36,6 @@ public class MainActivity extends AppCompatActivity {
 
         handleNavigateToRegister();
         handleValidLoginInputs();
-
-        findViewById(R.id.settingsBtn).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getApplicationContext(), SettingsActivity.class);
-                startActivity(intent);
-            }
-        });
-
     }
     private void handleNavigateToRegister() {
         Intent intent = new Intent(this, Registration.class);
