@@ -69,7 +69,7 @@ public class Password {
      */
     public boolean validate_other(Password other_password) {
         // Returns if they equal.
-        return (other_password.get_password().equals(this.get_password()));
+        return (other_password.password.equals(this.password));
     }
 
     /**
@@ -89,9 +89,8 @@ public class Password {
         // Returns if they equal.
         // I'm not calling the operator over-written method here because I don't want to
         // accidentally do a recursion in the future.
-        return (other_as_validated_password.get_password().equals(this.get_password()));
+        return (other_as_validated_password.password.equals(this.password));
     }
-
 
     /**
      * Constructs password from the supplied edit text.

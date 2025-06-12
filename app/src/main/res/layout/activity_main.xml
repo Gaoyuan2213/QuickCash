@@ -25,12 +25,12 @@
             android:textSize="24sp" />
 
         <EditText
-            android:id="@+id/usernameInputField"
+            android:id="@+id/emailInputField"
             android:layout_width="317dp"
             android:layout_height="60dp"
             android:layout_marginTop="104dp"
             android:ems="10"
-            android:hint="Username"
+            android:hint="Email"
             android:inputType="text" />
 
         <EditText

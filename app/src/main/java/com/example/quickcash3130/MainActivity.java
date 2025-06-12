@@ -2,7 +2,6 @@ package com.example.quickcash3130;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -14,12 +13,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quickcash3130.core.rust_types.Result;
+import com.example.quickcash3130.core.user_attributes.Email;
 import com.example.quickcash3130.core.user_attributes.Password;
 import com.example.quickcash3130.core.user_attributes.Username;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -53,22 +50,25 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void validateLoginInputs() {
-        EditText usernameInputField = findViewById(R.id.usernameInputField);
+        EditText emailInputField = findViewById(R.id.emailInputField);
         EditText passwordInputField = findViewById(R.id.passwordInputField);
-        Result<Username> username = Username.from_edit_text(usernameInputField);
-        Result<Password> password = Password.from_edit_text(passwordInputField);
+        Result<Email> maybe_email = Email.from_edit_text(emailInputField);
+        Result<Password> maybe_password = Password.from_edit_text(passwordInputField);
 
-        if (username.isError()) {
-            Toast.makeText(this, "Invalid Username: " + username.getError().getMessage(), Toast.LENGTH_SHORT).show();
+        if (maybe_email.isError()) {
+            Toast.makeText(this, "Invalid Email: " + maybe_email.getError().getMessage(), Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (password.isError()) {
-            Toast.makeText(this, "Invalid Password: " + password.getError().getMessage(), Toast.LENGTH_SHORT).show();
+        if (maybe_password.isError()) {
+            Toast.makeText(this, "Invalid Password: " + maybe_password.getError().getMessage(), Toast.LENGTH_SHORT).show();
             return;
         }
 
-        FirebaseAuth.getInstance().signInWithEmailAndPassword(username.unwrap().to_string(), password.unwrap().to_string())
+        Email email = maybe_email.unwrap();
+        Password password = maybe_password.unwrap();
+
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email.to_string(), password.to_string())
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
