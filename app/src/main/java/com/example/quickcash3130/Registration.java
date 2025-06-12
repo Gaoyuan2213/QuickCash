@@ -18,12 +18,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quickcash3130.core.User;
 import com.example.quickcash3130.core.rust_types.Result;
-import com.example.quickcash3130.core.user_attributes.Email;
-import com.example.quickcash3130.core.user_attributes.ID;
-import com.example.quickcash3130.core.user_attributes.Password;
-import com.example.quickcash3130.core.user_attributes.Role;
-import com.example.quickcash3130.core.user_attributes.RoleList;
-import com.example.quickcash3130.core.user_attributes.Username;
+import com.example.quickcash3130.core.UserAttributes.Email;
+import com.example.quickcash3130.core.UserAttributes.Password;
+import com.example.quickcash3130.core.UserAttributes.Role;
+import com.example.quickcash3130.core.UserAttributes.RoleList;
+import com.example.quickcash3130.core.UserAttributes.Username;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -32,8 +31,6 @@ import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-
-import java.util.regex.Pattern;
 
 public class Registration extends AppCompatActivity {
     FirebaseDatabase db;
@@ -138,9 +135,9 @@ public class Registration extends AppCompatActivity {
      * @return A boolean representing if all the fields for the input were valid.
      */
     private boolean checkInputFieldsValidity() {
-        Result<Username> username = Username.from_edit_text(usernameField);
-        Result<Email> email_res = Email.from_edit_text(emailField);
-        Result<Password> password = Password.from_edit_text(passwordField);
+        Result<Username> username = Username.fromEditText(usernameField);
+        Result<Email> email_res = Email.fromEditText(emailField);
+        Result<Password> password = Password.fromEditText(passwordField);
         String confirmPassword = confirmPasswordField.getText().toString().trim();
         boolean isValid = true;
 
@@ -157,7 +154,7 @@ public class Registration extends AppCompatActivity {
             passwordField.setError(password.getError().getMessage());
             isValid = false;
         }
-        else if (!password.unwrap().validate_other(confirmPassword)) {
+        else if (!password.unwrap().validateOther(confirmPassword)) {
             confirmPasswordField.setError("Passwords must match.");
             isValid = false;
         }
@@ -176,8 +173,8 @@ public class Registration extends AppCompatActivity {
 
         String userId = user.getUid();
 
-        Result<Username> maybe_username = Username.from_edit_text(usernameField);
-        Result<Email> maybe_email = Email.from_edit_text(emailField);
+        Result<Username> maybe_username = Username.fromEditText(usernameField);
+        Result<Email> maybe_email = Email.fromEditText(emailField);
 
         if (maybe_username.isError()) {
             return Result.err(maybe_username.getError());
@@ -200,7 +197,7 @@ public class Registration extends AppCompatActivity {
                 userId,
                 maybe_username.unwrap(),
                 maybe_email.unwrap(),
-                RoleList.from_role(role)
+                RoleList.fromRole(role)
         );
         DatabaseReference usersRef = db.getReference("users");
         usersRef.child(userId).setValue(newUser);

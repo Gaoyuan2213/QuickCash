@@ -1,6 +1,4 @@
-package com.example.quickcash3130.core.user_attributes;
-
-import android.view.View;
+package com.example.quickcash3130.core.UserAttributes;
 
 public enum Role {
     /**
@@ -17,11 +15,11 @@ public enum Role {
      * @param role The String representation of the role
      * @return     Either an enum instance of the role or null (if invalid).
      */
-    public static Role from_string(String role) {
-        if (role.equals(Role.EMPLOYER.to_string())) {
+    public static Role fromString(String role) {
+        if (role.equals(Role.EMPLOYER.toString())) {
             return Role.EMPLOYER;
         }
-        else if (role.equals(Role.EMPLOYEE.to_string())) {
+        else if (role.equals(Role.EMPLOYEE.toString())) {
             return Role.EMPLOYEE;
         }
         else {
@@ -35,7 +33,7 @@ public enum Role {
      * This method should be used to serialize the role for things such as database storage.
      * @return A string which contents were derived from the role.
      */
-    public String to_string() {
+    public String toString() {
         return String.valueOf(this);
     }
 
@@ -44,7 +42,7 @@ public enum Role {
      * This was initially built such that the dashboard can have a nice way of greeting users.
      * @return A welcome message string, dependent on the role.
      */
-    public String get_welcome_message() {
+    public String getWelcomeMessage() {
 
         if (this == Role.EMPLOYEE) {
             return "Welcome, Employer!";

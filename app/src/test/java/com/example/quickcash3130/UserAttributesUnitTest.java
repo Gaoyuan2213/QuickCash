@@ -7,7 +7,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import com.example.quickcash3130.core.user_attributes.*;
+import com.example.quickcash3130.core.UserAttributes.*;
 
 public class UserAttributesUnitTest {
 
@@ -19,9 +19,9 @@ public class UserAttributesUnitTest {
     public void test_email_validation() {
 
         // Valid Emails
-        assertTrue(Email.from_string("email@email.email").isOk());
-        assertTrue(Email.from_string("computer@science.fbi").isOk());
-        assertTrue(Email.from_string("woah.some-really_weirdEMAIL@d0ma-n.gov").isOk()); // Should still be valid.
+        assertTrue(Email.fromString("email@email.email").isOk());
+        assertTrue(Email.fromString("computer@science.fbi").isOk());
+        assertTrue(Email.fromString("woah.some-really_weirdEMAIL@d0ma-n.gov").isOk()); // Should still be valid.
 
         // // This is just stress testing.
         // // This shouldn't be expected to work in the future.
@@ -29,9 +29,9 @@ public class UserAttributesUnitTest {
         // assertNull(Email.from_string(just_barely_an_email).isOk());
 
         // InValid Emails
-        assertFalse(Email.from_string("bruh").isOk());
-        assertFalse(Email.from_string("").isOk());
-        assertFalse(Email.from_string("@gmail.com").isOk());
+        assertFalse(Email.fromString("bruh").isOk());
+        assertFalse(Email.fromString("").isOk());
+        assertFalse(Email.fromString("@gmail.com").isOk());
         // assertFalse(Email.from_string("tld@com").isOk()); // Should be fixed (maybe)? (currently is allowed).
 
     }
@@ -51,18 +51,18 @@ public class UserAttributesUnitTest {
         // assertTrue(Username.from_string("mark_tobin").isOk());           // "mark_tobin" is invalid.
 
         // Valid usernames
-        assertTrue(Username.from_string("some1and2").isOk());
-        assertTrue(Username.from_string("markiscool").isOk());
-        assertTrue(Username.from_string("borgur").isOk());
-        assertTrue(Username.from_string("teapot").isOk());
+        assertTrue(Username.fromString("some1and2").isOk());
+        assertTrue(Username.fromString("markiscool").isOk());
+        assertTrue(Username.fromString("borgur").isOk());
+        assertTrue(Username.fromString("teapot").isOk());
 
         // Invalid usernames
-        assertFalse(Username.from_string("").isOk()); // Empty
-        assertFalse(Username.from_string("!@#$%^&*()_").isOk()); // Exclusively Special Characters
-        assertFalse(Username.from_string("b").isOk()); // Too Short
-        assertFalse(Username.from_string("1234567891011").isOk()); // Too Long
-        assertFalse(Username.from_string("to_school-fo-cool\"").isOk());
-        assertFalse(Username.from_string("Robert'); DROP TABLE Students; --").isOk());
+        assertFalse(Username.fromString("").isOk()); // Empty
+        assertFalse(Username.fromString("!@#$%^&*()_").isOk()); // Exclusively Special Characters
+        assertFalse(Username.fromString("b").isOk()); // Too Short
+        assertFalse(Username.fromString("1234567891011").isOk()); // Too Long
+        assertFalse(Username.fromString("to_school-fo-cool\"").isOk());
+        assertFalse(Username.fromString("Robert'); DROP TABLE Students; --").isOk());
 
     }
 
@@ -74,14 +74,14 @@ public class UserAttributesUnitTest {
     public void test_password_validation() {
 
         // Valid Passwords.
-        assertTrue(Password.from_string("Password1!").isOk());
+        assertTrue(Password.fromString("Password1!").isOk());
 
         // Invalid Passwords.
-        assertFalse(Password.from_string("").isOk());
-        assertFalse(Password.from_string("PASSWORD").isOk());
-        assertFalse(Password.from_string("password").isOk());
-        assertFalse(Password.from_string("00000000").isOk());
-        assertFalse(Password.from_string("!!!!!!!!").isOk());
+        assertFalse(Password.fromString("").isOk());
+        assertFalse(Password.fromString("PASSWORD").isOk());
+        assertFalse(Password.fromString("password").isOk());
+        assertFalse(Password.fromString("00000000").isOk());
+        assertFalse(Password.fromString("!!!!!!!!").isOk());
 
     }
 

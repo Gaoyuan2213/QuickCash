@@ -6,11 +6,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.quickcash3130.core.user_attributes.Role;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.DocumentSnapshot;
+import com.example.quickcash3130.core.UserAttributes.Role;
 
 public class Dashboard extends AppCompatActivity{
     TextView dashboardText;
@@ -28,6 +24,6 @@ public class Dashboard extends AppCompatActivity{
     void updateUi(Role role){
 
        employeeBtn.setVisibility(View.GONE);
-       dashboardText.setText(role.get_welcome_message());
+       dashboardText.setText(role.getWelcomeMessage());
     }
 }

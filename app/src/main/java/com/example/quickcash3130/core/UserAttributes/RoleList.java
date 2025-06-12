@@ -1,4 +1,4 @@
-package com.example.quickcash3130.core.user_attributes;
+package com.example.quickcash3130.core.UserAttributes;
 
 import java.util.ArrayList;
 
@@ -40,7 +40,7 @@ public class RoleList {
      * @param role This is a role object being constructed.
      * @return A [`RoleList`] object.
      */
-    public static RoleList from_role(Role role) {
+    public static RoleList fromRole(Role role) {
         ArrayList<Role> inner = new ArrayList<>();
         if (role != null) {
             inner.add(role);
@@ -52,11 +52,11 @@ public class RoleList {
      * Constructs a new [`RoleList`] object from a string.
      * @param role A string
      * @return A [`RoleList`] object.
-     * @see RoleList#from_role(Role)
+     * @see RoleList#fromRole(Role)
      */
-    public static RoleList from_role_string(String role) {
-        Role role_val = Role.from_string(role);
-        return RoleList.from_role(role_val);
+    public static RoleList fromRoleString(String role) {
+        Role role_val = Role.fromString(role);
+        return RoleList.fromRole(role_val);
     }
 
 }

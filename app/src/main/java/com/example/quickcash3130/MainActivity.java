@@ -13,9 +13,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quickcash3130.core.rust_types.Result;
-import com.example.quickcash3130.core.user_attributes.Email;
-import com.example.quickcash3130.core.user_attributes.Password;
-import com.example.quickcash3130.core.user_attributes.Username;
+import com.example.quickcash3130.core.UserAttributes.Email;
+import com.example.quickcash3130.core.UserAttributes.Password;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends AppCompatActivity {
@@ -52,8 +51,8 @@ public class MainActivity extends AppCompatActivity {
     private void validateLoginInputs() {
         EditText emailInputField = findViewById(R.id.emailInputField);
         EditText passwordInputField = findViewById(R.id.passwordInputField);
-        Result<Email> maybe_email = Email.from_edit_text(emailInputField);
-        Result<Password> maybe_password = Password.from_edit_text(passwordInputField);
+        Result<Email> maybe_email = Email.fromEditText(emailInputField);
+        Result<Password> maybe_password = Password.fromEditText(passwordInputField);
 
         if (maybe_email.isError()) {
             Toast.makeText(this, "Invalid Email: " + maybe_email.getError().getMessage(), Toast.LENGTH_SHORT).show();
@@ -68,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
         Email email = maybe_email.unwrap();
         Password password = maybe_password.unwrap();
 
-        FirebaseAuth.getInstance().signInWithEmailAndPassword(email.to_string(), password.to_string())
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email.toString(), password.toString())
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();

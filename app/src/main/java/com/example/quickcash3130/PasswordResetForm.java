@@ -1,8 +1,6 @@
 package com.example.quickcash3130;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -16,9 +14,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quickcash3130.core.rust_types.Result;
-import com.example.quickcash3130.core.user_attributes.Password;
+import com.example.quickcash3130.core.UserAttributes.Password;
 import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -48,7 +45,7 @@ public class PasswordResetForm extends AppCompatActivity {
         submitNewPassword.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Result<Password> maybe_password = Password.from_edit_text(enterNewPassword);
+                Result<Password> maybe_password = Password.fromEditText(enterNewPassword);
                 String passwordConfirm = enterNewPasswordConfirm.getText().toString().trim();
 
                 if (maybe_password.isError()) {
@@ -61,13 +58,13 @@ public class PasswordResetForm extends AppCompatActivity {
 
                 Password password = maybe_password.unwrap();
 
-                if (!password.validate_other(password)) {
+                if (!password.validateOther(password)) {
                     Toast.makeText(PasswordResetForm.this, "Invalid new password", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 FirebaseUser user = fAuth.getCurrentUser();
                 if (user != null) {
-                    user.updatePassword(password.to_string()).addOnCompleteListener(new OnCompleteListener<Void>() {
+                    user.updatePassword(password.toString()).addOnCompleteListener(new OnCompleteListener<Void>() {
                         @Override
                         public void onComplete(@NonNull Task<Void> task) {
                             if (task.isSuccessful()) {

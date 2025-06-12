@@ -1,4 +1,4 @@
-package com.example.quickcash3130.core.user_attributes;
+package com.example.quickcash3130.core.UserAttributes;
 
 import android.widget.EditText;
 
@@ -19,7 +19,7 @@ public class Password {
      * This is the function to use if you want to also hash the password.
      * @return The construct password
      */
-    public static Result<Password> from_string(String password) {
+    public static Result<Password> fromString(String password) {
 
         String trimmed_password = password.trim();
 
@@ -50,7 +50,7 @@ public class Password {
      * @param password_hash The password hash.
      * @return A Constructed password object.
      */
-    public static Password from_hash(String password_hash) {
+    public static Password fromHash(String password_hash) {
         return new Password(password_hash);
     }
 
@@ -58,7 +58,7 @@ public class Password {
      * Returns the inner hashed password.
      * @return The hashed password text.
      */
-    public String to_string() {
+    public String toString() {
         return this.password;
     }
 
@@ -67,7 +67,7 @@ public class Password {
      * @param other_password The other password.
      * @return True or false depending of if the passwords match.
      */
-    public boolean validate_other(Password other_password) {
+    public boolean validateOther(Password other_password) {
         // Returns if they equal.
         return (other_password.password.equals(this.password));
     }
@@ -77,10 +77,10 @@ public class Password {
      * @param other_password The other un-hashed password.
      * @return True or false depending of if the passwords match.
      */
-    public boolean validate_other(String other_password) {
+    public boolean validateOther(String other_password) {
         // This function may be changed to allow for the other password to either be hashed or not.
         // This would mean passing the validation with either.
-        Result<Password> other_as_password = Password.from_string(other_password);
+        Result<Password> other_as_password = Password.fromString(other_password);
         if (other_as_password.isError()) {
             return false;
         }
@@ -97,9 +97,9 @@ public class Password {
      * @param component This is the component the password is being built from.
      * @return The constructed password.
      */
-    public static Result<Password> from_edit_text(EditText component) {
+    public static Result<Password> fromEditText(EditText component) {
         String inner = component.getText().toString();
-        return Password.from_string(inner);
+        return Password.fromString(inner);
     }
 
 }

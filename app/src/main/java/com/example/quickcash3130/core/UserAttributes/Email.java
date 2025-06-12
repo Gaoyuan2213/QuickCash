@@ -1,4 +1,4 @@
-package com.example.quickcash3130.core.user_attributes;
+package com.example.quickcash3130.core.UserAttributes;
 
 import android.widget.EditText;
 
@@ -32,7 +32,7 @@ public class Email {
      * Gets the email as a string.
      * @return The email address as a string.
      */
-    public String to_string() {
+    public String toString() {
         return this.inner;
     }
 
@@ -43,7 +43,7 @@ public class Email {
      * @see RegistrationUnitTests#test_email_validation
      * @noinspection JavadocReference
      */
-    public static Result<Email> from_string(String email) {
+    public static Result<Email> fromString(String email) {
         String trimmed_email = email.trim();
         String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^-]+@[a-zA-Z0-9.-]+$";
         Pattern pattern = Pattern.compile(emailRegex);
@@ -60,11 +60,11 @@ public class Email {
      * Tries to build an email object from the passed object.
      * @param inner The value being used to get the email.
      * @return        A result type with an error if it is invalid and the inner email if it is valid.
-     * @see Email#from_string(String)
+     * @see Email#fromString(String)
      */
-    public static Result<Email> from_edit_text(EditText inner) {
+    public static Result<Email> fromEditText(EditText inner) {
         String message = inner.getText().toString();
-        return Email.from_string(message);
+        return Email.fromString(message);
     }
 
 }

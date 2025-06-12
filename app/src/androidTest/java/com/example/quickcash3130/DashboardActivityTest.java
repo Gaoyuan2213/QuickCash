@@ -13,7 +13,7 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.UiDevice;
 
-import com.example.quickcash3130.core.user_attributes.Role;
+import com.example.quickcash3130.core.UserAttributes.Role;
 
 import org.junit.Before;
 import org.junit.Test;
