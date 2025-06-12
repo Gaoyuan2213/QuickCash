@@ -1,13 +1,8 @@
 package com.example.quickcash3130.core;
 
-import com.example.quickcash3130.core.user_attributes.Email;
-import com.example.quickcash3130.core.user_attributes.ID;
-import com.example.quickcash3130.core.user_attributes.Role;
-import com.example.quickcash3130.core.user_attributes.RoleList;
-import com.example.quickcash3130.core.user_attributes.Username;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.example.quickcash3130.core.UserAttributes.Email;
+import com.example.quickcash3130.core.UserAttributes.RoleList;
+import com.example.quickcash3130.core.UserAttributes.Username;
 
 public class User {
 

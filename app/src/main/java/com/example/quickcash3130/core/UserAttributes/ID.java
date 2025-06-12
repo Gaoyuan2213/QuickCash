@@ -1,4 +1,4 @@
-package com.example.quickcash3130.core.user_attributes;
+package com.example.quickcash3130.core.UserAttributes;
 
 public class ID {
 
@@ -11,7 +11,7 @@ public class ID {
         this.inner = id;
     }
 
-    public String get_id() {
+    public String getId() {
         return this.inner;
     }
 

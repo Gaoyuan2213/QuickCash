@@ -1,20 +1,20 @@
 package com.example.quickcash3130;
 import static org.junit.Assert.assertFalse;
 
-import com.example.quickcash3130.core.user_attributes.Email;
+import com.example.quickcash3130.core.UserAttributes.Email;
 
 import org.junit.Test;
 public class ResetPasswordUnitTests {
 
     @Test
     public void validEmailTest() {
-        Email.from_string("garfieldthecat@gmail.com").unwrap();
-        Email.from_string("odiethedog@yahoo.com").unwrap();
-        Email.from_string("jonthehuman@dal.ca").unwrap();
+        Email.fromString("garfieldthecat@gmail.com").unwrap();
+        Email.fromString("odiethedog@yahoo.com").unwrap();
+        Email.fromString("jonthehuman@dal.ca").unwrap();
 
-        assertFalse(Email.from_string("cat").isOk());
-        assertFalse(Email.from_string("@dog").isOk());
-        assertFalse(Email.from_string("").isOk());
+        assertFalse(Email.fromString("cat").isOk());
+        assertFalse(Email.fromString("@dog").isOk());
+        assertFalse(Email.fromString("").isOk());
     }
 
     @Test

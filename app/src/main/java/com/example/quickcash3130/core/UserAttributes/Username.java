@@ -1,4 +1,4 @@
-package com.example.quickcash3130.core.user_attributes;
+package com.example.quickcash3130.core.UserAttributes;
 
 import android.widget.EditText;
 
@@ -17,7 +17,7 @@ public class Username {
      * @param username The string representation of the username.
      * @return A result object representing if the username was created successfully.
      */
-    public static Result<Username> from_string(String username) {
+    public static Result<Username> fromString(String username) {
 
         String specialChars = "!@#$%^&*()_+-=[]{};':\",./<>?";
 
@@ -52,7 +52,7 @@ public class Username {
      * Returns the inner username.
      * @return The username associated with the object.
      */
-    public String to_string() {
+    public String toString() {
         return this.inner;
     }
 
@@ -61,9 +61,9 @@ public class Username {
      * @param object The [`EditText`] being passed to construct the value
      * @return A result object with either a username or an error.
      */
-    public static Result<Username> from_edit_text(EditText object) {
+    public static Result<Username> fromEditText(EditText object) {
         String inner = object.getText().toString();
-        return Username.from_string(inner);
+        return Username.fromString(inner);
     }
 
 }
