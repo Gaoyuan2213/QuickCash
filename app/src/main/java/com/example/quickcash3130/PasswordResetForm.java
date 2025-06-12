@@ -15,6 +15,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.quickcash3130.core.rust_types.Result;
+import com.example.quickcash3130.core.user_attributes.Password;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
@@ -46,26 +48,28 @@ public class PasswordResetForm extends AppCompatActivity {
         submitNewPassword.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String password = enterNewPassword.getText().toString().trim();
+                Result<Password> maybe_password = Password.from_edit_text(enterNewPassword);
                 String passwordConfirm = enterNewPasswordConfirm.getText().toString().trim();
-                if (password.isEmpty()) {
-                    Toast.makeText(PasswordResetForm.this, "Please enter a new password", Toast.LENGTH_SHORT).show();
+
+                if (maybe_password.isError()) {
+                    Toast.makeText(
+                            PasswordResetForm.this,
+                            maybe_password.getError().getMessage(),
+                            Toast.LENGTH_SHORT).show();
+                    return;
                 }
-                else if (passwordConfirm.isEmpty()) {
-                    Toast.makeText(PasswordResetForm.this, "Please confirm your new password", Toast.LENGTH_SHORT).show();
-                }
-                else if (!password.equals(passwordConfirm)) {
-                    Toast.makeText(PasswordResetForm.this, "Passwords must match", Toast.LENGTH_SHORT).show();
-                }
-                else if (!Registration.isValidPassword(password)) {
+
+                Password password = maybe_password.unwrap();
+
+                if (!password.validate_other(password)) {
                     Toast.makeText(PasswordResetForm.this, "Invalid new password", Toast.LENGTH_SHORT).show();
+                    return;
                 }
-                else {
-                    FirebaseUser user = fAuth.getCurrentUser();
-                    if (user != null) {
-                        user.updatePassword(password).addOnCompleteListener(new OnCompleteListener<Void>() {
-                            @Override
-                            public void onComplete(@NonNull Task<Void> task) {
+                FirebaseUser user = fAuth.getCurrentUser();
+                if (user != null) {
+                    user.updatePassword(password.to_string()).addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
                             if (task.isSuccessful()) {
                                 Toast.makeText(PasswordResetForm.this, "Password updated successfully", Toast.LENGTH_SHORT).show();
                                 finish();
@@ -73,13 +77,13 @@ public class PasswordResetForm extends AppCompatActivity {
                             else {
                                 Toast.makeText(PasswordResetForm.this, "Failed to update password", Toast.LENGTH_SHORT).show();
                             }
-                            }
-                        });
-                    }
-                    else {
-                        Toast.makeText(PasswordResetForm.this, "User is not authenticated", Toast.LENGTH_SHORT).show();
-                    }
+                        }
+                    });
                 }
+                else {
+                    Toast.makeText(PasswordResetForm.this, "User is not authenticated", Toast.LENGTH_SHORT).show();
+                }
+
             }
         });
     }
