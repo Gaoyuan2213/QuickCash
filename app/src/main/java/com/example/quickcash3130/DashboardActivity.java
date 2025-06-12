@@ -1,9 +1,16 @@
 package com.example.quickcash3130;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -14,62 +21,85 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 public class DashboardActivity extends AppCompatActivity {
 
-    private TextView roleTextView;
-    private TextView welcomeTextView;
+
+
+    DatabaseReference userRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        roleTextView = findViewById(R.id.roleTextView);
-        welcomeTextView = findViewById(R.id.welcomeTextView);
 
-
-
+        String role = getIntent().getStringExtra("role");
+        if(role!=null) {
+            updateInterface(role);
+        }
         loadUserRole();
+
+
+
     }
 
-    private void loadUserRole() {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) {
-            Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
+    public void loadUserRole() {
+        Spinner spinner = findViewById(R.id.spinner);
+        List<String> roles = new ArrayList<>();
+        roles.add(Roles.EMPLOYEE.toString());
+        roles.add(Roles.EMPLOYER.toString());
+        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
+                androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, roles);
+        spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
+        spinner.setAdapter(spinnerAdapter);
+        setupRoleSpinnerListener(spinner);
 
-        String userId = user.getUid();
-        DatabaseReference userRef = FirebaseDatabase.getInstance()
-                .getReference("users")
-                .child(userId);
-
-        userRef.addListenerForSingleValueEvent(new ValueEventListener() {
+    }
+    public void setupRoleSpinnerListener(Spinner role_Spinner){
+        role_Spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onDataChange(DataSnapshot snapshot) {
-                if (snapshot.exists()) {
-                    String username = snapshot.child("username").getValue(String.class);
-                    String role = snapshot.child("roles").child("0").getValue(String.class);
-
-                    welcomeTextView.setText("Welcome, " + username + "!");
-                    roleTextView.setText("Your role is: " + role);
-
-                    // Optional: Dynamically show content
-                    if (role.equals("EMPLOYER")) {
-                        // show employer-specific UI
-                    } else if (role.equals("EMPLOYEE")) {
-                        // show employee-specific UI
-                    }
-                } else {
-                    Toast.makeText(DashboardActivity.this, "User data not found", Toast.LENGTH_SHORT).show();
-                }
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selectedRole = parent.getItemAtPosition(position).toString();
+                updateInterface(selectedRole);
+                saveRole_Information(selectedRole);
             }
 
             @Override
-            public void onCancelled(DatabaseError error) {
-                Toast.makeText(DashboardActivity.this, "Failed to load user role", Toast.LENGTH_SHORT).show();
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Optional: handle nothing selected
             }
         });
+
     }
+    public void updateInterface(String Selected){
+        TextView welcomeTextView = findViewById(R.id.welcomeTextView);
+        String message;
+        message = "Welcome"+Selected;
+        if(Selected.equals(Roles.EMPLOYEE.toString())){
+            Button post_button = findViewById(R.id.Post);
+            Button find_button = findViewById(R.id.Find);
+            find_button.setVisibility(View.VISIBLE);
+            post_button.setVisibility(View.GONE);
+
+            welcomeTextView.setText(message);
+        } else if (Selected.equals(Roles.EMPLOYER.toString())) {
+            Button find_button = findViewById(R.id.Find);
+            Button post_button = findViewById(R.id.Post);
+            find_button.setVisibility(View.GONE);
+            post_button.setVisibility(View.VISIBLE);
+            welcomeTextView.setText(message);
+        }
+    }
+    public void saveRole_Information(String role_name){
+        DatabaseReference roleRef;
+        FirebaseDatabase database = FirebaseDatabase.getInstance();
+        roleRef = database.getReference("roles");
+        roleRef.setValue(role_name);
+
+    }
+
 }
