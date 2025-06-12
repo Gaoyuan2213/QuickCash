@@ -1,6 +1,7 @@
 package com.example.quickcash3130;
 
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
@@ -35,5 +36,19 @@ public class ResetPasswordUITest {
         context.startActivity(appIntent);
         device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
     }
-
+    @Test
+    public void testNavigateToPasswordResetForm() {
+        UiObject2 settingsBtn = device.wait(Until.findObject(By.res(launcherPackage, "settingsBtn")), LAUNCH_TIMEOUT);
+        assertNotNull("Settings button not found on login screen", settingsBtn);
+        settingsBtn.click();
+        UiObject2 resetPasswordBtn = device.wait(Until.findObject(By.res(launcherPackage, "resetPasswordBtn")), LAUNCH_TIMEOUT);
+        assertNotNull("Reset Password button not found in Settings screen", resetPasswordBtn);
+        resetPasswordBtn.click();
+        UiObject2 emailField = device.wait(Until.findObject(By.res(launcherPackage, "resetPasswordEmail")), LAUNCH_TIMEOUT);
+        assertNotNull("Email input field not found in ResetPassword screen", emailField);
+        emailField.setText("email@email.com");
+        UiObject2 submitButton = device.findObject(By.res(launcherPackage, "registrationSubmitBtn"));
+        assertNotNull("Submit button not found", submitButton);
+        submitButton.click();
+    }
 }

@@ -59,7 +59,7 @@ public class Registration extends AppCompatActivity {
 
         // Fields References
         usernameField = findViewById(R.id.registrationUsernameInputField);
-        emailField = findViewById(R.id.registrationEmailInput);
+        emailField = findViewById(R.id.resetPasswordEmail);
         passwordField = findViewById(R.id.registrationPasswordInputField);
         confirmPasswordField = findViewById(R.id.registrationConfirmPasswordInputField);
         signUpButton = findViewById(R.id.registrationSubmitBtn);
