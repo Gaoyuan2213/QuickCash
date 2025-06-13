@@ -90,12 +90,13 @@ public class MainActivity extends AppCompatActivity {
                     userRef.addListenerForSingleValueEvent(new ValueEventListener() {
                         @Override
                         public void onDataChange(DataSnapshot snapshot) {
-                            Email email = snapshot.child("email").getValue(Email.class);
-                            Role role = snapshot.child("roles").child("0").getValue(Role.class);
+                            String email_string = snapshot.child("email").getValue(String.class);
+                            String role_string = snapshot.child("roles").child("0").getValue(String.class);
 
-                            intent.putExtra("role", role.getRole());
-                            intent.putExtra("email", email.getInner());
                             intent.putExtra("uid", userid);
+                            intent.putExtra("role", role_string);
+                            intent.putExtra("email", email_string);
+
                             startActivity(intent);
                             // finish();
 

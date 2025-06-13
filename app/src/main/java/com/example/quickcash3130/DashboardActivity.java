@@ -33,6 +33,11 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        roleTextView = findViewById(R.id.roleTextView);
+        welcomeTextView = findViewById(R.id.welcomeTextView);
+        settingsBtn = findViewById(R.id.settingsBtn);
+
         setContentView(R.layout.activity_dashboard);
 
         ActivityResultLauncher<Intent> settingsLauncher = registerForActivityResult(
@@ -60,10 +65,6 @@ public class DashboardActivity extends AppCompatActivity {
             updateInterface(role);
         }
         setLogOutListener();
-
-        roleTextView = findViewById(R.id.roleTextView);
-        welcomeTextView = findViewById(R.id.welcomeTextView);
-        settingsBtn = findViewById(R.id.settingsBtn);
 
         initSettingsBtn();
 
@@ -102,8 +103,10 @@ public class DashboardActivity extends AppCompatActivity {
         logout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(DashboardActivity.this,MainActivity.class);
+                Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
                 startActivity(intent);
+            }
+        });
 
         loadUserRole();
         initSettingsBtn();

@@ -2,6 +2,8 @@ package com.example.quickcash3130.Core.UserAttributes;
 
 import androidx.annotation.NonNull;
 
+import com.example.quickcash3130.Core.RustTypes.Result;
+
 import java.util.ArrayList;
 
 public class RoleList {
@@ -60,9 +62,14 @@ public class RoleList {
      * @return A [`RoleList`] object.
      * @see RoleList#fromRole(Role)
      */
-    public static RoleList fromRoleString(@NonNull String role) {
-        Role role_val = Role.fromString(role);
-        return RoleList.fromRole(role_val);
+    public static Result<RoleList> fromRoleString(@NonNull String role) {
+        Result<Role> maybe_role = Role.fromString(role);
+
+        if (maybe_role.isError()) {
+            return Result.err(maybe_role.getError());
+        }
+
+        return Result.ok(RoleList.fromRole(maybe_role.unwrap()));
     }
 
 }

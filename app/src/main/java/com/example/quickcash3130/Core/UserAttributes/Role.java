@@ -2,6 +2,8 @@ package com.example.quickcash3130.Core.UserAttributes;
 
 import androidx.annotation.NonNull;
 
+import com.example.quickcash3130.Core.RustTypes.Result;
+
 public enum Role {
     /**
      * The employer role.
@@ -17,27 +19,28 @@ public enum Role {
      * @param role The String representation of the role
      * @return     Either an enum instance of the role or null (if invalid).
      */
-    public static Role fromString(String role) {
+    public static Result<Role> fromString(String role) {
         if (role.equals(Role.EMPLOYER.toString())) {
-            return Role.EMPLOYER;
+            return Result.ok(Role.EMPLOYER);
         }
         else if (role.equals(Role.EMPLOYEE.toString())) {
-            return Role.EMPLOYEE;
+            return Result.ok(Role.EMPLOYEE);
         }
         else {
-            return null;
+            return Result.err(new RuntimeException("Failed to get role from string: " + role));
         }
     }
 
-    /**
-     * Constructs a string from the enum instance.
-     * This is used to check against variants in [`Role::from_string`].
-     * This method should be used to serialize the role for things such as database storage.
-     * @return A string which contents were derived from the role.
-     */
-    public @NonNull String toString() {
-        return String.valueOf(this);
-    }
+    // /**
+    //  * Constructs a string from the enum instance.
+    //  * This is used to check against variants in [`Role::from_string`].
+    //  * This method should be used to serialize the role for things such as database storage.
+    //  * @return A string which contents were derived from the role.
+    //  */
+    // @Override
+    // public @NonNull String toString() {
+    //     return String.valueOf(this);
+    // }
 
     public @NonNull String getRole() {
         return this.toString();

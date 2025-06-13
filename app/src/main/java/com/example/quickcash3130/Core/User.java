@@ -1,11 +1,20 @@
 package com.example.quickcash3130.Core;
 
+import android.widget.Toast;
+
+import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.RoleList;
 import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.DashboardActivity;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class User {
@@ -66,5 +75,54 @@ public class User {
     public void setRoles(RoleList roles) {
         this.roles = roles;
     }
+
+    // public Result<User> fromFirebase(FirebaseDatabase firebase, String uid) {
+    //     DatabaseReference dbref = firebase.getReference("users").child(uid);
+
+    //     Result<User> response;
+
+    //     dbref.addListenerForSingleValueEvent(new ValueEventListener() {
+    //         @Override
+    //         public void onDataChange(DataSnapshot snapshot) {
+    //             if (snapshot.exists()) {
+
+    //                 String id_string = snapshot.child("id").getValue(String.class);
+    //                 String username_string = snapshot.child("username").getValue(String.class);
+    //                 String email_string = snapshot.child("email").getValue(String.class);
+    //                 List<String> role_list_string = snapshot.child("roles").getValue(ArrayList.class>);
+
+    //                 Result<Username> maybe_username = Username.fromString(username_string);
+    //                 Result<Email> maybe_email = Email.fromString(email_string);
+    //                 RoleList role_list = RoleList.fromRoleString(role_list_string.get(0));
+
+    //                 if (maybe_username.isError()) {
+    //                     response = Result.err(maybe_username.getError());
+    //                     return;
+    //                 }
+    //                 if (maybe_email.isError()) {
+    //                     response = Result.err(maybe_email.getError());
+    //                     return;
+    //                 }
+
+
+    //                 User new_user = new User(id_string,
+    //                         maybe_username.getOrElse("NOT_FOUND"),
+    //                         maybe_email.getOrElse("NOT_FOUND"),
+    //                         role_list);
+
+    //                 response = Result.ok(new_user);
+    //                 return;
+
+    //             } else {
+    //                 response = Result.err(new RuntimeException("Failed to get DB reference!"));
+    //                 return;
+    //             }
+    //         }
+
+    //     });
+
+    //     return response;
+
+    // }
 
 }
