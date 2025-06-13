@@ -41,6 +41,7 @@ public class PasswordResetForm extends AppCompatActivity {
         enterNewPassword = findViewById(R.id.editTextTextPassword);
         enterNewPasswordConfirm = findViewById(R.id.editTextTextPassword3);
         submitNewPassword = findViewById(R.id.passwordConfirmButton);
+        fAuth = FirebaseAuth.getInstance();
 
         submitNewPassword.setOnClickListener(new View.OnClickListener() {
             @Override
