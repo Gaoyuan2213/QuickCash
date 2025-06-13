@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class ResetPassword extends AppCompatActivity {
     EditText enterEmailField;
@@ -43,21 +44,21 @@ public class ResetPassword extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 String email = enterEmailField.getText().toString().trim();
+                FirebaseUser currentUser = fAuth.getCurrentUser();
                 if (email.isEmpty()) {
                     Toast.makeText(ResetPassword.this, "Please enter a email", Toast.LENGTH_SHORT).show();
                 }
+                else if (currentUser == null) {
+                    Toast.makeText(ResetPassword.this, "Error: user not logged in", Toast.LENGTH_SHORT).show();
+                }
                 else {
-                    FirebaseAuth.getInstance().sendPasswordResetEmail(email).addOnCompleteListener(new OnCompleteListener<Void>() {
-                        @Override
-                        public void onComplete(@NonNull Task<Void> task) {
-                            if (task.isSuccessful()) {
-                                startActivity(new Intent(ResetPassword.this, PasswordResetForm.class));
-                            }
-                            else {
-                                Toast.makeText(ResetPassword.this, "Error: password cannot be reset", Toast.LENGTH_SHORT).show();
-                            }
-                        }
-                    });
+                    String userEmail = currentUser.getEmail();
+                    if (email.equals(userEmail)) {
+                        startActivity(new Intent(ResetPassword.this, PasswordResetForm.class));
+                    }
+                    else {
+                        Toast.makeText(ResetPassword.this, "Error: invalid email", Toast.LENGTH_SHORT).show();
+                    }
                 }
             }
         });
