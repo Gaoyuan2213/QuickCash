@@ -132,7 +132,10 @@ public class DashboardActivity extends AppCompatActivity {
                     String username = snapshot.child("username").getValue(String.class);
                     String role = snapshot.child("roles").child("0").getValue(String.class);
 
+                    welcomeTextView = findViewById(R.id.welcomeTextView);
                     welcomeTextView.setText("Welcome, " + username + "!");
+
+                    roleTextView = findViewById(R.id.roleTextView);
                     roleTextView.setText("Your role is: " + role);
 
                     // Optional: Dynamically show content
@@ -154,7 +157,7 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void initSettingsBtn() {
-        settingsBtn.setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.settingsBtn).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), SettingsActivity.class);
