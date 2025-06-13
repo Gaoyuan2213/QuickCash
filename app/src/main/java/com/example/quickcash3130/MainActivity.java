@@ -1,6 +1,8 @@
 package com.example.quickcash3130;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -81,7 +83,7 @@ public class MainActivity extends AppCompatActivity {
             .addOnCompleteListener(task -> {
                 if (task.isSuccessful()) {
                     // Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(MainActivity.this, DashboardActivity.class); // User story 4
+                    Intent intent = new Intent(getApplicationContext(), DashboardActivity.class); // User story 4
                     String userid = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();
                     userRef = FirebaseDatabase.getInstance()
                         .getReference("users")
@@ -93,9 +95,14 @@ public class MainActivity extends AppCompatActivity {
                             String email_string = snapshot.child("email").getValue(String.class);
                             String role_string = snapshot.child("roles").child("0").getValue(String.class);
 
-                            intent.putExtra("uid", userid);
-                            intent.putExtra("role", role_string);
-                            intent.putExtra("email", email_string);
+                            SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+                            SharedPreferences.Editor editor = prefs.edit();
+
+                            editor.putString("uid", userid);
+                            editor.putString("role", role_string);
+                            editor.putString("email", email_string);
+
+                            editor.apply();
 
                             startActivity(intent);
                             // finish();

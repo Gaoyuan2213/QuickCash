@@ -1,14 +1,15 @@
 package com.example.quickcash3130;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.quickcash3130.Core.UserAttributes.Role;
@@ -30,6 +31,8 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView welcomeTextView;
     private Button settingsBtn;
 
+    final String TAG = "DASHBOARD";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,36 +43,26 @@ public class DashboardActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_dashboard);
 
-        ActivityResultLauncher<Intent> settingsLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                        String selectedRole = result.getData().getStringExtra("role");
+        // Handles if a string extra was added for the role
+        String new_role = getIntent().getStringExtra("role");
+        if (new_role != null) {
+            saveRoleInformation(new_role);
+        }
 
-                        assert selectedRole != null;
-                        updateInterface(selectedRole);
-                    }
-                }
-        );
-        Button settingsButton = findViewById(R.id.settingsButton);
-        settingsButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, SettingsActivity.class);
-            settingsLauncher.launch(intent);
-        });
+        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+        String role = prefs.getString("role", "");
+        String email = prefs.getString("email", "");
 
-        String role = getIntent().getStringExtra("role");
-
-        email = getIntent().getStringExtra("email");
-
-        if (email == null) {
+        if (email.equals("")) {
+            Log.w(TAG, "You no longer have an email as an `extra` context attribute. Redirecting to home page!");
             Intent intent = new Intent(this, MainActivity.class);
             startActivity(intent);
         }
 
-        assert email != null;
-        if (role!=null) {
+        if (role.equals("")) {
             updateInterface(role);
         }
+
         setLogOutListener();
 
         initSettingsBtn();
@@ -77,7 +70,7 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     public void updateInterface(String Selected){
-        saveRole_Information(Selected);
+        saveRoleInformation(Selected);
         TextView welcomeTextView = findViewById(R.id.welcomeTextView);
         String message;
         message = "Welcome,"+" your role is "+Selected+" your email is "+ email;
@@ -95,15 +88,29 @@ public class DashboardActivity extends AppCompatActivity {
             welcomeTextView.setText(message);
         }
     }
-    public void saveRole_Information(String role_name){
+    public void saveRoleInformation(String role_name){
+
+        if (role_name == null) {
+            return;
+        }
+
+        roleTextView.setText("Your role is: " + role_name);
+
         DatabaseReference roleRef;
         FirebaseDatabase database = FirebaseDatabase.getInstance();
-        String uid = getIntent().getStringExtra("uid");
+
+        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+        String uid = prefs.getString("uid", null);
+
         assert uid != null;
+
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString("role", role_name);
+
         roleRef = database.getReference("users").child(uid).child("roles").child("0");
         roleRef.setValue(role_name);
-
     }
+
     public void setLogOutListener(){
         Button logout = findViewById(R.id.logoutButton);
         logout.setOnClickListener(new View.OnClickListener() {
@@ -134,25 +141,29 @@ public class DashboardActivity extends AppCompatActivity {
         userRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
-                if (snapshot.exists()) {
-                    String username = snapshot.child("username").getValue(String.class);
-                    String role = snapshot.child("roles").child("0").getValue(String.class);
-
-                    welcomeTextView = findViewById(R.id.welcomeTextView);
-                    welcomeTextView.setText("Welcome, " + username + "!");
-
-                    roleTextView = findViewById(R.id.roleTextView);
-                    roleTextView.setText("Your role is: " + role);
-
-                    // Optional: Dynamically show content
-                    if (role.equals("EMPLOYER")) {
-                        // show employer-specific UI
-                    } else if (role.equals("EMPLOYEE")) {
-                        // show employee-specific UI
-                    }
-                } else {
-                    Toast.makeText(DashboardActivity.this, "User data not found", Toast.LENGTH_SHORT).show();
+                if (!snapshot.exists()) {
+                    return;
                 }
+                String username = snapshot.child("username").getValue(String.class);
+                String role = snapshot.child("roles").child("0").getValue(String.class);
+
+                welcomeTextView = findViewById(R.id.welcomeTextView);
+                welcomeTextView.setText("Welcome, " + username + "!");
+
+                roleTextView = findViewById(R.id.roleTextView);
+                roleTextView.setText("Your role is: " + role);
+
+                SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+                SharedPreferences.Editor editor = prefs.edit();
+                editor.putString("role", role);
+
+                // Optional: Dynamically show content
+                if (role.equals("EMPLOYER")) {
+                    // show employer-specific UI
+                } else if (role.equals("EMPLOYEE")) {
+                    // show employee-specific UI
+                }
+
             }
 
             @Override
@@ -166,7 +177,7 @@ public class DashboardActivity extends AppCompatActivity {
         findViewById(R.id.settingsButton).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getApplicationContext(), SettingsActivity.class);
+                Intent intent = new Intent(DashboardActivity.this, SettingsActivity.class);
                 startActivity(intent);
             }
         });

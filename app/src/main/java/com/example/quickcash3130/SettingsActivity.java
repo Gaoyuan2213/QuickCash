@@ -66,7 +66,7 @@ public class SettingsActivity extends AppCompatActivity {
         closeSettingsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getApplicationContext(), DashboardActivity.class);
+                Intent intent = new Intent(SettingsActivity.this, DashboardActivity.class);
                 SettingsActivity.this.startActivity(intent);
             }
         });
@@ -95,7 +95,7 @@ public class SettingsActivity extends AppCompatActivity {
         resetPasswordBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(getApplicationContext(), ResetPassword.class));
+                startActivity(new Intent(SettingsActivity.this, ResetPassword.class));
             }
         });
     }
@@ -106,7 +106,7 @@ public class SettingsActivity extends AppCompatActivity {
             public void onClick(View v) {
                 firebaseManager.signOut();
                 Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_LONG).show();
-                Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
                 SettingsActivity.this.startActivity(intent);
             }
         });
@@ -117,20 +117,18 @@ public class SettingsActivity extends AppCompatActivity {
             @Override
             public void onCheckedChanged(RadioGroup group, int checkedId) {
                 // checkedId is the ID of the RadioButton that is now checked
+                Intent intent = new Intent(SettingsActivity.this, DashboardActivity.class);
+
                 if (checkedId == R.id.Employee_radio) {
                     // Employee selected
-                    Intent resultIntent = new Intent();
-                    resultIntent.putExtra("role", Role.EMPLOYEE.toString());
-                    setResult(RESULT_OK,resultIntent);
-                    finish();
+                    intent.putExtra("role", Role.EMPLOYEE.toString());
                 } else if (checkedId == R.id.Employer_radio) {
                     // Employer selected
-                    Intent resultIntent = new Intent();
-                    resultIntent.putExtra("role", Role.EMPLOYER.toString());
-                    setResult(RESULT_OK,resultIntent);
-                    finish();
-
+                    intent.putExtra("role", Role.EMPLOYER.toString());
                 }
+                setResult(RESULT_OK, intent);
+                finish();
+
             }
         });
 
