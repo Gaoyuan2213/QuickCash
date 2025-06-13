@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -17,6 +18,8 @@ import android.content.Intent;
 import android.widget.Toast;
 import com.google.firebase.auth.FirebaseAuth;
 
+import com.example.quickcash3130.Core.UserAttributes.Role;
+
 public class SettingsActivity extends AppCompatActivity {
 
     private Button closeSettingsBtn;
@@ -25,6 +28,7 @@ public class SettingsActivity extends AppCompatActivity {
     private Button logoutCancelBtn;
     private Button logoutConfirmBtn;
     private Button resetPasswordBtn;
+    private RadioGroup role_choose;
     private FirebaseManager firebaseManager;
 
     @Override
@@ -42,6 +46,7 @@ public class SettingsActivity extends AppCompatActivity {
         getViewElements();
         initCloseSettingsBtn();
         initLogoutBtn();
+        set_radio_role_listener();
     }
 
     public void setFirebaseManager(FirebaseManager firebaseManager) {
@@ -106,4 +111,29 @@ public class SettingsActivity extends AppCompatActivity {
             }
         });
     }
+    public void set_radio_role_listener(){
+        role_choose = findViewById(R.id.Roles);
+        role_choose.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                // checkedId is the ID of the RadioButton that is now checked
+                if (checkedId == R.id.Employee_radio) {
+                    // Employee selected
+                    Intent resultIntent = new Intent();
+                    resultIntent.putExtra("role", Role.EMPLOYEE.toString());
+                    setResult(RESULT_OK,resultIntent);
+                    finish();
+                } else if (checkedId == R.id.Employer_radio) {
+                    // Employer selected
+                    Intent resultIntent = new Intent();
+                    resultIntent.putExtra("role", Role.EMPLOYER.toString());
+                    setResult(RESULT_OK,resultIntent);
+                    finish();
+
+                }
+            }
+        });
+
+    }
+
 }

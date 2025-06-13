@@ -7,20 +7,30 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.core.rust_types.Result;
-import com.example.quickcash3130.core.UserAttributes.Email;
-import com.example.quickcash3130.core.UserAttributes.Password;
+import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.Password;
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.Core.UserAttributes.RoleList;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+
+import java.util.Objects;
 
 public class MainActivity extends AppCompatActivity {
 
     Button registerBtn;
-
+    DatabaseReference userRef;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,17 +77,40 @@ public class MainActivity extends AppCompatActivity {
         Email email = maybe_email.unwrap();
         Password password = maybe_password.unwrap();
 
-        FirebaseAuth.getInstance().signInWithEmailAndPassword(email.toString(), password.toString())
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
-                        Intent intent = new Intent(MainActivity.this, DashboardActivity.class); // User story 4
-                        startActivity(intent);
-                        finish();
-                    } else {
-                        String message = task.getException().getMessage();
-                        Toast.makeText(MainActivity.this, "Login failed: " + message, Toast.LENGTH_SHORT).show();
-                    }
-                });
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email.getInner(), password.getInner())
+            .addOnCompleteListener(task -> {
+                if (task.isSuccessful()) {
+                    // Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(MainActivity.this, DashboardActivity.class); // User story 4
+                    String userid = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();
+                    userRef = FirebaseDatabase.getInstance()
+                        .getReference("users")
+                        .child(userid);
+
+                    userRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(DataSnapshot snapshot) {
+                            Email email = snapshot.child("email").getValue(Email.class);
+                            Role role = snapshot.child("roles").child("0").getValue(Role.class);
+
+                            intent.putExtra("role", role.getRole());
+                            intent.putExtra("email", email.getInner());
+                            intent.putExtra("uid", userid);
+                            startActivity(intent);
+                            // finish();
+
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+                            Toast.makeText(MainActivity.this, "Failed to get role", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                } else {
+                    String message = task.getException().getMessage();
+                    Toast.makeText(MainActivity.this, "Login failed: " + message, Toast.LENGTH_SHORT).show();
+                }
+            });
+
     }
 }

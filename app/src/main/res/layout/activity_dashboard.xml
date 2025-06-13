@@ -29,4 +29,37 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp" />
 
+    <TextView
+        android:id="@+id/welcomeTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Welcome"
+        android:text="Welcome!"
+        android:textSize="22sp" />
+
+    <Button
+        android:id="@+id/settingsButton"
+        android:text="Settings"
+        android:layout_marginTop="30dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/logoutButton"
+        android:text="Logout"
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/Find"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Find a job" />
+
+    <Button
+        android:id="@+id/Post"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Post a job" />
 </LinearLayout>
