@@ -4,9 +4,9 @@ package com.example.quickcash3130;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-import com.example.quickcash3130.core.UserAttributes.Email;
-import com.example.quickcash3130.core.UserAttributes.Password;
-import com.example.quickcash3130.core.UserAttributes.Username;
+import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.Password;
+import com.example.quickcash3130.Core.UserAttributes.Username;
 
 public class LoginValidatorTest {
 

@@ -1,8 +1,12 @@
-package com.example.quickcash3130.core;
+package com.example.quickcash3130.Core;
 
-import com.example.quickcash3130.core.UserAttributes.Email;
-import com.example.quickcash3130.core.UserAttributes.RoleList;
-import com.example.quickcash3130.core.UserAttributes.Username;
+import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.Password;
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.Core.UserAttributes.RoleList;
+import com.example.quickcash3130.Core.UserAttributes.Username;
+
+import java.util.List;
 
 public class User {
 
@@ -35,6 +39,32 @@ public class User {
 
     public User(String id, Username username, Email email) {
         this(id, username, email, (RoleList) null);
+    }
+
+    // Getters
+    public String getUsername() {
+        return this.username.toString();
+    }
+
+    public String getEmail() {
+        return this.email.toString();
+    }
+
+    public List<Role> getRoles() {
+        return this.roles.getInner();
+    }
+
+    // Setters
+    public void setUsername(Username username) {
+        this.username = username;
+    }
+
+    public void setEmail(Email email) {
+        this.email = email;
+    }
+
+    public void setRoles(RoleList roles) {
+        this.roles = roles;
     }
 
 }

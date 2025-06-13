@@ -1,4 +1,6 @@
-package com.example.quickcash3130.core.UserAttributes;
+package com.example.quickcash3130.Core.UserAttributes;
+
+import androidx.annotation.NonNull;
 
 public enum Role {
     /**
@@ -33,8 +35,12 @@ public enum Role {
      * This method should be used to serialize the role for things such as database storage.
      * @return A string which contents were derived from the role.
      */
-    public String toString() {
+    public @NonNull String toString() {
         return String.valueOf(this);
+    }
+
+    public @NonNull String getRole() {
+        return this.toString();
     }
 
     /**
@@ -42,7 +48,7 @@ public enum Role {
      * This was initially built such that the dashboard can have a nice way of greeting users.
      * @return A welcome message string, dependent on the role.
      */
-    public String getWelcomeMessage() {
+    public @NonNull String getWelcomeMessage() {
 
         if (this == Role.EMPLOYEE) {
             return "Welcome, Employer!";

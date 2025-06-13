@@ -1,17 +1,19 @@
-package com.example.quickcash3130.core.UserAttributes;
+package com.example.quickcash3130.Core.UserAttributes;
 
 import android.widget.EditText;
 
-import com.example.quickcash3130.core.rust_types.Result;
+import androidx.annotation.NonNull;
+
+import com.example.quickcash3130.Core.RustTypes.Result;
 
 import java.util.regex.Pattern;
 
 public class Password {
 
-    private final String password;
+    private final @NonNull String inner;
 
-    private Password(String password) {
-        this.password = password.trim();
+    private Password(@NonNull String password) {
+        this.inner = password.trim();
     }
 
     /**
@@ -19,7 +21,7 @@ public class Password {
      * This is the function to use if you want to also hash the password.
      * @return The construct password
      */
-    public static Result<Password> fromString(String password) {
+    public static Result<Password> fromString(@NonNull String password) {
 
         String trimmed_password = password.trim();
 
@@ -50,7 +52,7 @@ public class Password {
      * @param password_hash The password hash.
      * @return A Constructed password object.
      */
-    public static Password fromHash(String password_hash) {
+    public static Password fromHash(@NonNull String password_hash) {
         return new Password(password_hash);
     }
 
@@ -58,8 +60,12 @@ public class Password {
      * Returns the inner hashed password.
      * @return The hashed password text.
      */
-    public String toString() {
-        return this.password;
+    public @NonNull String toString() {
+        return this.inner;
+    }
+
+    public @NonNull String getInner() {
+        return this.inner;
     }
 
     /**
@@ -69,7 +75,7 @@ public class Password {
      */
     public boolean validateOther(Password other_password) {
         // Returns if they equal.
-        return (other_password.password.equals(this.password));
+        return (other_password.inner.equals(this.inner));
     }
 
     /**
@@ -77,7 +83,7 @@ public class Password {
      * @param other_password The other un-hashed password.
      * @return True or false depending of if the passwords match.
      */
-    public boolean validateOther(String other_password) {
+    public boolean validateOther(@NonNull String other_password) {
         // This function may be changed to allow for the other password to either be hashed or not.
         // This would mean passing the validation with either.
         Result<Password> other_as_password = Password.fromString(other_password);
@@ -89,7 +95,7 @@ public class Password {
         // Returns if they equal.
         // I'm not calling the operator over-written method here because I don't want to
         // accidentally do a recursion in the future.
-        return (other_as_validated_password.password.equals(this.password));
+        return (other_as_validated_password.inner.equals(this.inner));
     }
 
     /**

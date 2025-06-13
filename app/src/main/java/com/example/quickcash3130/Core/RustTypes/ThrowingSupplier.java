@@ -1,4 +1,4 @@
-package com.example.quickcash3130.core.rust_types;
+package com.example.quickcash3130.Core.RustTypes;
 
 @FunctionalInterface
 public interface ThrowingSupplier<S> {

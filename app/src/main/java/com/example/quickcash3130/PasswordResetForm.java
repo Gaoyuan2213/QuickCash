@@ -13,8 +13,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.core.rust_types.Result;
-import com.example.quickcash3130.core.UserAttributes.Password;
+import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
