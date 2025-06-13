@@ -100,6 +100,7 @@ public class Registration extends AppCompatActivity {
                         // If we can connect
                         if (!task.isSuccessful()) {
                             String message;
+
                             Exception e = task.getException();
                             if (e instanceof FirebaseAuthUserCollisionException) {
                                 message = "Email already registered.";

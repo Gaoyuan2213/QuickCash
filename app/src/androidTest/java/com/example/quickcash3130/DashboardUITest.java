@@ -54,4 +54,5 @@ public class DashboardUITest
         onView(withId(R.id.Employee_radio)).perform(click());
         onView(withId(R.id.welcomeTextView)).check(matches(withText(containsString(Roles.EMPLOYEE.toString()))));
     }
+
 }
