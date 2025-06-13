@@ -36,7 +36,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
-        settingsBtn = findViewById(R.id.settingsBtn);
+        settingsBtn = findViewById(R.id.settingsButton);
 
         setContentView(R.layout.activity_dashboard);
 
@@ -60,6 +60,12 @@ public class DashboardActivity extends AppCompatActivity {
         String role = getIntent().getStringExtra("role");
 
         email = getIntent().getStringExtra("email");
+
+        if (email == null) {
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+        }
+
         assert email != null;
         if (role!=null) {
             updateInterface(role);
@@ -157,7 +163,7 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void initSettingsBtn() {
-        findViewById(R.id.settingsBtn).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.settingsButton).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), SettingsActivity.class);

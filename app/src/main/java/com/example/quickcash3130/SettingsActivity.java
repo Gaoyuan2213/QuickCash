@@ -66,7 +66,7 @@ public class SettingsActivity extends AppCompatActivity {
         closeSettingsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
+                Intent intent = new Intent(getApplicationContext(), DashboardActivity.class);
                 SettingsActivity.this.startActivity(intent);
             }
         });
@@ -95,7 +95,7 @@ public class SettingsActivity extends AppCompatActivity {
         resetPasswordBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(SettingsActivity.this, ResetPassword.class));
+                startActivity(new Intent(getApplicationContext(), ResetPassword.class));
             }
         });
     }
@@ -106,7 +106,7 @@ public class SettingsActivity extends AppCompatActivity {
             public void onClick(View v) {
                 firebaseManager.signOut();
                 Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_LONG).show();
-                Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
+                Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                 SettingsActivity.this.startActivity(intent);
             }
         });
