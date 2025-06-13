@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -14,9 +13,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import android.content.Intent;
-import android.widget.Toast;
-import com.google.firebase.auth.FirebaseAuth;
+
+import com.example.quickcash3130.Core.UserAttributes.Role;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -118,13 +116,13 @@ public class SettingsActivity extends AppCompatActivity {
                 if (checkedId == R.id.Employee_radio) {
                     // Employee selected
                     Intent resultIntent = new Intent();
-                    resultIntent.putExtra("role", Roles.EMPLOYEE.toString());
+                    resultIntent.putExtra("role", Role.EMPLOYEE.toString());
                     setResult(RESULT_OK,resultIntent);
-                     finish();
+                    finish();
                 } else if (checkedId == R.id.Employer_radio) {
                     // Employer selected
                     Intent resultIntent = new Intent();
-                    resultIntent.putExtra("role", Roles.EMPLOYER.toString());
+                    resultIntent.putExtra("role", Role.EMPLOYER.toString());
                     setResult(RESULT_OK,resultIntent);
                     finish();
 

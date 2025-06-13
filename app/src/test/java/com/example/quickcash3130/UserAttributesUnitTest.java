@@ -7,7 +7,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import com.example.quickcash3130.core.UserAttributes.*;
+import com.example.quickcash3130.Core.UserAttributes.*;
 
 public class UserAttributesUnitTest {
 
