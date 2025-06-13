@@ -19,6 +19,10 @@ public class Username {
      */
     public static Result<Username> fromString(String username) {
 
+        if (username == null) {
+            return Result.err(new RuntimeException("Supplied username is `null`!"));
+        }
+
         String specialChars = "!@#$%^&*()_+-=[]{};':\",./<>?";
 
         // Checks for empty username

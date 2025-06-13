@@ -59,6 +59,11 @@ public class Email {
      * @noinspection JavadocReference
      */
     public static Result<Email> fromString(String email) {
+
+        if (email == null) {
+            return Result.err(new RuntimeException("Supplied email is `null`!"));
+        }
+
         String trimmed_email = email.trim();
         String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^-]+@[a-zA-Z0-9.-]+$";
         Pattern pattern = Pattern.compile(emailRegex);

@@ -2,6 +2,8 @@ package com.example.quickcash3130.Core;
 
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Password;
@@ -19,10 +21,10 @@ import java.util.List;
 
 public class User {
 
-    public String id;
-    public Username username;
-    public Email email;
-    public RoleList roles;
+    public @NonNull String id;
+    public @NonNull Username username;
+    public @NonNull Email email;
+    public @NonNull RoleList roles;
 
     /**
      * Constructor for the User Class.
