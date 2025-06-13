@@ -2,17 +2,31 @@ package com.example.quickcash3130;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 public class DashboardActivity extends AppCompatActivity {
 
@@ -49,7 +63,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         email = getIntent().getStringExtra("email");
         assert email != null;
-        if (role!=null) {
+        if(role!=null) {
             updateInterface(role);
         }
         setLogOutListener();
@@ -58,22 +72,24 @@ public class DashboardActivity extends AppCompatActivity {
         welcomeTextView = findViewById(R.id.welcomeTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
 
-        initSettingsBtn();
 
+        loadUserRole();
+        initSettingsBtn();
     }
+
 
     public void updateInterface(String Selected){
         saveRole_Information(Selected);
         TextView welcomeTextView = findViewById(R.id.welcomeTextView);
         String message;
         message = "Welcome,"+" your role is "+Selected+" your email is "+ email;
-        if(Selected.equals(Role.EMPLOYEE.toString())){
+        if(Selected.equals(Roles.EMPLOYEE.toString())){
             Button post_button = findViewById(R.id.Post);
             Button find_button = findViewById(R.id.Find);
             find_button.setVisibility(View.VISIBLE);
             post_button.setVisibility(View.GONE);
             welcomeTextView.setText(message);
-        } else if (Selected.equals(Role.EMPLOYER.toString())) {
+        } else if (Selected.equals(Roles.EMPLOYER.toString())) {
             Button find_button = findViewById(R.id.Find);
             Button post_button = findViewById(R.id.Post);
             find_button.setVisibility(View.GONE);

@@ -1,7 +1,7 @@
 package com.example.quickcash3130;
 import static org.junit.Assert.assertFalse;
 
-import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.core.UserAttributes.Email;
 
 import org.junit.Test;
 public class ResetPasswordUnitTests {

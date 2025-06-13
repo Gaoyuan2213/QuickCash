@@ -16,13 +16,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Password;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.RoleList;
-import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.core.User;
+import com.example.quickcash3130.core.rust_types.Result;
+import com.example.quickcash3130.core.UserAttributes.Email;
+import com.example.quickcash3130.core.UserAttributes.Password;
+import com.example.quickcash3130.core.UserAttributes.Role;
+import com.example.quickcash3130.core.UserAttributes.RoleList;
+import com.example.quickcash3130.core.UserAttributes.Username;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -59,7 +59,7 @@ public class Registration extends AppCompatActivity {
         });
 
         // Firebase References
-        db = FirebaseDatabase.getInstance("https://quick-cash-3130-default-rtdb.firebaseio.com/");
+        db = FirebaseDatabase.getInstance();
         fAuth = FirebaseAuth.getInstance();
 
         // Fields References
@@ -96,49 +96,36 @@ public class Registration extends AppCompatActivity {
                 .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
-
-                        // If we can connect
-                        if (!task.isSuccessful()) {
-                            String message;
+                        // If Registration Process Was Successful
+                        if (task.isSuccessful()) {
+                            Log.i(TAG, "[Success] New User w/ Email Created");
+                            Toast.makeText(Registration.this,"Account Created Successfully.", Toast.LENGTH_SHORT).show();
+                            FirebaseUser user = fAuth.getCurrentUser();
+                            if (user != null) {
+                                // Create User Metadata in Firebase Realtime Database
+                                Result<User> u = createUserMetadata(user);
+                                if (u.isError()) {
+                                    Log.e(TAG, "Failed to create User!", u.getError());
+                                }
+                                // Navigate to Main Activity
+                                startActivity(new Intent(Registration.this, MainActivity.class));
+                                // Finish Registration Activity
+                                finish();
+                            } else {
+                                Log.e(TAG, "[Fail] User w/ email failed to be created.");
+                                Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
+                            }
+                        } else {
                             Exception e = task.getException();
                             if (e instanceof FirebaseAuthUserCollisionException) {
-                                message = "Email already registered.";
+                                Toast.makeText(Registration.this,"Email already registered.", Toast.LENGTH_SHORT).show();
                                 emailField.requestFocus();
                             } else {
-                                message = "Something went wrong.";
+                                // If Registration Process Failed
+                                Log.e(TAG, "[Fail] User w/ email failed to be created.", task.getException());
+                                Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
                             }
-                            Toast.makeText(Registration.this, message, Toast.LENGTH_SHORT).show();
-                            Log.e(TAG, "User w/ email failed to be created.", e);
-                            return;
                         }
-
-                        FirebaseUser user = fAuth.getCurrentUser();
-
-                        // If we can get the current user.
-                        if (user == null) {
-                            Log.e(TAG, "User w/ email failed to be created.");
-                            Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-
-                        // If we can create the user in remote database.
-                        Result<User> u = createUserMetadata(user);
-                        if (u.isError()) {
-                            Log.e(TAG, "Failed to create User!", u.getError());
-                            Toast.makeText(Registration.this,"Something went wrong.", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-
-                        // Here we have a user in the database.
-                        Log.i(TAG, "New User w/ Email Created");
-                        Toast.makeText(Registration.this,"Account Created Successfully.", Toast.LENGTH_SHORT).show();
-
-                        // Navigate to Main Activity
-                        startActivity(new Intent(Registration.this, MainActivity.class));
-
-                        // Finish Registration Activity
-                        finish();
-
                     }
                 });
     }
@@ -213,15 +200,10 @@ public class Registration extends AppCompatActivity {
                 RoleList.fromRole(role)
         );
         DatabaseReference usersRef = db.getReference("users");
-        Task<Void> t = usersRef.child(userId).setValue(newUser);
+        usersRef.child(userId).setValue(newUser);
 
-        if (t.isSuccessful()) {
-            return Result.ok(newUser);
-        }
-        // // This is if the resulting value from \`setValue()\` shouldn't be null
-        // // It may be the case this is intended behavior.
-        // return Result.err(new RuntimeException("Failed to set value in the database!"));
         return Result.ok(newUser);
+
     }
 
 }

@@ -1,11 +1,8 @@
-package com.example.quickcash3130.Core.UserAttributes;
+package com.example.quickcash3130.core.UserAttributes;
 
 import android.widget.EditText;
 
-import androidx.annotation.InspectableProperty;
-import androidx.annotation.NonNull;
-
-import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.core.rust_types.Result;
 
 import java.util.regex.Pattern;
 
@@ -13,14 +10,13 @@ public class Email {
     /**
      * This is the string representation of the email address.
      */
-    private @NonNull String inner;
+    private String inner;
 
     /**
      * A constructor for the email.
      * This doesn't take any parameters to fit within the requirements of firebase.
      */
     public Email() {
-        this.inner = "";
     }
 
     /**
@@ -36,19 +32,8 @@ public class Email {
      * Gets the email as a string.
      * @return The email address as a string.
      */
-    public @NonNull String toString() {
+    public String toString() {
         return this.inner;
-    }
-
-    public @NonNull String getInner() {
-        return this.inner;
-    }
-
-    public void setInner(String inner) {
-        Result<Email> e = Email.fromString(inner);
-        if (e.isOk()) {
-            this.inner = e.unwrap().getInner();
-        }
     }
 
     /**

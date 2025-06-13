@@ -1,8 +1,8 @@
-package com.example.quickcash3130.Core.UserAttributes;
+package com.example.quickcash3130.core.UserAttributes;
 
 import android.widget.EditText;
 
-import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.core.rust_types.Result;
 
 public class Username {
 
@@ -53,10 +53,6 @@ public class Username {
      * @return The username associated with the object.
      */
     public String toString() {
-        return this.inner;
-    }
-
-    public String getInner() {
         return this.inner;
     }
 

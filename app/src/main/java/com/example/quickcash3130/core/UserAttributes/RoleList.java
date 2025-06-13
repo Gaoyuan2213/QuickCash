@@ -1,12 +1,10 @@
-package com.example.quickcash3130.Core.UserAttributes;
-
-import androidx.annotation.NonNull;
+package com.example.quickcash3130.core.UserAttributes;
 
 import java.util.ArrayList;
 
 public class RoleList {
 
-    private final @NonNull ArrayList<Role> inner;
+    private ArrayList<Role> inner;
 
     public RoleList() {
         this(new ArrayList<>());
@@ -14,14 +12,10 @@ public class RoleList {
 
     /**
      * Constructor for the [`RoleList`] object.
-     * @param roles The roles that are used to construct this object.
+     * @param roles
      */
-    public RoleList(@NonNull ArrayList<Role> roles) {
+    public RoleList(ArrayList<Role> roles) {
         this.inner = roles;
-    }
-
-    public @NonNull ArrayList<Role> getInner() {
-        return this.inner;
     }
 
     /**
@@ -60,7 +54,7 @@ public class RoleList {
      * @return A [`RoleList`] object.
      * @see RoleList#fromRole(Role)
      */
-    public static RoleList fromRoleString(@NonNull String role) {
+    public static RoleList fromRoleString(String role) {
         Role role_val = Role.fromString(role);
         return RoleList.fromRole(role_val);
     }
