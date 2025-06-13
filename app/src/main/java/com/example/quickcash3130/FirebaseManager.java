@@ -13,7 +13,7 @@ public class FirebaseManager {
         fAuth = FirebaseAuth.getInstance();
     }
 
-    public void SignOut() {
+    public void signOut() {
         fAuth.signOut();
     }
 }

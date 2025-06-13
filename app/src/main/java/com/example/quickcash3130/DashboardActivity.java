@@ -30,11 +30,12 @@ import java.util.Objects;
 
 public class DashboardActivity extends AppCompatActivity {
 
-
-
     DatabaseReference userRef;
     String email;
 
+    private TextView roleTextView;
+    private TextView welcomeTextView;
+    private Button settingsBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,8 +68,13 @@ public class DashboardActivity extends AppCompatActivity {
         }
         setLogOutListener();
 
+        roleTextView = findViewById(R.id.roleTextView);
+        welcomeTextView = findViewById(R.id.welcomeTextView);
+        settingsBtn = findViewById(R.id.settingsBtn);
 
 
+        loadUserRole();
+        initSettingsBtn();
     }
 
 
@@ -112,4 +118,13 @@ public class DashboardActivity extends AppCompatActivity {
         });
     }
 
+    private void initSettingsBtn() {
+        settingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), SettingsActivity.class);
+                startActivity(intent);
+            }
+        });
+    }
 }

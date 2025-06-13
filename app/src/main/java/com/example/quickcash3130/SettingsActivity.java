@@ -102,6 +102,7 @@ public class SettingsActivity extends AppCompatActivity {
         logoutConfirmBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                firebaseManager.signOut();
                 Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_LONG).show();
                 Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
                 SettingsActivity.this.startActivity(intent);
