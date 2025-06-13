@@ -8,6 +8,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibilit
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
+import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
@@ -25,36 +26,32 @@ public class DashboardUITest
     public void setup(){
         scenario = ActivityScenario.launch(DashboardActivity.class);
         scenario.onActivity(activity -> {
-            activity.loadUserRole();
-
         });
     }
+
     @Test
-    public void checkIfHide_Find_Button(){
-        onView(withId(R.id.spinner)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is(Roles.EMPLOYER.toString()))).perform(click());
+    public void check_if_hide_find_button(){
+        onView(withId(R.id.settingsButton)).perform(click());
+        onView(withId(R.id.Employer_radio)).perform(click());
         onView(withId(R.id.Find)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
 
     }
     @Test
-    public void checkIfShow_message_Employer(){
-        onView(withId(R.id.spinner)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is(Roles.EMPLOYER.toString()))).perform(click());
-        String message = "Welcome"+ Roles.EMPLOYER;
-        onView(withId(R.id.welcomeTextView)).check(matches(withText(message)));
-    }
-    @Test
-    public void checkIfHide_Post_Button(){
-        onView(withId(R.id.spinner)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is(Roles.EMPLOYEE.toString()))).perform(click());
+    public void check_if_hide_post_button(){
+        onView(withId(R.id.settingsButton)).perform(click());
+        onView(withId(R.id.Employee_radio)).perform(click());
         onView(withId(R.id.Post)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
-
     }
     @Test
-    public void checkIfShow_message_Employee(){
-        onView(withId(R.id.spinner)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is(Roles.EMPLOYEE.toString()))).perform(click());
-        String message = "Welcome"+ Roles.EMPLOYEE;
-        onView(withId(R.id.welcomeTextView)).check(matches(withText(message)));
+    public void check_if_show_message_employer(){
+        onView(withId(R.id.settingsButton)).perform(click());
+        onView(withId(R.id.Employer_radio)).perform(click());
+        onView(withId(R.id.welcomeTextView)).check(matches(withText(containsString(Roles.EMPLOYER.toString()))));
+    }
+    @Test
+    public void check_if_show_message_employee(){
+        onView(withId(R.id.settingsButton)).perform(click());
+        onView(withId(R.id.Employee_radio)).perform(click());
+        onView(withId(R.id.welcomeTextView)).check(matches(withText(containsString(Roles.EMPLOYEE.toString()))));
     }
 }

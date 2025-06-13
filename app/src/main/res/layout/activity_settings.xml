@@ -73,10 +73,10 @@
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="parent"
-        app:layout_constraintVertical_bias="1.0">
+        app:layout_constraintVertical_bias="0.978">
 
         <LinearLayout
             android:id="@+id/settingsHeader"
@@ -109,6 +109,35 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Log Out" />
+
+        <Button
+            android:id="@+id/resetPasswordBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="264dp"
+            android:text="Reset Password"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.498"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <RadioGroup
+            android:id="@+id/Roles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <RadioButton
+                android:id="@+id/Employee_radio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Employee" />
+
+            <RadioButton
+                android:id="@+id/Employer_radio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Employer" />
+        </RadioGroup>
 
     </LinearLayout>
 

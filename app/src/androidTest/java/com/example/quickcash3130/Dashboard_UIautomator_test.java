@@ -2,6 +2,7 @@ package com.example.quickcash3130;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -42,47 +43,27 @@ public class Dashboard_UIautomator_test {
         device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
 
     }
-    @Test
-    public void check_if_savedInfo() throws UiObjectNotFoundException {
 
-        UiObject email =  device.findObject(new UiSelector().description("Username"));
+
+
+    @Test
+    public void check_if_moved_back_from_settingsactivity() throws UiObjectNotFoundException {
+        UiObject setting = device.findObject(new UiSelector().text("Settings"));
+        setting.click();
+        assertTrue(device.findObject(new UiSelector().text("Log Out")).exists());
+    }
+    @Test
+    public void check_if_email_shows() throws UiObjectNotFoundException {
+        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/usernameInputField"));
         email.setText("gaoyuan@dal.ca");
-        UiObject password = device.findObject(new UiSelector().description("password"));
+        UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
         password.setText("Zhgy2023@");
         UiObject login = device.findObject(new UiSelector().text("Login"));
+
         login.click();
-        UiObject role = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/spinner"));
-        role.click();
-        UiObject employee = device.findObject(new UiSelector().text(Roles.EMPLOYEE.toString()));
-        employee.click();
-        role.click();
-        UiObject employer = device.findObject(new UiSelector().text(Roles.EMPLOYER.toString()));
-        employer.click();
-        String userid = "p3d0UECGq8MbHXWp99zRM0meoBZ2";
-
-        DatabaseReference userRef = FirebaseDatabase.getInstance()
-                .getReference("users")
-                .child(userid)
-                .child("role");
-        userRef.addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                String role = snapshot.getValue(String.class);
-                if(Roles.EMPLOYER.toString().equals(role)){
-                    assertTrue(true);
-                }
-                else{
-                    fail();
-                }
-
-            }
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                // Handle error
-            }
-        });
-
-
+        UiObject welTextview = device.findObject(new UiSelector().textContains("Welcome"));
+        String actualText = welTextview.getText();
+        assertTrue(actualText.contains("gaoyuan@dal.ca"));
 
     }
 

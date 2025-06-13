@@ -1,5 +1,6 @@
 package com.example.quickcash3130;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -10,6 +11,8 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -30,55 +33,48 @@ public class DashboardActivity extends AppCompatActivity {
 
 
     DatabaseReference userRef;
+    String email;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
+        ActivityResultLauncher<Intent> settingsLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        String selectedRole = result.getData().getStringExtra("role");
+
+                        assert selectedRole != null;
+                        updateInterface(selectedRole);
+                    }
+                }
+        );
+        Button settingsButton = findViewById(R.id.settingsButton);
+        settingsButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SettingsActivity.class);
+            settingsLauncher.launch(intent);
+        });
 
         String role = getIntent().getStringExtra("role");
+
+        email = getIntent().getStringExtra("email");
+        assert email != null;
         if(role!=null) {
             updateInterface(role);
         }
-        loadUserRole();
 
 
 
-    }
-
-    public void loadUserRole() {
-        Spinner spinner = findViewById(R.id.spinner);
-        List<String> roles = new ArrayList<>();
-        roles.add(Roles.EMPLOYEE.toString());
-        roles.add(Roles.EMPLOYER.toString());
-        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
-                androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, roles);
-        spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
-        spinner.setAdapter(spinnerAdapter);
-        setupRoleSpinnerListener(spinner);
 
     }
-    public void setupRoleSpinnerListener(Spinner role_Spinner){
-        role_Spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String selectedRole = parent.getItemAtPosition(position).toString();
-                updateInterface(selectedRole);
-                saveRole_Information(selectedRole);
-            }
 
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-                // Optional: handle nothing selected
-            }
-        });
 
-    }
     public void updateInterface(String Selected){
         TextView welcomeTextView = findViewById(R.id.welcomeTextView);
         String message;
-        message = "Welcome"+Selected;
+        message = "Welcome,"+" your role is "+Selected+" your email is "+ email;
         if(Selected.equals(Roles.EMPLOYEE.toString())){
             Button post_button = findViewById(R.id.Post);
             Button find_button = findViewById(R.id.Find);

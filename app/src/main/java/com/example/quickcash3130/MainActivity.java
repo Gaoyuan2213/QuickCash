@@ -15,13 +15,18 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+
+import java.util.Objects;
 
 public class MainActivity extends AppCompatActivity {
 
     Button registerBtn;
-
+    DatabaseReference userRef;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -75,8 +80,30 @@ public class MainActivity extends AppCompatActivity {
                     if (task.isSuccessful()) {
                         Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(MainActivity.this, DashboardActivity.class); // User story 4
-                        startActivity(intent);
-                        finish();
+                        String userid = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();
+                        userRef = FirebaseDatabase.getInstance()
+                                .getReference("users")
+                                .child(userid);
+
+                        userRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(DataSnapshot snapshot) {
+                                String Email = snapshot.child("email").getValue(String.class);
+                                String role = snapshot.child("roles").child("0").getValue(String.class);
+
+                                Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+                                intent.putExtra("role", role);
+                                intent.putExtra("email",Email);
+
+                                startActivity(intent);
+                                finish();
+                            }
+
+                            @Override
+                            public void onCancelled(DatabaseError error) {
+                                Toast.makeText(MainActivity.this, "Failed to get role", Toast.LENGTH_SHORT).show();
+                            }
+                        });
                     } else {
                         String message = task.getException().getMessage();
                         Toast.makeText(MainActivity.this, "Login failed: " + message, Toast.LENGTH_SHORT).show();
