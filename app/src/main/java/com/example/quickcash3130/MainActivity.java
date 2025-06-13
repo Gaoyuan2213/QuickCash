@@ -94,7 +94,7 @@ public class MainActivity extends AppCompatActivity {
                                 Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
                                 intent.putExtra("role", role);
                                 intent.putExtra("email",Email);
-
+                                intent.putExtra("uid",userid);
                                 startActivity(intent);
                                 finish();
                             }

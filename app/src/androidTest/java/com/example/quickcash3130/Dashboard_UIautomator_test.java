@@ -48,9 +48,18 @@ public class Dashboard_UIautomator_test {
 
     @Test
     public void check_if_moved_back_from_settingsactivity() throws UiObjectNotFoundException {
+        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/usernameInputField"));
+        email.setText("gaoyuan@dal.ca");
+        UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
+        password.setText("Zhgy2023@");
+        UiObject login = device.findObject(new UiSelector().text("Login"));
+
+        login.click();
         UiObject setting = device.findObject(new UiSelector().text("Settings"));
         setting.click();
-        assertTrue(device.findObject(new UiSelector().text("Log Out")).exists());
+        UiObject role = device.findObject(new UiSelector().text("Employee"));
+        role.click();
+        assertTrue(device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
     @Test
     public void check_if_email_shows() throws UiObjectNotFoundException {
@@ -65,6 +74,56 @@ public class Dashboard_UIautomator_test {
         String actualText = welTextview.getText();
         assertTrue(actualText.contains("gaoyuan@dal.ca"));
 
+    }
+    @Test
+    public void check_if_role_updated() throws UiObjectNotFoundException, InterruptedException {
+        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/usernameInputField"));
+        email.setText("gaoyuan@dal.ca");
+        UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
+        password.setText("Zhgy2023@");
+        UiObject login = device.findObject(new UiSelector().text("Login"));
+        login.click();
+        UiObject setting = device.findObject(new UiSelector().text("Settings"));
+        setting.click();
+        UiObject role = device.findObject(new UiSelector().text("Employee"));
+        role.click();
+        Thread.sleep(1000);
+        setting.click();
+        UiObject role2 = device.findObject(new UiSelector().text("Employer"));
+        role2.click();
+        Thread.sleep(1000);
+        String userid = "p3d0UECGq8MbHXWp99zRM0meoBZ2";
+        DatabaseReference ref = FirebaseDatabase.getInstance()
+                .getReference("users")
+                .child(userid)
+                .child("roles")
+                .child("0");
+
+        ref.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String role = snapshot.getValue(String.class);
+                assertEquals("EMPLOYER",role);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {}
+        });
+
+
+
+    }
+    @Test
+    public void check_if_logout() throws UiObjectNotFoundException {
+        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/usernameInputField"));
+        email.setText("gaoyuan@dal.ca");
+        UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
+        password.setText("Zhgy2023@");
+        UiObject login = device.findObject(new UiSelector().text("Login"));
+        login.click();
+        UiObject logout = device.findObject(new UiSelector().text("Logout"));
+        logout.click();
+        assertTrue(email.exists());
     }
 
 }

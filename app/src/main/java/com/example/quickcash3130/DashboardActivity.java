@@ -35,6 +35,7 @@ public class DashboardActivity extends AppCompatActivity {
     DatabaseReference userRef;
     String email;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -64,7 +65,7 @@ public class DashboardActivity extends AppCompatActivity {
         if(role!=null) {
             updateInterface(role);
         }
-
+        setLogOutListener();
 
 
 
@@ -72,6 +73,7 @@ public class DashboardActivity extends AppCompatActivity {
 
 
     public void updateInterface(String Selected){
+        saveRole_Information(Selected);
         TextView welcomeTextView = findViewById(R.id.welcomeTextView);
         String message;
         message = "Welcome,"+" your role is "+Selected+" your email is "+ email;
@@ -80,7 +82,6 @@ public class DashboardActivity extends AppCompatActivity {
             Button find_button = findViewById(R.id.Find);
             find_button.setVisibility(View.VISIBLE);
             post_button.setVisibility(View.GONE);
-
             welcomeTextView.setText(message);
         } else if (Selected.equals(Roles.EMPLOYER.toString())) {
             Button find_button = findViewById(R.id.Find);
@@ -93,9 +94,22 @@ public class DashboardActivity extends AppCompatActivity {
     public void saveRole_Information(String role_name){
         DatabaseReference roleRef;
         FirebaseDatabase database = FirebaseDatabase.getInstance();
-        roleRef = database.getReference("roles");
+        String uid = getIntent().getStringExtra("uid");
+        assert uid != null;
+        roleRef = database.getReference("users").child(uid).child("roles").child("0");
         roleRef.setValue(role_name);
 
+    }
+    public void setLogOutListener(){
+        Button logout = findViewById(R.id.logoutButton);
+        logout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(DashboardActivity.this,MainActivity.class);
+                startActivity(intent);
+
+            }
+        });
     }
 
 }
