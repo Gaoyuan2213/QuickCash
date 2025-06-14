@@ -143,6 +143,13 @@ public class SettingsActivity extends AppCompatActivity {
                 editor.apply();
 
                 setResult(RESULT_OK, intent);
+
+                Toast.makeText(
+                    SettingsActivity.this,
+                        String.format("Switched role to %s", role),
+                        Toast.LENGTH_SHORT
+                ).show();
+
                 finish();
 
             }
