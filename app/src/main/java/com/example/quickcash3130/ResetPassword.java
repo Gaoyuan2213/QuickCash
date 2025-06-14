@@ -54,7 +54,10 @@ public class ResetPassword extends AppCompatActivity {
                 else {
                     String userEmail = currentUser.getEmail();
                     if (email.equals(userEmail)) {
-                        startActivity(new Intent(ResetPassword.this, PasswordResetForm.class));
+                        Intent intent = new Intent(ResetPassword.this, PasswordResetForm.class);
+                        // do not put the reset password form in history
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+                        startActivity(intent);
                     }
                     else {
                         Toast.makeText(ResetPassword.this, "Error: invalid email", Toast.LENGTH_SHORT).show();
