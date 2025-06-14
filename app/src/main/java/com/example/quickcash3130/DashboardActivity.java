@@ -50,7 +50,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
-        settingsBtn = findViewById(R.id.settingsButton);
+        settingsBtn = findViewById(R.id.settingsBtn);
 
         setContentView(R.layout.activity_dashboard);
 
@@ -167,7 +167,7 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void initSettingsBtn() {
-        findViewById(R.id.settingsButton).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.settingsBtn).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(DashboardActivity.this, SettingsActivity.class);
