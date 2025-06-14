@@ -6,6 +6,13 @@
     android:orientation="vertical"
     android:padding="24dp">
 
+    <Button
+        android:id="@+id/settingsButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="right"
+        android:text="Settings" />
+
     <TextView
         android:id="@+id/roleTextView"
         android:text="Loading role..."
@@ -23,23 +30,10 @@
         android:textSize="22sp" />
 
     <Button
-        android:id="@+id/settingsButton"
-        android:text="Settings"
-        android:layout_marginTop="30dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <Button
-        android:id="@+id/logoutButton"
-        android:text="Logout"
-        android:layout_marginTop="10dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <Button
         android:id="@+id/Find"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="25dp"
         android:text="Find a job" />
 
     <Button

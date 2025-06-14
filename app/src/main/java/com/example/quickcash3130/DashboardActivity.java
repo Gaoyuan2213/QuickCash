@@ -68,8 +68,7 @@ public class DashboardActivity extends AppCompatActivity {
             updateInterface(role);
         }
 
-        setLogOutListener();
-
+        loadUserRole();
         initSettingsBtn();
 
     }
@@ -118,19 +117,6 @@ public class DashboardActivity extends AppCompatActivity {
         roleRef.setValue(role_name);
     }
 
-    public void setLogOutListener(){
-        Button logout = findViewById(R.id.logoutButton);
-        logout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        loadUserRole();
-        initSettingsBtn();
-    }
 
     private void loadUserRole() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
