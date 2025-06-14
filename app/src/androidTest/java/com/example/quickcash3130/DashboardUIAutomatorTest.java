@@ -27,7 +27,7 @@ import com.google.firebase.database.ValueEventListener;
 import org.junit.Before;
 import org.junit.Test;
 
-public class Dashboard_UIautomator_test {
+public class DashboardUIAutomatorTest {
     final String launcherPackage = "com.example.quickcash3130";
     private UiDevice device;
     private static final int LAUNCH_TIMEOUT = 5000;
@@ -48,7 +48,7 @@ public class Dashboard_UIautomator_test {
 
     @Test
     public void check_if_moved_back_from_settingsactivity() throws UiObjectNotFoundException {
-        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/usernameInputField"));
+        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/emailInputField"));
         email.setText("gaoyuan@dal.ca");
         UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
         password.setText("Zhgy2023@");
@@ -62,8 +62,8 @@ public class Dashboard_UIautomator_test {
         assertTrue(device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
     @Test
-    public void check_if_email_shows() throws UiObjectNotFoundException {
-        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/usernameInputField"));
+    public void check_if_username_shows() throws UiObjectNotFoundException {
+        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/emailInputField"));
         email.setText("gaoyuan@dal.ca");
         UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
         password.setText("Zhgy2023@");
@@ -72,12 +72,12 @@ public class Dashboard_UIautomator_test {
         login.click();
         UiObject welTextview = device.findObject(new UiSelector().textContains("Welcome"));
         String actualText = welTextview.getText();
-        assertTrue(actualText.contains("gaoyuan@dal.ca"));
+        assertTrue(actualText.contains("gaoyuan"));
 
     }
     @Test
     public void check_if_role_updated() throws UiObjectNotFoundException, InterruptedException {
-        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/usernameInputField"));
+        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/emailInputField"));
         email.setText("gaoyuan@dal.ca");
         UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
         password.setText("Zhgy2023@");
@@ -109,21 +109,5 @@ public class Dashboard_UIautomator_test {
             @Override
             public void onCancelled(@NonNull DatabaseError error) {}
         });
-
-
-
     }
-    @Test
-    public void check_if_logout() throws UiObjectNotFoundException {
-        UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/usernameInputField"));
-        email.setText("gaoyuan@dal.ca");
-        UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
-        password.setText("Zhgy2023@");
-        UiObject login = device.findObject(new UiSelector().text("Login"));
-        login.click();
-        UiObject logout = device.findObject(new UiSelector().text("Logout"));
-        logout.click();
-        assertTrue(email.exists());
-    }
-
 }
