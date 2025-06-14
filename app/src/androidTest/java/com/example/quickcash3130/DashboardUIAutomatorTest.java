@@ -44,10 +44,8 @@ public class DashboardUIAutomatorTest {
 
     }
 
-
-
     @Test
-    public void check_if_moved_back_from_settingsactivity() throws UiObjectNotFoundException {
+    public void checkIfMovedBackFromSettingsActivity() throws UiObjectNotFoundException {
         UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/emailInputField"));
         email.setText("gaoyuan@dal.ca");
         UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
@@ -61,8 +59,9 @@ public class DashboardUIAutomatorTest {
         role.click();
         assertTrue(device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
+
     @Test
-    public void check_if_username_shows() throws UiObjectNotFoundException {
+    public void checkIfUsernameShows() throws UiObjectNotFoundException {
         UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/emailInputField"));
         email.setText("gaoyuan@dal.ca");
         UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
@@ -73,10 +72,10 @@ public class DashboardUIAutomatorTest {
         UiObject welTextview = device.findObject(new UiSelector().textContains("Welcome"));
         String actualText = welTextview.getText();
         assertTrue(actualText.contains("gaoyuan"));
-
     }
+
     @Test
-    public void check_if_role_updated() throws UiObjectNotFoundException, InterruptedException {
+    public void checkIfRoleUpdated() throws UiObjectNotFoundException, InterruptedException {
         UiObject email =  device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/emailInputField"));
         email.setText("gaoyuan@dal.ca");
         UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
