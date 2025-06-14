@@ -65,7 +65,7 @@ public class Email {
         }
 
         String trimmed_email = email.trim();
-        String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^-]+@[a-zA-Z0-9.-]+$";
+        String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]+$";
         Pattern pattern = Pattern.compile(emailRegex);
         if (pattern.matcher(trimmed_email).matches()) {
             Email constructed_email = new Email(trimmed_email);
