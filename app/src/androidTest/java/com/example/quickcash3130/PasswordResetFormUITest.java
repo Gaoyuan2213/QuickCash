@@ -18,8 +18,8 @@ public class PasswordResetFormUITest {
 
     @Test
     public void testEnterPasswords() {
-        Espresso.onView(withId(R.id.editTextTextPassword)).perform(typeText("MyNewPassword1"));
-        Espresso.onView(withId(R.id.editTextTextPassword3)).perform(typeText("MyNewPassword1"));
+        Espresso.onView(withId(R.id.editTextTextPassword)).perform(typeText("Password1!@"));
+        Espresso.onView(withId(R.id.editTextTextPassword3)).perform(typeText("Password1!@"));
     }
 
     @Test
