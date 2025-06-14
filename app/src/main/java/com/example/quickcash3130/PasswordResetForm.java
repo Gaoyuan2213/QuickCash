@@ -1,5 +1,6 @@
 package com.example.quickcash3130;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -59,7 +60,7 @@ public class PasswordResetForm extends AppCompatActivity {
 
                 Password password = maybe_password.unwrap();
 
-                if (!password.validateOther(password)) {
+                if (!password.validateOther(passwordConfirm)) {
                     Toast.makeText(PasswordResetForm.this, "Invalid new password", Toast.LENGTH_SHORT).show();
                     return;
                 }

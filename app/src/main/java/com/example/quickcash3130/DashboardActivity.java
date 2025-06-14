@@ -50,7 +50,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
-        settingsBtn = findViewById(R.id.settingsButton);
+        settingsBtn = findViewById(R.id.settingsBtn);
 
         setContentView(R.layout.activity_dashboard);
 
@@ -68,8 +68,7 @@ public class DashboardActivity extends AppCompatActivity {
             updateInterface(role);
         }
 
-        setLogOutListener();
-
+        loadUserRole();
         initSettingsBtn();
 
     }
@@ -118,19 +117,6 @@ public class DashboardActivity extends AppCompatActivity {
         roleRef.setValue(role_name);
     }
 
-    public void setLogOutListener(){
-        Button logout = findViewById(R.id.logoutButton);
-        logout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        loadUserRole();
-        initSettingsBtn();
-    }
 
     private void loadUserRole() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -181,7 +167,7 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void initSettingsBtn() {
-        findViewById(R.id.settingsButton).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.settingsBtn).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(DashboardActivity.this, SettingsActivity.class);

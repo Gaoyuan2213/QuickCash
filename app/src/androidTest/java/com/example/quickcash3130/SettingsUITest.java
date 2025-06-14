@@ -38,7 +38,7 @@ public class SettingsUITest {
 
     @Test
     public void navigateSettingsTest() throws UiObjectNotFoundException {
-        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/usernameInputField"));
+        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/emailInputField"));
         emailInput.setText("shuto@shuto.com");
         UiObject passwordInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/passwordInputField"));
         passwordInput.setText("Password1*");
@@ -52,7 +52,7 @@ public class SettingsUITest {
 
     @Test
     public void logoutRedirectTest() throws UiObjectNotFoundException {
-        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/usernameInputField"));
+        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/emailInputField"));
         emailInput.setText("shuto@shuto.com");
         UiObject passwordInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/passwordInputField"));
         passwordInput.setText("Password1*");

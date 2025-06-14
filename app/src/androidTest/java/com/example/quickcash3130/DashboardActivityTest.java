@@ -13,7 +13,7 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.UiDevice;
 
-import com.example.quickcash3130.core.UserAttributes.Role;
+import com.example.quickcash3130.Core.UserAttributes.Role;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -22,16 +22,16 @@ public class DashboardActivityTest {
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
-    private Dashboard activity;
+    private DashboardActivity activity;
     @Before
     public void setup(){
         device = UiDevice.getInstance(getInstrumentation());
         Context context = ApplicationProvider.getApplicationContext();
-        final Intent appIntent = new Intent(context,Dashboard.class);
+        final Intent appIntent = new Intent(context, DashboardActivity.class);
 
         appIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         appIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        activity = (Dashboard) InstrumentationRegistry.getInstrumentation().startActivitySync(appIntent);
+        activity = (DashboardActivity) InstrumentationRegistry.getInstrumentation().startActivitySync(appIntent);
 
 
     }
@@ -39,7 +39,7 @@ public class DashboardActivityTest {
     public void uiHideEmployee(){
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
 
-            activity.updateUi(Role.EMPLOYER);
+            activity.updateInterface(Role.EMPLOYER.toString());
             View Employeebtn = activity.findViewById(R.id.find);
             assertEquals(View.GONE, Employeebtn.getVisibility());
 
@@ -48,7 +48,7 @@ public class DashboardActivityTest {
     @Test
     public void uiHideEmployer(){
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
-            activity.updateUi(Role.EMPLOYEE);
+            activity.updateInterface(Role.EMPLOYEE.toString());
             View Employerbtn = activity.findViewById(R.id.post);
             assertEquals(View.GONE,Employerbtn.getVisibility());
         });

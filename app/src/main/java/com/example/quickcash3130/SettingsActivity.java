@@ -46,7 +46,8 @@ public class SettingsActivity extends AppCompatActivity {
         getViewElements();
         initCloseSettingsBtn();
         initLogoutBtn();
-        set_radio_role_listener();
+        initPasswordResetBtn();
+        setRadioRoleListener();
     }
 
     public void setFirebaseManager(FirebaseManager firebaseManager) {
@@ -91,13 +92,6 @@ public class SettingsActivity extends AppCompatActivity {
                 logoutConfirmationPopup.setVisibility(View.GONE);
             }
         });
-
-        resetPasswordBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(SettingsActivity.this, ResetPassword.class));
-            }
-        });
     }
 
     private void initLogoutConfirmBtn() {
@@ -111,7 +105,20 @@ public class SettingsActivity extends AppCompatActivity {
             }
         });
     }
-    public void set_radio_role_listener(){
+
+    private void initPasswordResetBtn() {
+        resetPasswordBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(SettingsActivity.this, ResetPassword.class);
+                // do not put the reset password form in history
+                intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+                startActivity(intent);
+            }
+        });
+    }
+
+    public void setRadioRoleListener(){
         role_choose = findViewById(R.id.Roles);
         role_choose.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
