@@ -64,23 +64,24 @@ public class PasswordResetForm extends AppCompatActivity {
                     return;
                 }
                 FirebaseUser user = fAuth.getCurrentUser();
-                if (user != null) {
-                    user.updatePassword(password.toString()).addOnCompleteListener(new OnCompleteListener<Void>() {
-                        @Override
-                        public void onComplete(@NonNull Task<Void> task) {
-                            if (task.isSuccessful()) {
-                                Toast.makeText(PasswordResetForm.this, "Password updated successfully", Toast.LENGTH_SHORT).show();
-                                finish();
-                            }
-                            else {
-                                Toast.makeText(PasswordResetForm.this, "Failed to update password", Toast.LENGTH_SHORT).show();
-                            }
-                        }
-                    });
-                }
-                else {
+                if (user == null) {
                     Toast.makeText(PasswordResetForm.this, "User is not authenticated", Toast.LENGTH_SHORT).show();
+                    return;
                 }
+
+                user.updatePassword(password.toString()).addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(@NonNull Task<Void> task) {
+
+                        if (!task.isSuccessful()) {
+                            Toast.makeText(PasswordResetForm.this, "Failed to update password", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        Toast.makeText(PasswordResetForm.this, "Password updated successfully", Toast.LENGTH_SHORT).show();
+                        finish();
+                    }
+                });
 
             }
         });

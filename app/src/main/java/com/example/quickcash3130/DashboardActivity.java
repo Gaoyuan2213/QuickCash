@@ -34,6 +34,17 @@ public class DashboardActivity extends AppCompatActivity {
     final String TAG = "DASHBOARD";
 
     @Override
+    protected void onStart() {
+        super.onStart();
+
+        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+        String role = prefs.getString("role", "");
+
+        saveRoleInformation(role);
+
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -42,12 +53,6 @@ public class DashboardActivity extends AppCompatActivity {
         settingsBtn = findViewById(R.id.settingsButton);
 
         setContentView(R.layout.activity_dashboard);
-
-        // Handles if a string extra was added for the role
-        String new_role = getIntent().getStringExtra("role");
-        if (new_role != null) {
-            saveRoleInformation(new_role);
-        }
 
         SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
         String role = prefs.getString("role", "");
@@ -90,11 +95,13 @@ public class DashboardActivity extends AppCompatActivity {
     }
     public void saveRoleInformation(String role_name){
 
-        if (role_name == null) {
+        if (role_name == null || role_name.isEmpty()) {
+            Log.e(TAG, "Failed to set role information! Role isn't set!");
             return;
         }
 
-        roleTextView.setText("Your role is: " + role_name);
+        roleTextView = findViewById(R.id.roleTextView);
+        roleTextView.setText(String.format("Your role is: %s", role_name));
 
         DatabaseReference roleRef;
         FirebaseDatabase database = FirebaseDatabase.getInstance();

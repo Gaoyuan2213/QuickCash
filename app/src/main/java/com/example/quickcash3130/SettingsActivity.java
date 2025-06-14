@@ -1,6 +1,8 @@
 package com.example.quickcash3130;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -117,13 +119,22 @@ public class SettingsActivity extends AppCompatActivity {
                 // checkedId is the ID of the RadioButton that is now checked
                 Intent intent = new Intent(SettingsActivity.this, DashboardActivity.class);
 
+                // Sets the role
+                String role = null;
                 if (checkedId == R.id.Employee_radio) {
                     // Employee selected
-                    intent.putExtra("role", Role.EMPLOYEE.toString());
+                    role = Role.EMPLOYEE.toString();
                 } else if (checkedId == R.id.Employer_radio) {
-                    // Employer selected
-                    intent.putExtra("role", Role.EMPLOYER.toString());
+                    role = Role.EMPLOYER.toString();
                 }
+
+                intent.putExtra("role", role);
+
+                SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+                SharedPreferences.Editor editor = prefs.edit();
+                editor.putString("role", role);
+                editor.apply();
+
                 setResult(RESULT_OK, intent);
                 finish();
 
