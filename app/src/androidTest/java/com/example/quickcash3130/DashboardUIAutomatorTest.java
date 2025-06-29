@@ -55,8 +55,10 @@ public class DashboardUIAutomatorTest {
         login.click();
         UiObject setting = device.findObject(new UiSelector().text("Settings"));
         setting.click();
-        UiObject role = device.findObject(new UiSelector().text("Employee"));
-        role.click();
+        UiObject spinner = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/Select_role"));
+        spinner.click();
+        UiObject employeeOption = device.findObject(new UiSelector().text("EMPLOYEE"));
+        employeeOption.click();
         assertTrue(device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
 
@@ -84,12 +86,15 @@ public class DashboardUIAutomatorTest {
         login.click();
         UiObject setting = device.findObject(new UiSelector().text("Settings"));
         setting.click();
-        UiObject role = device.findObject(new UiSelector().text("Employee"));
-        role.click();
+        UiObject spinner = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/Select_role"));
+        spinner.click();
+        UiObject employeeOption = device.findObject(new UiSelector().text("EMPLOYEE"));
+        employeeOption.click();
         Thread.sleep(1000);
         setting.click();
-        UiObject role2 = device.findObject(new UiSelector().text("Employer"));
-        role2.click();
+        spinner.click();
+        UiObject employerOption = device.findObject(new UiSelector().text("EMPLOYER"));
+        employerOption.click();
         Thread.sleep(1000);
         String userid = "p3d0UECGq8MbHXWp99zRM0meoBZ2";
         DatabaseReference ref = FirebaseDatabase.getInstance()

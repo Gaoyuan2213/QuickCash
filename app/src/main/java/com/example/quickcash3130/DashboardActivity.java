@@ -10,6 +10,8 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.quickcash3130.Core.UserAttributes.Role;
@@ -32,6 +34,7 @@ public class DashboardActivity extends AppCompatActivity {
     private Button settingsBtn;
 
     final String TAG = "DASHBOARD";
+    private ActivityResultLauncher<Intent> launcher;
 
     @Override
     protected void onStart() {
@@ -48,16 +51,27 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+
+
+        setContentView(R.layout.activity_dashboard);
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
-
-        setContentView(R.layout.activity_dashboard);
+        launcher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+                        String role = prefs.getString("role", "");
+                        updateInterface(role);
+                    }
+                }
+        );
 
         SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
         String role = prefs.getString("role", "");
         String email = prefs.getString("email", "");
-
+        updateInterface(role);
         if (email.equals("")) {
             Log.w(TAG, "You no longer have an email as an `extra` context attribute. Redirecting to home page!");
             Intent intent = new Intent(this, MainActivity.class);
@@ -77,7 +91,9 @@ public class DashboardActivity extends AppCompatActivity {
         saveRoleInformation(Selected);
         TextView welcomeTextView = findViewById(R.id.welcomeTextView);
         String message;
-        message = "Welcome,"+" your role is "+Selected+" your email is "+ email;
+        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+        String name = prefs.getString("name", "");
+        message = "Welcome,"+" your role is "+Selected+" Welcome "+ name + " !";
         if(Selected.equals(Role.EMPLOYEE.toString())){
             Button post_button = findViewById(R.id.Post);
             Button find_button = findViewById(R.id.Find);
@@ -171,8 +187,9 @@ public class DashboardActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(DashboardActivity.this, SettingsActivity.class);
-                startActivity(intent);
+                launcher.launch(intent);
             }
         });
     }
+
 }

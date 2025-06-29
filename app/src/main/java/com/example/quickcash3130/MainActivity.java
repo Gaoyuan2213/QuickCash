@@ -98,14 +98,14 @@ public class MainActivity extends AppCompatActivity {
                     public void onDataChange(DataSnapshot snapshot) {
                         String email_string = snapshot.child("email").getValue(String.class);
                         String role_string = snapshot.child("roles").child("0").getValue(String.class);
-
+                        String user_name = snapshot.child("username").getValue(String.class);
                         SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
                         SharedPreferences.Editor editor = prefs.edit();
 
                         editor.putString("uid", userid);
                         editor.putString("role", role_string);
                         editor.putString("email", email_string);
-
+                        editor.putString("name",user_name);
                         editor.apply();
 
                         startActivity(intent);
