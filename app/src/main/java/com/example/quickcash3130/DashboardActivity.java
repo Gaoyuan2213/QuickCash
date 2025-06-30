@@ -64,23 +64,16 @@ public class DashboardActivity extends AppCompatActivity {
                         SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
                         String role = prefs.getString("role", "");
                         updateInterface(role);
+                        Toast.makeText(this, "role-switch successful!", Toast.LENGTH_SHORT).show();
+
                     }
                 }
         );
 
         SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
         String role = prefs.getString("role", "");
-        String email = prefs.getString("email", "");
         updateInterface(role);
-        if (email.equals("")) {
-            Log.w(TAG, "You no longer have an email as an `extra` context attribute. Redirecting to home page!");
-            Intent intent = new Intent(this, MainActivity.class);
-            startActivity(intent);
-        }
 
-        if (role.equals("")) {
-            updateInterface(role);
-        }
 
         loadUserRole();
         initSettingsBtn();
@@ -93,7 +86,7 @@ public class DashboardActivity extends AppCompatActivity {
         String message;
         SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
         String name = prefs.getString("name", "");
-        message = "Welcome,"+" your role is "+Selected+" Welcome "+ name + " !";
+        message = " Welcome "+ name + " !";
         if(Selected.equals(Role.EMPLOYEE.toString())){
             Button post_button = findViewById(R.id.Post);
             Button find_button = findViewById(R.id.Find);
