@@ -93,12 +93,31 @@ public class DashboardActivity extends AppCompatActivity {
             find_button.setVisibility(View.VISIBLE);
             post_button.setVisibility(View.GONE);
             welcomeTextView.setText(message);
+
+            find_button.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, JobDetailsActivity.class);
+
+                // Passing dummy data for now
+                intent.putExtra("job_title", "Junior Android Developer");
+                intent.putExtra("job_desc", "Work on our mobile app. Must know Java.");
+                intent.putExtra("job_category", "Software Development");
+                intent.putExtra("job_location", "Halifax");
+                intent.putExtra("job_duration", "2 Weeks");
+
+                startActivity(intent);
+            });
+
         } else if (Selected.equals(Role.EMPLOYER.toString())) {
             Button find_button = findViewById(R.id.Find);
             Button post_button = findViewById(R.id.Post);
             find_button.setVisibility(View.GONE);
             post_button.setVisibility(View.VISIBLE);
             welcomeTextView.setText(message);
+
+            post_button.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, PostJobActivity.class);
+                startActivity(intent);
+            });
         }
     }
     public void saveRoleInformation(String role_name){

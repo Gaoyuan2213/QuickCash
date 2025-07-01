@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/jobDetailsLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/jobTitleText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Job Title"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#000"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/jobCategoryText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Category: Engineering"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/jobTitleText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/jobLocationText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Location: Halifax, NS"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/jobCategoryText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/jobDurationText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Duration: 2 weeks"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/jobLocationText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/jobDescriptionText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Job Description:\nThis is where the full job description will go. It can span multiple lines."
+        android:textSize="16sp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/jobDurationText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/viewOnMapBtn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="View on Map"
+        app:layout_constraintTop_toBottomOf="@id/jobDescriptionText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp" />
+
+    <Button
+        android:id="@+id/applyNowBtn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Apply Now"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/viewOnMapBtn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
