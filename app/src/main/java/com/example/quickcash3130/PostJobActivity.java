@@ -1,7 +1,9 @@
 package com.example.quickcash3130;
 
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log; // Import Log
 import android.widget.EditText;
@@ -26,6 +28,8 @@ public class PostJobActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_post_job);
 
+
+
         inputTitle = findViewById(R.id.inputTitle);
         inputDescription = findViewById(R.id.inputDescription);
         inputCategory = findViewById(R.id.inputCategory);
@@ -33,6 +37,14 @@ public class PostJobActivity extends AppCompatActivity {
         btnPostJob = findViewById(R.id.btnPostJob);
 
         btnPostJob.setOnClickListener(v -> postJobToFirebase());
+
+        SharedPreferences prefs = getSharedPreferences("user", Context.MODE_PRIVATE);
+        String role = prefs.getString("role", "");
+
+        if (!role.equals("EMPLOYER")) {
+            Toast.makeText(this, "Only employers can post jobs.", Toast.LENGTH_SHORT).show();
+            finish(); // Prevents access to this screen
+        }
     }
 
     private void postJobToFirebase() {

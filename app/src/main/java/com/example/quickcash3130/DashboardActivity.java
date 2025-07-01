@@ -95,15 +95,7 @@ public class DashboardActivity extends AppCompatActivity {
             welcomeTextView.setText(message);
 
             find_button.setOnClickListener(v -> {
-                Intent intent = new Intent(DashboardActivity.this, JobDetailsActivity.class);
-
-                // Passing dummy data for now
-                intent.putExtra("job_title", "Junior Android Developer");
-                intent.putExtra("job_desc", "Work on our mobile app. Must know Java.");
-                intent.putExtra("job_category", "Software Development");
-                intent.putExtra("job_location", "Halifax");
-                intent.putExtra("job_duration", "2 Weeks");
-
+                Intent intent = new Intent(DashboardActivity.this, FindJobsActivity.class);
                 startActivity(intent);
             });
 

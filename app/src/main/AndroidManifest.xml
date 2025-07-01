@@ -50,5 +50,10 @@
             android:name=".PostJobActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".FindJobsActivity"
+            android:exported="false" />
+
+
     </application>
 </manifest>
