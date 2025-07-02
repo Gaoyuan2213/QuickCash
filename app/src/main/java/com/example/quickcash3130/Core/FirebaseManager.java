@@ -6,9 +6,15 @@ import androidx.annotation.NonNull;
 
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.Password;
+import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.RoleList;
 import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -57,13 +63,106 @@ public class FirebaseManager {
         instance = new FirebaseManager();
     }
 
+
     /**
-     * method checks if the user is logged in to an account
-     * @return true if the user is logged in
+     * interface defines the callback used in the register() method
      */
-    public boolean isLoggedIn() {
-        return FirebaseAuth.getInstance().getUid() != null;
+    public interface RegisterCallback {
+        void resolve(User user); // when successful, will pass the new user to the callback
+        void reject(Exception e); // when fail, will pass the exception to the callback
     }
+
+    /**
+     * method registers a new account with the given email and password, if valid
+     * @param email the email of the user
+     * @param password the password of the user
+     * @param username the username of the user
+     * @param callback the callback that is called after the registration either succeeds or fails
+     */
+    public void register(
+        Email email,
+        Password password,
+        Username username,
+        Role role,
+        RegisterCallback callback
+    ) {
+
+        FirebaseAuth.getInstance().createUserWithEmailAndPassword(email.getInner(), password.getInner())
+            .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                @Override
+                public void onComplete(@NonNull Task<AuthResult> task) {
+
+                    // If we cannot connect, reject
+                    if (!task.isSuccessful()) {
+                        Exception e = task.getException();
+
+                        String message = (e instanceof FirebaseAuthUserCollisionException)
+                            ? "Email already registered."
+                            : "Something went wrong";
+                        callback.reject(new Exception(message));
+                        return;
+                    }
+
+                    String userId = FirebaseAuth.getInstance().getUid();
+                    if (userId == null) {
+                        callback.reject(new Exception("Something went wrong."));
+                        return;
+
+                    }
+
+                    // If we can create the user in remote database.
+                    Result<User> maybeUser = createUserMetadata(userId, email, username, role);
+                    if (maybeUser.isError()) {
+                        callback.reject(maybeUser.getError());
+                        return;
+                    }
+
+                    // Here we have a user in the database.
+                    callback.resolve(maybeUser.unwrap());
+                }
+            });
+    }
+
+
+    /**
+     * interface defines the callback used in the signIn() method
+     */
+    public interface SignInCallback {
+        void resolve();
+        void reject(Exception signInException);
+    }
+
+    /**
+     * method signs the user into their account if the email and password are valid
+     * @param maybeEmail the user-inputted email of the user, which may be invalid
+     * @param maybePassword the user-inputted password of the user, which may be invalid
+     * @param callback the callback which is called after the sign in either succeeds or fails
+     */
+    public void signIn(Result<Email> maybeEmail, Result<Password> maybePassword, SignInCallback callback) {
+        if (maybeEmail.isError()) {
+            callback.reject(maybeEmail.getError());
+            return;
+        }
+
+        if (maybePassword.isError()) {
+            callback.reject(maybePassword.getError());
+            return;
+        }
+
+        Email email = maybeEmail.unwrap();
+        Password password = maybePassword.unwrap();
+
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email.getInner(), password.getInner())
+            .addOnCompleteListener(task -> {
+                if (!task.isSuccessful()) {
+                    callback.reject(task.getException());
+                    return;
+                }
+
+                callback.resolve();
+            });
+    }
+
 
     /**
      * method signs the user out of their account
@@ -74,10 +173,42 @@ public class FirebaseManager {
 
 
     /**
+     * method checks if the user is logged in to an account
+     * @return true if the user is logged in
+     */
+    public boolean isLoggedIn() {
+        return FirebaseAuth.getInstance().getUid() != null;
+    }
+
+
+    /**
+     * Constructs user metadata from fields.
+     * Crashes the program if this gets called and one of the values isn't set properly.
+     * @param userId The ID of the user whose metadata is being constructed.
+     * @param email the email of the user
+     * @param username the username of the user
+     * @param role the role of the user
+     * @return Result that holds the newly created User or an exception if failed
+     */
+    private Result<User> createUserMetadata(String userId, Email email, Username username, Role role) {
+        User newUser = new User(
+                userId,
+                username,
+                email,
+                RoleList.fromRole(role)
+        );
+        DatabaseReference usersRef = FirebaseDatabase.getInstance().getReference("users");
+        usersRef.child(userId).setValue(newUser);
+        return Result.ok(newUser);
+    }
+
+
+    /**
      * interface defines the callback used in the getUser() method below
      */
     public interface UserCallback {
-        void invoke(Result<User> userResult);
+        void resolve(User user);
+        void reject(Exception e);
     }
 
     /**
@@ -88,7 +219,7 @@ public class FirebaseManager {
         FirebaseDatabase db = FirebaseDatabase.getInstance();
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) {
-            callback.invoke(Result.err(new RuntimeException("Not logged in")));
+            callback.reject(new RuntimeException("Not logged in"));
             return;
         }
 
@@ -111,33 +242,31 @@ public class FirebaseManager {
                 Result<Username> maybeUsername = Username.fromString(usernameString);
                 Result<RoleList> maybeRoleList = RoleList.fromRoleString(role);
 
-                Result<User> userResult = null;
-
                 if (maybeEmail.isError()) {
-                    userResult = Result.err(maybeEmail.getError());
+                    callback.reject(maybeEmail.getError());
+                    return;
                 }
-                else if (maybeUsername.isError()) {
-                    userResult = Result.err(maybeUsername.getError());
+                if (maybeUsername.isError()) {
+                    callback.reject(maybeUsername.getError());
+                    return;
                 }
                 else if (maybeRoleList.isError()) {
-                    userResult = Result.err(maybeRoleList.getError());
+                    callback.reject(maybeRoleList.getError());
+                    return;
                 }
 
-                if (userResult == null) {
-                    User newUser = new User(uid, maybeUsername.unwrap(),
-                            maybeEmail.unwrap(),
-                            maybeRoleList.unwrap()
-                    );
-                    userResult = Result.ok(newUser);
-                }
+                User newUser = new User(uid, maybeUsername.unwrap(),
+                        maybeEmail.unwrap(),
+                        maybeRoleList.unwrap()
+                );
 
-                callback.invoke(userResult);
+                callback.resolve(newUser);
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 Log.e("FIREBASE", "Cancelled DB execution! Error: " + error);
-                callback.invoke(Result.err(new RuntimeException("Failed to get user")));
+                callback.reject(new RuntimeException("Failed to get user"));
             }
         });
     }

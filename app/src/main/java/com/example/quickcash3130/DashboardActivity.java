@@ -130,32 +130,34 @@ public class DashboardActivity extends AppCompatActivity {
 
 
     private void loadUserRole() {
-        FirebaseManager.getInstance().getUser(userResult -> {
-            if (userResult.isError()) {
-                Toast.makeText(this, userResult.getError().getMessage(), Toast.LENGTH_SHORT).show();
-                finish();
-                return;
+        FirebaseManager.getInstance().getUser(new FirebaseManager.UserCallback() {
+            @Override
+            public void resolve(User user) {
+                String username = user.getUsername();
+                String role = user.getRoles().get(0).toString();
+
+                welcomeTextView = findViewById(R.id.welcomeTextView);
+                welcomeTextView.setText("Welcome, " + username + "!");
+
+                roleTextView = findViewById(R.id.roleTextView);
+                roleTextView.setText("Your role is: " + role);
+
+                SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+                SharedPreferences.Editor editor = prefs.edit();
+                editor.putString("role", role);
+
+                // Optional: Dynamically show content
+                if (role.equals("EMPLOYER")) {
+                    // show employer-specific UI
+                } else if (role.equals("EMPLOYEE")) {
+                    // show employee-specific UI
+                }
             }
 
-            User user = userResult.unwrap();
-            String username = user.getUsername();
-            String role = user.getRoles().get(0).toString();
-
-            welcomeTextView = findViewById(R.id.welcomeTextView);
-            welcomeTextView.setText("Welcome, " + username + "!");
-
-            roleTextView = findViewById(R.id.roleTextView);
-            roleTextView.setText("Your role is: " + role);
-
-            SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-            SharedPreferences.Editor editor = prefs.edit();
-            editor.putString("role", role);
-
-            // Optional: Dynamically show content
-            if (role.equals("EMPLOYER")) {
-                // show employer-specific UI
-            } else if (role.equals("EMPLOYEE")) {
-                // show employee-specific UI
+            @Override
+            public void reject(Exception e) {
+                Toast.makeText(DashboardActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                finish();
             }
         });
     }
