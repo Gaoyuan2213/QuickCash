@@ -34,7 +34,6 @@ public class SettingsActivity extends AppCompatActivity {
     private Button logoutCancelBtn;
     private Button logoutConfirmBtn;
     private Button resetPasswordBtn;
-    private FirebaseManager firebaseManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,17 +46,15 @@ public class SettingsActivity extends AppCompatActivity {
             return insets;
         });
 
-        setFirebaseManager(new FirebaseManager());
+        // if the user is not logged in, do not allow them to load this page
+        if (!FirebaseManager.getInstance().isLoggedIn()) { finish(); }
+
         getViewElements();
         initCloseSettingsBtn();
         initLogoutBtn();
         initPasswordResetBtn();
-        this.loadspinner();
+        loadspinner();
 
-    }
-
-    public void setFirebaseManager(FirebaseManager firebaseManager) {
-        this.firebaseManager = firebaseManager;
     }
 
     private void getViewElements() {
@@ -104,7 +101,7 @@ public class SettingsActivity extends AppCompatActivity {
         logoutConfirmBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                firebaseManager.signOut();
+                FirebaseManager.getInstance().signOut();
                 Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_LONG).show();
                 Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
                 SettingsActivity.this.startActivity(intent);

@@ -17,85 +17,128 @@ import com.google.firebase.database.GenericTypeIndicator;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
-import java.util.function.Function;
 
+/**
+ * class is a singleton-based class that encapsulates Firebase logic,
+ *    and works with mocking so that tests can bypass access to the Firebase
+ */
 public class FirebaseManager {
 
-    FirebaseDatabase db;
-    FirebaseAuth fAuth;
+    private static FirebaseManager instance; // the instance of the singleton
 
-    public FirebaseManager() {
-        db = FirebaseDatabase.getInstance("https://quick-cash-3130-default-rtdb.firebaseio.com/");
-        fAuth = FirebaseAuth.getInstance();
+    private FirebaseManager() {
+        // private constructor
+    }
+
+    /**
+     * method gets the instance of the singleton, instantiating it if it does not yet exist
+     * @return the instance of the singleton
+     */
+    public static FirebaseManager getInstance() {
+        if (instance == null) {
+            resetInstance();
+        }
+        return instance;
+    }
+
+    /**
+     * method changes the instance from a valid instance to a mocked fake,
+     *    used in testing to avoid needing to directly access the Firebase
+     * @param mock the mock to set as the new instance
+     */
+    public static void setInstanceToMock(FirebaseManager mock) {
+        instance = mock;
+    }
+
+    /**
+     * method resets the instance to a valid instance
+     */
+    public static void resetInstance() {
+        instance = new FirebaseManager();
+    }
+
+    /**
+     * method checks if the user is logged in to an account
+     * @return true if the user is logged in
+     */
+    public boolean isLoggedIn() {
+        return FirebaseAuth.getInstance().getUid() != null;
+    }
+
+    /**
+     * method signs the user out of their account
+     */
+    public void signOut() {
+        FirebaseAuth.getInstance().signOut();
+    }
+
+
+    /**
+     * interface defines the callback used in the getUser() method below
+     */
+    public interface UserCallback {
+        void invoke(Result<User> userResult);
     }
 
     /**
      * Gets specified user and executes passed callback on the data.
-     * @param uid The ID of the user being requested.
-     * @param callback The callback which is the funciton that will run on the supplied user data.
+     * @param callback The callback which is the function that will run on the supplied user data.
      */
-    public void getUser(String uid, Function<Result<User>, Void> callback) {
+    public void getUser(UserCallback callback) {
+        FirebaseDatabase db = FirebaseDatabase.getInstance();
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) {
+            callback.invoke(Result.err(new RuntimeException("Not logged in")));
+            return;
+        }
 
-        DatabaseReference dbref = this.db
+        DatabaseReference dbref = db
             .getReference("users")
-            .child(uid)
-            ;
+            .child(uid);
 
         dbref.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-
                 String uid = snapshot.child("id").getValue(String.class);
-                String email_string = snapshot.child("email").getValue(String.class);
-                String username_string = snapshot.child("username").getValue(String.class);
+                String emailString = snapshot.child("email").getValue(String.class);
+                String usernameString = snapshot.child("username").getValue(String.class);
                 ArrayList<String> roles = snapshot.child("roles")
-                        .getValue(new GenericTypeIndicator<ArrayList<String>>() { });
+                        .getValue(new GenericTypeIndicator<>() { });
 
-                String role;
-                if (roles == null || roles.isEmpty()) {
-                    role = null;
-                }
-                else {
-                    role = roles.get(0);
-                }
+                String role = (roles == null || roles.isEmpty()) ? null : roles.get(0);
 
-                Result<Email> maybe_email = Email.fromString(email_string);
-                Result<Username> maybe_username = Username.fromString(username_string);
-                Result<RoleList> maybe_role_list = RoleList.fromRoleString(role);
+                Result<Email> maybeEmail = Email.fromString(emailString);
+                Result<Username> maybeUsername = Username.fromString(usernameString);
+                Result<RoleList> maybeRoleList = RoleList.fromRoleString(role);
 
                 Result<User> userResult = null;
 
-                if (maybe_email.isError()) {
-                    userResult = Result.err(maybe_email.getError());
+                if (maybeEmail.isError()) {
+                    userResult = Result.err(maybeEmail.getError());
                 }
-                else if (maybe_username.isError()) {
-                    userResult = Result.err(maybe_username.getError());
+                else if (maybeUsername.isError()) {
+                    userResult = Result.err(maybeUsername.getError());
                 }
-                else if (maybe_role_list.isError()) {
-                    userResult = Result.err(maybe_role_list.getError());
+                else if (maybeRoleList.isError()) {
+                    userResult = Result.err(maybeRoleList.getError());
                 }
 
                 if (userResult == null) {
-                    User new_user = new User(uid, maybe_username.unwrap(),
-                            maybe_email.unwrap(),
-                            maybe_role_list.unwrap()
+                    User newUser = new User(uid, maybeUsername.unwrap(),
+                            maybeEmail.unwrap(),
+                            maybeRoleList.unwrap()
                     );
-                    userResult = Result.ok(new_user);
+                    userResult = Result.ok(newUser);
                 }
 
-                callback.apply(userResult); // calls the callback.
-
+                callback.invoke(userResult);
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 Log.e("FIREBASE", "Cancelled DB execution! Error: " + error);
+                callback.invoke(Result.err(new RuntimeException("Failed to get user")));
             }
         });
-
-    }
-
-    public void signOut() {
-        fAuth.signOut();
     }
 }

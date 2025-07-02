@@ -14,6 +14,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.quickcash3130.Core.FirebaseManager;
+import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -128,49 +130,32 @@ public class DashboardActivity extends AppCompatActivity {
 
 
     private void loadUserRole() {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) {
-            Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-
-        String userId = user.getUid();
-        DatabaseReference userRef = FirebaseDatabase.getInstance()
-                .getReference("users")
-                .child(userId);
-
-        userRef.addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(DataSnapshot snapshot) {
-                if (!snapshot.exists()) {
-                    return;
-                }
-                String username = snapshot.child("username").getValue(String.class);
-                String role = snapshot.child("roles").child("0").getValue(String.class);
-
-                welcomeTextView = findViewById(R.id.welcomeTextView);
-                welcomeTextView.setText("Welcome, " + username + "!");
-
-                roleTextView = findViewById(R.id.roleTextView);
-                roleTextView.setText("Your role is: " + role);
-
-                SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-                SharedPreferences.Editor editor = prefs.edit();
-                editor.putString("role", role);
-
-                // Optional: Dynamically show content
-                if (role.equals("EMPLOYER")) {
-                    // show employer-specific UI
-                } else if (role.equals("EMPLOYEE")) {
-                    // show employee-specific UI
-                }
-
+        FirebaseManager.getInstance().getUser(userResult -> {
+            if (userResult.isError()) {
+                Toast.makeText(this, userResult.getError().getMessage(), Toast.LENGTH_SHORT).show();
+                finish();
+                return;
             }
 
-            @Override
-            public void onCancelled(DatabaseError error) {
-                Toast.makeText(DashboardActivity.this, "Failed to load user role", Toast.LENGTH_SHORT).show();
+            User user = userResult.unwrap();
+            String username = user.getUsername();
+            String role = user.getRoles().get(0).toString();
+
+            welcomeTextView = findViewById(R.id.welcomeTextView);
+            welcomeTextView.setText("Welcome, " + username + "!");
+
+            roleTextView = findViewById(R.id.roleTextView);
+            roleTextView.setText("Your role is: " + role);
+
+            SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putString("role", role);
+
+            // Optional: Dynamically show content
+            if (role.equals("EMPLOYER")) {
+                // show employer-specific UI
+            } else if (role.equals("EMPLOYEE")) {
+                // show employee-specific UI
             }
         });
     }

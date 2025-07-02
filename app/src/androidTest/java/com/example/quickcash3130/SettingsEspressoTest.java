@@ -6,16 +6,33 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
+import com.example.quickcash3130.Core.FirebaseManager;
+
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
+import org.mockito.Mockito;
 
 public class SettingsEspressoTest {
-    @Rule
-    public ActivityScenarioRule<SettingsActivity> settingsActivityScenarioRule =
-        new ActivityScenarioRule<>(SettingsActivity.class);
+    @Before
+    public void setUp() {
+        FirebaseManager mockFirebaseManager = Mockito.mock(FirebaseManager.class);
+        Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
+        FirebaseManager.setInstanceToMock(mockFirebaseManager);
+
+        ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class);
+        scenario.onActivity(activity -> { });
+    }
+
+    @After
+    public void tearDown() {
+        FirebaseManager.resetInstance();
+    }
 
     @Test
     public void logoutConfirmationTest() {
