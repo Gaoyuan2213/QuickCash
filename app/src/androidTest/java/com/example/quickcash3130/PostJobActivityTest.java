@@ -75,6 +75,8 @@ public class PostJobActivityTest {
         assertNotNull("Location NOT FOUND!", device.wait(Until.findObject(By.textContains("Location")), LAUNCH_TIMEOUT));
         // Finds the duration.
         assertNotNull("Duration NOT FOUND!", device.wait(Until.findObject(By.textContains("Duration")), LAUNCH_TIMEOUT));
+        // Finds the "Apply Now" button
+        assertNotNull("Can't find \"Apply Now\" button!", device.wait(Until.findObject(By.textContains("Apply Now")), LAUNCH_TIMEOUT));
 
     }
 
