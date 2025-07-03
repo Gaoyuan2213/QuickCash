@@ -3,29 +3,43 @@ package com.example.quickcash3130;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
-import androidx.test.ext.junit.rules.ActivityScenarioRule;
+
+import com.example.quickcash3130.controller.FirebaseManager;
 
 import org.junit.After;
-import org.junit.Rule;
+import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 
 public class PasswordResetFormUITest {
-    @Rule
-    public ActivityScenarioRule<PasswordResetForm> settingsActivityScenarioRule = new ActivityScenarioRule<>(PasswordResetForm.class);
+    @Before
+    public void setup() {
+        FirebaseManager mockFirebaseManager = Mockito.mock(FirebaseManager.class);
+        Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
+        FirebaseManager.setInstanceToMock(mockFirebaseManager);
+
+        ActivityScenario<PasswordResetForm> scenario = ActivityScenario.launch(PasswordResetForm.class);
+        scenario.onActivity(activity -> { });
+    }
+
+    @After
+    public void tearDown() {
+        FirebaseManager.resetInstance();
+    }
 
     @Test
-    public void testEnterPasswords() {
-        Espresso.onView(withId(R.id.editTextTextPassword)).perform(typeText("Password1!@"));
-        Espresso.onView(withId(R.id.editTextTextPassword3)).perform(typeText("Password1!@"));
+    public void validNewPasswordTest() {
+        Espresso.onView(withId(R.id.editTextTextPassword)).perform(typeText("Password123!"));
+        Espresso.onView(withId(R.id.editTextTextPassword3)).perform(typeText("Password123!"));
+        Espresso.closeSoftKeyboard();
+        Espresso.onView(withId(R.id.passwordConfirmButton)).perform(click());
     }
 
     @Test
     public void testClickSubmitButton() {
         Espresso.onView(withId(R.id.passwordConfirmButton)).perform(click());
     }
-
-
 }

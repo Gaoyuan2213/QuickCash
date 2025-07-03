@@ -1,38 +1,30 @@
 package com.example.quickcash3130;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Password;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.RoleList;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
-
-import java.util.Objects;
+import com.example.quickcash3130.controller.SignInManager;
 
 public class MainActivity extends AppCompatActivity {
 
+    EditText emailInputField;
+    EditText passwordInputField;
     Button registerBtn;
-    DatabaseReference userRef;
+    Button loginBtn;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,81 +36,81 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-
+        getViewElements();
         handleNavigateToRegister();
         handleValidLoginInputs();
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // if user is already logged in, redirect to dashboard
+        if (FirebaseManager.getInstance().isLoggedIn()) {
+            Toast.makeText(MainActivity.this, "Already logged in, redirecting", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+            startActivity(intent);
+            return;
+        }
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
+        emailInputField = findViewById(R.id.emailInputField);
+        passwordInputField = findViewById(R.id.passwordInputField);
+        registerBtn = findViewById(R.id.registerBtn);
+        loginBtn = findViewById(R.id.loginBtn);
+    }
+
+    /**
+     * method initializes the register button to redirect to the registration page on click
+     */
     private void handleNavigateToRegister() {
         Intent intent = new Intent(this, Registration.class);
-        registerBtn = findViewById(R.id.registerBtn);
         registerBtn.setOnClickListener(view -> startActivity(intent));
     }
 
+    /**
+     * method initializes the login button to commence the login process on click
+     */
     private void handleValidLoginInputs() {
-        Button loginBtn = findViewById(R.id.loginBtn);
         loginBtn.setOnClickListener(view -> validateLoginInputs());
     }
 
+    /**
+     * method commences the login process by validating the inputs and if valid, signing the user in
+     */
     private void validateLoginInputs() {
-        EditText emailInputField = findViewById(R.id.emailInputField);
-        EditText passwordInputField = findViewById(R.id.passwordInputField);
-        Result<Email> maybe_email = Email.fromEditText(emailInputField);
-        Result<Password> maybe_password = Password.fromEditText(passwordInputField);
+        Result<Email> maybeEmail = Email.fromEditText(emailInputField);
+        Result<Password> maybePassword = Password.fromEditText(passwordInputField);
 
-        if (maybe_email.isError()) {
-            Toast.makeText(this, "Invalid Email: " + maybe_email.getError().getMessage(), Toast.LENGTH_SHORT).show();
+        if (maybeEmail.isError()) {
+            Toast.makeText(MainActivity.this, maybeEmail.getError().getMessage(), Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (maybe_password.isError()) {
-            Toast.makeText(this, "Invalid Password: " + maybe_password.getError().getMessage(), Toast.LENGTH_SHORT).show();
+        if (maybePassword.isError()) {
+            Toast.makeText(MainActivity.this, maybePassword.getError().getMessage(), Toast.LENGTH_SHORT).show();
             return;
         }
 
-        Email email = maybe_email.unwrap();
-        Password password = maybe_password.unwrap();
+        Email email = maybeEmail.unwrap();
+        Password password = maybePassword.unwrap();
 
-        FirebaseAuth.getInstance().signInWithEmailAndPassword(email.getInner(), password.getInner())
-            .addOnCompleteListener(task -> {
+        FirebaseManager.getInstance().signIn(email, password, new SignInManager.Callback() {
+            @Override
+            public void resolve() {
+                Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+                startActivity(intent);
+            }
 
-                if (!task.isSuccessful()) {
-                    String message = task.getException().getMessage();
-                    Toast.makeText(MainActivity.this, "Login failed: " + message, Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                // Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(getApplicationContext(), DashboardActivity.class); // User story 4
-                String userid = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();
-                userRef = FirebaseDatabase.getInstance()
-                    .getReference("users")
-                    .child(userid);
-
-                userRef.addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(DataSnapshot snapshot) {
-                        String email_string = snapshot.child("email").getValue(String.class);
-                        String role_string = snapshot.child("roles").child("0").getValue(String.class);
-                        String user_name = snapshot.child("username").getValue(String.class);
-                        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-                        SharedPreferences.Editor editor = prefs.edit();
-
-                        editor.putString("uid", userid);
-                        editor.putString("role", role_string);
-                        editor.putString("email", email_string);
-                        editor.putString("name",user_name);
-                        editor.apply();
-
-                        startActivity(intent);
-
-                    }
-
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError error) {
-                        Toast.makeText(MainActivity.this, "Failed to get role", Toast.LENGTH_SHORT).show();
-                    }
-                });
-
-            });
-
+            @Override
+            public void reject(Exception e) {
+                Toast.makeText(MainActivity.this, "Login failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

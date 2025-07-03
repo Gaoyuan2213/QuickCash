@@ -1,0 +1,135 @@
+package com.example.quickcash3130.controller;
+
+import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.Password;
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
+/**
+ * class is a singleton-based class that encapsulates Firebase logic,
+ *    and works with mocking so that tests can bypass access to the Firebase
+ */
+public class FirebaseManager {
+
+    private static FirebaseManager instance; // the instance of the singleton
+
+    private FirebaseManager() {
+        // private constructor
+    }
+
+    /**
+     * method gets the instance of the singleton, instantiating it if it does not yet exist
+     * @return the instance of the singleton
+     */
+    public static FirebaseManager getInstance() {
+        if (instance == null) {
+            resetInstance();
+        }
+        return instance;
+    }
+
+    /**
+     * method changes the instance from a valid instance to a mocked fake,
+     *    used in testing to avoid needing to directly access the Firebase
+     * @param mock the mock to set as the new instance
+     */
+    public static void setInstanceToMock(FirebaseManager mock) {
+        instance = mock;
+    }
+
+    /**
+     * method resets the instance to a valid instance
+     */
+    public static void resetInstance() {
+        instance = new FirebaseManager();
+    }
+
+
+    /**
+     * method registers a new account with the given email and password, if valid
+     * @param email the email of the user
+     * @param password the password of the user
+     * @param username the username of the user
+     * @param callback the callback that is called after the registration either succeeds or fails
+     */
+    public void register(
+        Email email,
+        Password password,
+        Username username,
+        Role role,
+        RegisterManager.Callback callback
+    ) {
+
+        RegisterManager.register(email, password, username, role, callback);
+    }
+
+
+    /**
+     * method signs the user into their account if the email and password are valid
+     * @param email the email of the user
+     * @param password the password of the user
+     * @param callback the callback which is called after the sign in either succeeds or fails
+     */
+    public void signIn(Email email, Password password, SignInManager.Callback callback) {
+        SignInManager.signIn(email, password, callback);
+    }
+
+
+    /**
+     * method signs the user out of their account
+     */
+    public void signOut() {
+        FirebaseAuth.getInstance().signOut();
+    }
+
+
+    /**
+     * method checks if the user is logged in to an account
+     * @return true if the user is logged in
+     */
+    public boolean isLoggedIn() {
+        return FirebaseAuth.getInstance().getUid() != null;
+    }
+
+
+    /**
+     * method gets the email of the user currently logged in
+     * @return the email of the user, as a string
+     */
+    public String getUserEmail() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) { return null; }
+        return user.getEmail();
+    }
+
+
+    /**
+     * Gets specified user and executes passed callback on the data.
+     * @param callback The callback which is the function that will run on the supplied user data.
+     */
+    public void getUser(UserManager.Callback callback) {
+        UserManager.getUser(callback);
+    }
+
+
+    /**
+     * method sets the role of the user currently logged in to the given role
+     * @param role the role to set the user to
+     * @param callback the callback that is called when either the set succeeds or fails
+     */
+    public void setUserRole(Role role, SetUserRoleManager.Callback callback) {
+        SetUserRoleManager.setUserRole(role, callback);
+    }
+
+
+    /**
+     * method sets the password of the user currently logged in to the new password
+     * @param password the new password to change the user's password to
+     * @param callback the callback that is called when the set either succeeds or fails
+     */
+    public void setPassword(Password password, SetPasswordManager.Callback callback) {
+        SetPasswordManager.setPassword(password, callback);
+    }
+}

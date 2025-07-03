@@ -1,14 +1,11 @@
 package com.example.quickcash3130;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -19,9 +16,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.Core.FirebaseManager;
+import com.example.quickcash3130.controller.FirebaseManager;
 
+import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.controller.SetUserRoleManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +33,6 @@ public class SettingsActivity extends AppCompatActivity {
     private Button logoutCancelBtn;
     private Button logoutConfirmBtn;
     private Button resetPasswordBtn;
-    private FirebaseManager firebaseManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,19 +45,29 @@ public class SettingsActivity extends AppCompatActivity {
             return insets;
         });
 
-        setFirebaseManager(new FirebaseManager());
         getViewElements();
         initCloseSettingsBtn();
         initLogoutBtn();
         initPasswordResetBtn();
-        this.loadspinner();
-
+        initRoleSelect();
     }
 
-    public void setFirebaseManager(FirebaseManager firebaseManager) {
-        this.firebaseManager = firebaseManager;
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // if the user is not logged in, do not allow them to load this page, redirect to login page
+        if (!FirebaseManager.getInstance().isLoggedIn()) {
+            Toast.makeText(SettingsActivity.this, "Not logged in, redirecting", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
+            startActivity(intent);
+            return;
+        }
     }
 
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
     private void getViewElements() {
         closeSettingsBtn = findViewById(R.id.closeSettingsBtn);
         logoutBtn = findViewById(R.id.logoutBtn);
@@ -69,16 +77,21 @@ public class SettingsActivity extends AppCompatActivity {
         resetPasswordBtn = findViewById(R.id.resetPasswordBtn);
     }
 
+    /**
+     * method initializes the close settings button to close the settings page on click
+     */
     private void initCloseSettingsBtn() {
         closeSettingsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(SettingsActivity.this, DashboardActivity.class);
-                SettingsActivity.this.startActivity(intent);
+                finish();
             }
         });
     }
 
+    /**
+     * method initializes the logout button to show a confirmation popup on click
+     */
     private void initLogoutBtn() {
         logoutBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -91,6 +104,9 @@ public class SettingsActivity extends AppCompatActivity {
         initLogoutConfirmBtn();
     }
 
+    /**
+     * method initializes the logout cancel button to close the confirmation popup on click
+     */
     private void initLogoutCancelBtn() {
         logoutCancelBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -100,18 +116,24 @@ public class SettingsActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * method initializes the logout confirm button to log out the user and redirect to the login page on click
+     */
     private void initLogoutConfirmBtn() {
         logoutConfirmBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                firebaseManager.signOut();
-                Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_LONG).show();
+                FirebaseManager.getInstance().signOut();
+                Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
                 SettingsActivity.this.startActivity(intent);
             }
         });
     }
 
+    /**
+     * method initializes the password reset button to redirect to the reset password page on click
+     */
     private void initPasswordResetBtn() {
         resetPasswordBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -124,9 +146,11 @@ public class SettingsActivity extends AppCompatActivity {
         });
     }
 
-
-    private void loadspinner(){
-        Spinner role_spinner = findViewById(R.id.Select_role);
+    /**
+     * method initializes the role select dropdown
+     */
+    private void initRoleSelect() {
+        Spinner roleSpinner = findViewById(R.id.Select_role);
         List<String> roles = new ArrayList<>();
         roles.add("select your role");
         roles.add("EMPLOYEE");
@@ -134,23 +158,37 @@ public class SettingsActivity extends AppCompatActivity {
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, roles);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
-        role_spinner.setAdapter(spinnerAdapter);
-        role_listener(role_spinner);
-
+        roleSpinner.setAdapter(spinnerAdapter);
+        roleListener(roleSpinner);
     }
-    private void role_listener(Spinner view){
+
+    /**
+     * method initializes the role select spinner functionality to switch roles on click
+     * @param view the dropdown spinner with the role options
+     */
+    private void roleListener(Spinner view) {
         view.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String selectedItem = parent.getItemAtPosition(position).toString();
-                if (!selectedItem.equals("select your role")) {
-                    SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-                    SharedPreferences.Editor editor = prefs.edit();
-                    editor.putString("role", selectedItem);
-                    editor.apply();
-                    Intent intent = new Intent(SettingsActivity.this, DashboardActivity.class);
-                    setResult(RESULT_OK, intent);
-                    finish();
+                String selectedRole = parent.getItemAtPosition(position).toString();
+                if (!selectedRole.equals("select your role")) {
+                    Result<Role> maybeRole = Role.fromString(selectedRole);
+                    if (maybeRole.isError()) {
+                        Toast.makeText(SettingsActivity.this, "Invalid role selected", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    Role role = maybeRole.unwrap();
+                    FirebaseManager.getInstance().setUserRole(role, new SetUserRoleManager.Callback() {
+                        @Override
+                        public void resolve() {
+                            finish();
+                        }
+
+                        @Override
+                        public void reject(Exception e) {
+                            Toast.makeText(SettingsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 }
             }
 
@@ -159,8 +197,5 @@ public class SettingsActivity extends AppCompatActivity {
 
             }
         });
-
     }
-
-
 }
