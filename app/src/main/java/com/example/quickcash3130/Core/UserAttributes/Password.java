@@ -44,26 +44,9 @@ public class Password {
     }
 
     /**
-     * Method for constructing a password purely from the hash.
-     * This should ONLY BE USED to construct a password directly from a hash.
-     * I will be personally disappointed if you use this on a plaintext password.
-     * And also we might catch some law-suits.
-     *  - MGMNT
-     * @param password_hash The password hash.
-     * @return A Constructed password object.
-     */
-    public static Password fromHash(@NonNull String password_hash) {
-        return new Password(password_hash);
-    }
-
-    /**
      * Returns the inner hashed password.
      * @return The hashed password text.
      */
-    public @NonNull String toString() {
-        return this.inner;
-    }
-
     public @NonNull String getInner() {
         return this.inner;
     }

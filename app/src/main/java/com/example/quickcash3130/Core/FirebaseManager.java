@@ -1,6 +1,7 @@
 package com.example.quickcash3130.Core;
 
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -10,11 +11,13 @@ import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.RoleList;
 import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.PasswordResetForm;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -160,15 +163,6 @@ public class FirebaseManager {
 
 
     /**
-     * method checks if the user is logged in to an account
-     * @return true if the user is logged in
-     */
-    public boolean isLoggedIn() {
-        return FirebaseAuth.getInstance().getUid() != null;
-    }
-
-
-    /**
      * Constructs user metadata from fields.
      * Crashes the program if this gets called and one of the values isn't set properly.
      * @param userId The ID of the user whose metadata is being constructed.
@@ -187,6 +181,26 @@ public class FirebaseManager {
         DatabaseReference usersRef = FirebaseDatabase.getInstance().getReference("users");
         usersRef.child(userId).setValue(newUser);
         return Result.ok(newUser);
+    }
+
+
+    /**
+     * method checks if the user is logged in to an account
+     * @return true if the user is logged in
+     */
+    public boolean isLoggedIn() {
+        return FirebaseAuth.getInstance().getUid() != null;
+    }
+
+
+    /**
+     * method gets the email of the user currently logged in
+     * @return the email of the user, as a string
+     */
+    public String getUserEmail() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) { return null; }
+        return user.getEmail();
     }
 
 
@@ -283,5 +297,39 @@ public class FirebaseManager {
             .getReference("users").child(userId).child("roles").child("0");
         roleRef.setValue(role.toString());
         callback.resolve();
+    }
+
+
+    /**
+     * interface defines the callback used in the setPassword() method below
+     */
+    public interface SetPasswordCallback {
+        void resolve();
+        void reject(Exception e);
+    }
+
+    /**
+     * method sets the password of the user currently logged in to the new password
+     * @param password the new password to change the user's password to
+     */
+    public void setPassword(Password password, SetPasswordCallback callback) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            callback.reject(new Exception("Not logged in"));
+            return;
+        }
+
+        user.updatePassword(password.getInner()).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+
+                if (!task.isSuccessful()) {
+                    callback.reject(new Exception("Failed to update password"));
+                    return;
+                }
+
+                callback.resolve();
+            }
+        });
     }
 }

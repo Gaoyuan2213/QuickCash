@@ -8,21 +8,16 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.example.quickcash3130.Core.FirebaseManager;
 
 public class ResetPassword extends AppCompatActivity {
     EditText enterEmailField;
     Button emailSubmitBtn;
-    FirebaseAuth fAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,34 +30,46 @@ public class ResetPassword extends AppCompatActivity {
             return insets;
         });
 
-        // Field references
+        getViewElements();
+        initEmailSubmitBtn();
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
         enterEmailField = findViewById(R.id.resetPasswordEmail);
         emailSubmitBtn = findViewById(R.id.registrationSubmitBtn);
-        fAuth = FirebaseAuth.getInstance();
+    }
 
+    /**
+     * method initializes the email submit button to validate email on click
+     */
+    private void initEmailSubmitBtn() {
         emailSubmitBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String email = enterEmailField.getText().toString().trim();
-                FirebaseUser currentUser = fAuth.getCurrentUser();
-                if (email.isEmpty()) {
-                    Toast.makeText(ResetPassword.this, "Please enter a email", Toast.LENGTH_SHORT).show();
-                }
-                else if (currentUser == null) {
+                String userEmail = FirebaseManager.getInstance().getUserEmail();
+                if (userEmail == null) {
                     Toast.makeText(ResetPassword.this, "Error: user not logged in", Toast.LENGTH_SHORT).show();
+                    return;
                 }
-                else {
-                    String userEmail = currentUser.getEmail();
-                    if (email.equals(userEmail)) {
-                        Intent intent = new Intent(ResetPassword.this, PasswordResetForm.class);
-                        // do not put the reset password form in history
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                        startActivity(intent);
-                    }
-                    else {
-                        Toast.makeText(ResetPassword.this, "Error: invalid email", Toast.LENGTH_SHORT).show();
-                    }
+
+                String validateEmail = enterEmailField.getText().toString().trim();
+                if (validateEmail.isEmpty()) {
+                    Toast.makeText(ResetPassword.this, "Please enter a email", Toast.LENGTH_SHORT).show();
+                    return;
                 }
+
+                if (!userEmail.equals(validateEmail)) {
+                    Toast.makeText(ResetPassword.this, "Error: invalid email", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                Intent intent = new Intent(ResetPassword.this, PasswordResetForm.class);
+                // do not put the reset password form in history
+                intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+                startActivity(intent);
             }
         });
     }

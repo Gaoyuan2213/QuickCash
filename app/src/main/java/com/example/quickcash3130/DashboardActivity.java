@@ -24,12 +24,8 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_dashboard);
-        roleTextView = findViewById(R.id.roleTextView);
-        welcomeTextView = findViewById(R.id.welcomeTextView);
-        settingsBtn = findViewById(R.id.settingsBtn);
-
+        getViewElements();
         initSettingsBtn();
     }
 
@@ -46,6 +42,15 @@ public class DashboardActivity extends AppCompatActivity {
         }
 
         loadUserInfo(); // reload the user info every time the page is returned to
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
+        roleTextView = findViewById(R.id.roleTextView);
+        welcomeTextView = findViewById(R.id.welcomeTextView);
+        settingsBtn = findViewById(R.id.settingsBtn);
     }
 
     /**
