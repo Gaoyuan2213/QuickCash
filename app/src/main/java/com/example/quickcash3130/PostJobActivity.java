@@ -53,14 +53,33 @@ public class PostJobActivity extends AppCompatActivity {
         String category = inputCategory.getText().toString().trim();
         String duration = inputDuration.getText().toString().trim();
 
-        if (title.isEmpty() || desc.isEmpty() || category.isEmpty() || duration.isEmpty()) {
-            Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
-            return;
-        }
+        // String jobId,
+        // ID employerId,
+        // String title,
+        // String description,
+        // // @NonNull LatLng location,
+        // String category,
+        // String duration
 
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String employer_id = FirebaseAuth.getInstance().getCurrentUser().getUid();
         DatabaseReference jobsRef = FirebaseDatabase.getInstance().getReference("jobs");
         String jobId = jobsRef.push().getKey();
+
+        Result<Jobs> maybe_job = Jobs.newJob(
+                jobId,
+                employer_id,
+                title,
+                desc,
+                category,
+                duration
+        );
+
+        if (maybe_job.isError()) {
+            String error = maybe_job.getError().getMessage();
+            // Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         JobData job = new JobData(jobId, uid, title, desc, category, duration);
         jobsRef.child(jobId).setValue(job).addOnSuccessListener(unused -> {
