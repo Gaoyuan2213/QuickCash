@@ -1,6 +1,7 @@
 package com.example.quickcash3130;
 
 import android.content.Intent;
+import android.opengl.Visibility;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -19,6 +20,8 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView roleTextView;
     private TextView welcomeTextView;
     private Button settingsBtn;
+    private Button jobSearchBtn;
+    private Button jobPostBtn;
 
     final String TAG = "DASHBOARD";
 
@@ -52,6 +55,8 @@ public class DashboardActivity extends AppCompatActivity {
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
+        jobSearchBtn = findViewById(R.id.jobSearchBtn);
+        jobPostBtn = findViewById(R.id.jobPostBtn);
     }
 
     /**
@@ -70,11 +75,14 @@ public class DashboardActivity extends AppCompatActivity {
                 roleTextView = findViewById(R.id.roleTextView);
                 roleTextView.setText("Your role is: " + role);
 
-                // Optional: Dynamically show content
                 if (role.equals("EMPLOYER")) {
                     // show employer-specific UI
+                    jobSearchBtn.setVisibility(View.GONE);
+                    jobPostBtn.setVisibility(View.VISIBLE);
                 } else if (role.equals("EMPLOYEE")) {
                     // show employee-specific UI
+                    jobSearchBtn.setVisibility(View.VISIBLE);
+                    jobPostBtn.setVisibility(View.GONE);
                 }
             }
 

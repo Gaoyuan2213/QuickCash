@@ -1,22 +1,14 @@
 package com.example.quickcash3130;
 
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
-import static org.junit.Assert.assertFalse;
+import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 
-import android.content.Context;
-import android.content.Intent;
-
 import androidx.test.core.app.ActivityScenario;
-import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
-import androidx.test.uiautomator.By;
-import androidx.test.uiautomator.UiDevice;
-import androidx.test.uiautomator.UiObject;
-import androidx.test.uiautomator.UiSelector;
-import androidx.test.uiautomator.Until;
 
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
@@ -31,6 +23,7 @@ import org.junit.Test;
 import org.mockito.Mockito;
 
 public class EmployerJobSearchEspressoTest {
+
     private FirebaseManager mockFirebaseManager;
 
     @Before
@@ -61,6 +54,6 @@ public class EmployerJobSearchEspressoTest {
     @Test
     public void employerCannotViewSearchPageTest() {
         Espresso.onView(withId(R.id.jobSearchPage))
-            .check(doesNotExist());
+            .check(matches(not(isDisplayed())));
     }
 }

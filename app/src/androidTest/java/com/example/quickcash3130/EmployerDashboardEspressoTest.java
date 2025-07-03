@@ -1,7 +1,9 @@
 package com.example.quickcash3130;
 
-import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 
 import androidx.test.core.app.ActivityScenario;
@@ -52,6 +54,6 @@ public class EmployerDashboardEspressoTest {
     public void employerCannotViewSearchBtnTest() {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withId(R.id.jobSearchBtn))
-            .check(doesNotExist());
+            .check((matches(not(isDisplayed()))));
     }
 }
