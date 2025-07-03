@@ -22,4 +22,5 @@ public class DashboardActivityTest {
     private String formatDisplayedRole(String role) {
         return "Your role is: " + role;
     }
+
 }
