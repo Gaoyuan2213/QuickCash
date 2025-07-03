@@ -1,34 +1,56 @@
 package com.example.quickcash3130;
 
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 
 import android.content.Context;
 import android.content.Intent;
 
 import androidx.test.core.app.ApplicationProvider;
-import androidx.test.espresso.Espresso;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
-import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
+import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.Core.UserAttributes.RoleList;
+import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.UserManager;
+
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 
 public class SettingsUITest {
     private static final int LAUNCH_TIMEOUT = 5000;
     private final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
+    private FirebaseManager mockFirebaseManager;
 
     @Before
-    public void setUp() {
+    public void setup() {
+        mockFirebaseManager = Mockito.mock(FirebaseManager.class);
+        Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
+        Mockito.doAnswer(invocation -> {
+            UserManager.Callback callback = invocation.getArgument(0);
+            callback.resolve(new User(
+                "",
+                Username.fromString("Test").unwrap(),
+                Email.fromString("test@test.com").unwrap(),
+                RoleList.fromRole(Role.EMPLOYEE))
+            );
+            return null;
+        }).when(mockFirebaseManager).getUser(any());
+        FirebaseManager.setInstanceToMock(mockFirebaseManager);
+
         device = UiDevice.getInstance(getInstrumentation());
         Context context = ApplicationProvider.getApplicationContext();
         final Intent intent = context.getPackageManager().getLaunchIntentForPackage(LAUNCHER_PACKAGE);
@@ -36,42 +58,39 @@ public class SettingsUITest {
         device.wait(Until.hasObject(By.pkg(LAUNCHER_PACKAGE).depth(0)), LAUNCH_TIMEOUT);
     }
 
+    @After
+    public void tearDown() {
+        FirebaseManager.resetInstance();
+    }
+
     @Test
     public void navigateSettingsTest() throws UiObjectNotFoundException {
-        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/emailInputField"));
-        emailInput.setText("shuto@shuto.com");
-        UiObject passwordInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/passwordInputField"));
-        passwordInput.setText("Password1*");
-        UiObject loginBtn = device.findObject(new UiSelector().text("Login"));
-        loginBtn.clickAndWaitForNewWindow();
         UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
         settingsBtn.clickAndWaitForNewWindow();
-        UiObject label = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/settingsPage"));
-        assertTrue("Failed to navigate to settings page", label.exists());
+        UiObject settingsPage = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/settingsPage"));
+        assertTrue("Failed to navigate to settings page", settingsPage.exists());
     }
 
     @Test
     public void logoutRedirectTest() throws UiObjectNotFoundException {
-        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/emailInputField"));
-        emailInput.setText("shuto@shuto.com");
-        UiObject passwordInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/passwordInputField"));
-        passwordInput.setText("Password1*");
-        UiObject loginBtn = device.findObject(new UiSelector().text("Login"));
-        loginBtn.clickAndWaitForNewWindow();
         UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
         settingsBtn.clickAndWaitForNewWindow();
         UiObject logoutBtn = device.findObject(new UiSelector().text("Log Out"));
         logoutBtn.click();
         UiObject confirmBtn = device.findObject(new UiSelector().text("Confirm"));
+        Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(false);
         confirmBtn.clickAndWaitForNewWindow();
-        UiObject label = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/loginPage"));
-        assertTrue("Failed to redirect to login page after logout", label.exists());
+        UiObject loginPage = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/loginPage"));
+        assertTrue("Failed to redirect to login page after logout", loginPage.exists());
     }
 
     @Test
-    public void navigateResetPasswordTest() {
-        Espresso.closeSoftKeyboard();
-        Espresso.onView(withId(R.id.resetPasswordBtn)).perform(click());
-        UiObject2 label = device.findObject(By.res(LAUNCHER_PACKAGE, "resetPasswordPage"));
+    public void navigateResetPasswordTest() throws UiObjectNotFoundException {
+        UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
+        settingsBtn.clickAndWaitForNewWindow();
+        UiObject resetPasswordBtn = device.findObject(new UiSelector().text("Reset Password"));
+        resetPasswordBtn.clickAndWaitForNewWindow();
+        UiObject resetPasswordPage = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/resetPasswordPage"));
+        assertTrue("Failed to navigate to settings page", resetPasswordPage.exists());
     }
 }
