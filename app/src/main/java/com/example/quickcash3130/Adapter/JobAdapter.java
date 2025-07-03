@@ -11,17 +11,17 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.JobDetailsActivity;
-import com.example.quickcash3130.Core.Jobs;
+import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.R;
 
 import java.util.List;
 
 public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
-    private final List<Jobs> jobList;
+    private final List<JobData> jobList;
     private final Context context;
 
-    public JobAdapter(List<Jobs> jobList, Context context) {
+    public JobAdapter(List<JobData> jobList, Context context) {
         this.jobList = jobList;
         this.context = context;
     }
@@ -35,7 +35,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull JobViewHolder holder, int position) {
-        Jobs job = jobList.get(position);
+        JobData job = jobList.get(position);
         holder.title.setText(job.title);
         holder.category.setText("Category: " + job.category);
         holder.duration.setText("Duration: " + job.duration);
