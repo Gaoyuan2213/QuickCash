@@ -38,7 +38,7 @@ public class PostJobActivityTest {
 
     @Test
     /**
-     * Test to ensure that the details is navigatable to.
+     * Test to ensure that the details is navigable to.
      * This test also ensure that the name, description, category, location and duration exists on the job description page.
      */
     public void jobDetailsShowsNameDescriptionCategoryAndLocation() throws UiObjectNotFoundException {
@@ -64,15 +64,15 @@ public class PostJobActivityTest {
         // Checks all the values are present.
 
         // Gets the title ID
-        assertNotNull(device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE + "@+id/jobTitle")), LAUNCH_TIMEOUT));
+        assertNotNull("Job NOT FOUND!", device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobTitleText")), LAUNCH_TIMEOUT));
         // Finds the description
-        assertNotNull(device.wait(Until.findObject(By.textContains("Description")), LAUNCH_TIMEOUT));
+        assertNotNull("Description NOT FOUND!", device.wait(Until.findObject(By.textContains("Description")), LAUNCH_TIMEOUT));
         // Finds the category
-        assertNotNull(device.wait(Until.findObject(By.textContains("Category")), LAUNCH_TIMEOUT));
+        assertNotNull("Category NOT FOUND!", device.wait(Until.findObject(By.textContains("Category")), LAUNCH_TIMEOUT));
         // Finds the listed location
-        assertNotNull(device.wait(Until.findObject(By.textContains("Location")), LAUNCH_TIMEOUT));
+        assertNotNull("Location NOT FOUND!", device.wait(Until.findObject(By.textContains("Location")), LAUNCH_TIMEOUT));
         // Finds the duration.
-        assertNotNull(device.wait(Until.findObject(By.textContains("Duration")), LAUNCH_TIMEOUT));
+        assertNotNull("Duration NOT FOUND!", device.wait(Until.findObject(By.textContains("Duration")), LAUNCH_TIMEOUT));
 
     }
 
