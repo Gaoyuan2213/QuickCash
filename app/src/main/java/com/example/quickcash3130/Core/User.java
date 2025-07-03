@@ -35,7 +35,7 @@ public class User {
      * @param email     The email of the user
      * @param roles     The roles the user is associated with.
      */
-    public User(String id, Username username, Email email, RoleList roles) {
+    public User(@NonNull String id, @NonNull Username username, @NonNull Email email, @NonNull RoleList roles) {
 
         this.id = id;
         this.username = username;
@@ -48,8 +48,8 @@ public class User {
         this((String) null, (Username) null, (Email) null, (RoleList) null);
     }
 
-    public User(String id, Username username, Email email) {
-        this(id, username, email, (RoleList) null);
+    public User(@NonNull String id, @NonNull Username username, @NonNull Email email) {
+        this(id, username, email, new RoleList());
     }
 
     // Getters
@@ -66,65 +66,16 @@ public class User {
     }
 
     // Setters
-    public void setUsername(Username username) {
+    public void setUsername(@NonNull Username username) {
         this.username = username;
     }
 
-    public void setEmail(Email email) {
+    public void setEmail(@NonNull Email email) {
         this.email = email;
     }
 
-    public void setRoles(RoleList roles) {
+    public void setRoles(@NonNull RoleList roles) {
         this.roles = roles;
     }
-
-    // public Result<User> fromFirebase(FirebaseDatabase firebase, String uid) {
-    //     DatabaseReference dbref = firebase.getReference("users").child(uid);
-
-    //     Result<User> response;
-
-    //     dbref.addListenerForSingleValueEvent(new ValueEventListener() {
-    //         @Override
-    //         public void onDataChange(DataSnapshot snapshot) {
-    //             if (snapshot.exists()) {
-
-    //                 String id_string = snapshot.child("id").getValue(String.class);
-    //                 String username_string = snapshot.child("username").getValue(String.class);
-    //                 String email_string = snapshot.child("email").getValue(String.class);
-    //                 List<String> role_list_string = snapshot.child("roles").getValue(ArrayList.class>);
-
-    //                 Result<Username> maybe_username = Username.fromString(username_string);
-    //                 Result<Email> maybe_email = Email.fromString(email_string);
-    //                 RoleList role_list = RoleList.fromRoleString(role_list_string.get(0));
-
-    //                 if (maybe_username.isError()) {
-    //                     response = Result.err(maybe_username.getError());
-    //                     return;
-    //                 }
-    //                 if (maybe_email.isError()) {
-    //                     response = Result.err(maybe_email.getError());
-    //                     return;
-    //                 }
-
-
-    //                 User new_user = new User(id_string,
-    //                         maybe_username.getOrElse("NOT_FOUND"),
-    //                         maybe_email.getOrElse("NOT_FOUND"),
-    //                         role_list);
-
-    //                 response = Result.ok(new_user);
-    //                 return;
-
-    //             } else {
-    //                 response = Result.err(new RuntimeException("Failed to get DB reference!"));
-    //                 return;
-    //             }
-    //         }
-
-    //     });
-
-    //     return response;
-
-    // }
 
 }

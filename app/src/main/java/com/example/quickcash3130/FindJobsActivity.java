@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.Adapter.JobAdapter;
-import com.example.quickcash3130.Models.JobData;
+import com.example.quickcash3130.Core.Jobs;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -23,7 +23,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private JobAdapter adapter;
-    private List<JobData> jobList;
+    private List<Jobs> jobList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +48,7 @@ public class FindJobsActivity extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 jobList.clear();
                 for (DataSnapshot jobSnap : snapshot.getChildren()) {
-                    JobData job = jobSnap.getValue(JobData.class);
+                    Jobs job = jobSnap.getValue(Jobs.class);
                     if (job != null) {
                         jobList.add(job);
                     }
