@@ -49,7 +49,7 @@ public class EmployerDashboardEspressoTest {
     }
 
     @Test
-    public void employerCannotSearchTest() {
+    public void employerCannotViewSearchBtnTest() {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withId(R.id.jobSearchBtn))
             .check(doesNotExist());

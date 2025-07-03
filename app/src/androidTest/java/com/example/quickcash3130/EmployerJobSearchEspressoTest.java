@@ -1,0 +1,66 @@
+package com.example.quickcash3130;
+
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertFalse;
+import static org.mockito.ArgumentMatchers.any;
+
+import android.content.Context;
+import android.content.Intent;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.Espresso;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
+
+import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.UserManager;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.mockito.Mockito;
+
+public class EmployerJobSearchEspressoTest {
+    private FirebaseManager mockFirebaseManager;
+
+    @Before
+    public void setup() {
+        mockFirebaseManager = Mockito.mock(FirebaseManager.class);
+        Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
+        Mockito.doAnswer(invocation -> {
+            UserManager.Callback callback = invocation.getArgument(0);
+            callback.resolve(new User(
+                    "",
+                    Username.fromString("Test").unwrap(),
+                    Email.fromString("test@test.com").unwrap(),
+                    Role.EMPLOYER
+            ));
+            return null;
+        }).when(mockFirebaseManager).getUser(any());
+        FirebaseManager.setInstanceToMock(mockFirebaseManager);
+
+        ActivityScenario<JobSearchActivity> scenario = ActivityScenario.launch(JobSearchActivity.class);
+        scenario.onActivity(activity -> { });
+    }
+
+    @After
+    public void tearDown() {
+        FirebaseManager.resetInstance();
+    }
+
+    @Test
+    public void employerCannotViewSearchPageTest() {
+        Espresso.onView(withId(R.id.jobSearchPage))
+            .check(doesNotExist());
+    }
+}
