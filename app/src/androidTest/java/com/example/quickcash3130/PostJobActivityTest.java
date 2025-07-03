@@ -2,7 +2,9 @@ package com.example.quickcash3130;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 
 import android.content.Context;
 import android.content.Intent;
@@ -73,6 +75,41 @@ public class PostJobActivityTest {
         assertNotNull("Location NOT FOUND!", device.wait(Until.findObject(By.textContains("Location")), LAUNCH_TIMEOUT));
         // Finds the duration.
         assertNotNull("Duration NOT FOUND!", device.wait(Until.findObject(By.textContains("Duration")), LAUNCH_TIMEOUT));
+
+    }
+
+    @Test
+    public void testViewButtonWorks() throws UiObjectNotFoundException {
+
+        // Navigates to the page.
+        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/emailInputField"));
+        emailInput.setText("email@email.com");
+
+        UiObject passwordInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/passwordInputField"));
+        passwordInput.setText("Password1!");
+
+        UiObject2 loginBtn = device.wait(Until.findObject(By.text("Login")), LAUNCH_TIMEOUT);
+        loginBtn.click();
+
+        UiObject2 postJobBtn = device.wait(Until.findObject(By.text("Find a job")), LAUNCH_TIMEOUT);
+        postJobBtn.click();
+
+        UiObject2 recyclerCards = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
+        UiObject2 firstCard = recyclerCards.getChildren().get(0);
+
+        firstCard.click();
+
+        UiObject2 viewOnMap = device.wait(Until.findObject(By.text("View on Map")), LAUNCH_TIMEOUT);
+        String viewOnMapResId = viewOnMap.getResourceName();
+
+        // // With this uncommented, the test passes.
+        // // This implies the check for a new screen does work.
+        // device.pressBack(); // Don't uncomment!
+
+        // Ensures that the view is different before & after clicking "View on Map"
+        assertNull("We can still see the \"View on Map\" button (likely didn't change activities!)",
+                device.wait(Until.findObject(By.res(viewOnMapResId)), LAUNCH_TIMEOUT)
+        );
 
     }
 
