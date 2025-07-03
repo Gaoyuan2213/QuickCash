@@ -84,8 +84,7 @@ public class SettingsActivity extends AppCompatActivity {
         closeSettingsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(SettingsActivity.this, DashboardActivity.class);
-                SettingsActivity.this.startActivity(intent);
+                finish();
             }
         });
     }
