@@ -7,14 +7,13 @@ import androidx.annotation.NonNull;
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.RoleList;
+import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.GenericTypeIndicator;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
@@ -53,14 +52,11 @@ public class UserManager {
                 String uid = snapshot.child("id").getValue(String.class);
                 String emailString = snapshot.child("email").getValue(String.class);
                 String usernameString = snapshot.child("username").getValue(String.class);
-                ArrayList<String> roles = snapshot.child("roles")
-                        .getValue(new GenericTypeIndicator<>() { });
-
-                String role = (roles == null || roles.isEmpty()) ? null : roles.get(0);
+                String role = snapshot.child("role").getValue(String.class);
 
                 Result<Email> maybeEmail = Email.fromString(emailString);
                 Result<Username> maybeUsername = Username.fromString(usernameString);
-                Result<RoleList> maybeRoleList = RoleList.fromRoleString(role);
+                Result<Role> maybeRole = Role.fromString(role);
 
                 if (maybeEmail.isError()) {
                     callback.reject(maybeEmail.getError());
@@ -70,8 +66,8 @@ public class UserManager {
                     callback.reject(maybeUsername.getError());
                     return;
                 }
-                else if (maybeRoleList.isError()) {
-                    callback.reject(maybeRoleList.getError());
+                else if (maybeRole.isError()) {
+                    callback.reject(maybeRole.getError());
                     return;
                 }
 
@@ -79,7 +75,7 @@ public class UserManager {
                         uid,
                         maybeUsername.unwrap(),
                         maybeEmail.unwrap(),
-                        maybeRoleList.unwrap()
+                        maybeRole.unwrap()
                 );
 
                 callback.resolve(newUser);

@@ -19,7 +19,6 @@ import androidx.test.uiautomator.Until;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.RoleList;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.SetUserRoleManager;
@@ -42,7 +41,7 @@ public class DashboardUITest {
             "",
             Username.fromString("Test").unwrap(),
             Email.fromString("test@test.com").unwrap(),
-            RoleList.fromRole(Role.EMPLOYEE)
+            Role.EMPLOYEE
         );
         mockFirebaseManager = Mockito.mock(FirebaseManager.class);
         Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
@@ -57,7 +56,7 @@ public class DashboardUITest {
             Role role = invocation.getArgument(0);
             SetUserRoleManager.Callback callback = invocation.getArgument(1);
             callback.resolve();
-            user.setRoles(RoleList.fromRole(role));
+            user.setRole(role);
             return null;
         }).when(mockFirebaseManager).setUserRole(any(), any());
 

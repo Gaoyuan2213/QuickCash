@@ -18,7 +18,6 @@ import androidx.test.uiautomator.Until;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.RoleList;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.UserManager;
@@ -41,11 +40,11 @@ public class ResetPasswordUITest {
         doAnswer(invocation -> {
             UserManager.Callback callback = invocation.getArgument(0);
             callback.resolve(new User(
-                    "",
-                    Username.fromString("Test").unwrap(),
-                    Email.fromString("test@test.com").unwrap(),
-                    RoleList.fromRole(Role.EMPLOYEE))
-            );
+                "",
+                Username.fromString("Test").unwrap(),
+                Email.fromString("test@test.com").unwrap(),
+                Role.EMPLOYEE
+            ));
             return null;
         }).when(mockFirebaseManager).getUser(any());
         Mockito.when(mockFirebaseManager.getUserEmail()).thenReturn("test@test.com");

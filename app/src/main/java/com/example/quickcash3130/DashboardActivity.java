@@ -62,7 +62,7 @@ public class DashboardActivity extends AppCompatActivity {
             @Override
             public void resolve(User user) {
                 String username = user.getUsername();
-                String role = user.getRoles().get(0).toString();
+                String role = user.getRole().toString();
 
                 welcomeTextView = findViewById(R.id.welcomeTextView);
                 welcomeTextView.setText("Welcome, " + username + "!");

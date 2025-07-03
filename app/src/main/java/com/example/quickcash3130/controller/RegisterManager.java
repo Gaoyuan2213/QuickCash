@@ -7,7 +7,6 @@ import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.RoleList;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -96,7 +95,7 @@ public class RegisterManager {
                 userId,
                 username,
                 email,
-                RoleList.fromRole(role)
+                role
         );
         DatabaseReference usersRef = FirebaseDatabase.getInstance().getReference("users");
         usersRef.child(userId).setValue(newUser);

@@ -30,7 +30,7 @@ public class SetUserRoleManager {
             return;
         }
         DatabaseReference roleRef = FirebaseDatabase.getInstance()
-                .getReference("users").child(userId).child("roles").child("0");
+                .getReference("users").child(userId).child("role");
         roleRef.setValue(role.toString());
         callback.resolve();
     }
