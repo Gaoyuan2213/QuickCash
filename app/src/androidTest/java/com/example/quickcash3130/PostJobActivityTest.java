@@ -1,0 +1,79 @@
+package com.example.quickcash3130;
+
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+
+import static org.junit.Assert.assertNotNull;
+
+import android.content.Context;
+import android.content.Intent;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.core.app.ApplicationProvider;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
+
+import org.junit.Before;
+import org.junit.Test;
+
+public class PostJobActivityTest {
+
+    private static final int LAUNCH_TIMEOUT = 5000;
+    final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
+    private UiDevice device;
+
+    @Before
+    public void setup() {
+        device = UiDevice.getInstance(getInstrumentation());
+        Context context = ApplicationProvider.getApplicationContext();
+        final Intent appIntent = context.getPackageManager().getLaunchIntentForPackage(LAUNCHER_PACKAGE);
+        context.startActivity(appIntent);
+        device.wait(Until.hasObject(By.pkg(LAUNCHER_PACKAGE).depth(0)), LAUNCH_TIMEOUT);
+    }
+
+    @Test
+    /**
+     * Test to ensure that the details is navigatable to.
+     * This test also ensure that the name, description, category, location and duration exists on the job description page.
+     */
+    public void jobDetailsShowsNameDescriptionCategoryAndLocation() throws UiObjectNotFoundException {
+
+        // Navigates to the page.
+        UiObject emailInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/emailInputField"));
+        emailInput.setText("email@email.com");
+
+        UiObject passwordInput = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/passwordInputField"));
+        passwordInput.setText("Password1!");
+
+        UiObject2 loginBtn = device.wait(Until.findObject(By.text("Login")), LAUNCH_TIMEOUT);
+        loginBtn.click();
+
+        UiObject2 postJobBtn = device.wait(Until.findObject(By.text("Find a job")), LAUNCH_TIMEOUT);
+        postJobBtn.click();
+
+        UiObject2 recyclerCards = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
+        UiObject2 firstCard = recyclerCards.getChildren().get(0);
+
+        firstCard.click();
+
+        // Checks all the values are present.
+
+        // Gets the title ID
+        assertNotNull(device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE + "@+id/jobTitle")), LAUNCH_TIMEOUT));
+        // Finds the description
+        assertNotNull(device.wait(Until.findObject(By.textContains("Description")), LAUNCH_TIMEOUT));
+        // Finds the category
+        assertNotNull(device.wait(Until.findObject(By.textContains("Category")), LAUNCH_TIMEOUT));
+        // Finds the listed location
+        assertNotNull(device.wait(Until.findObject(By.textContains("Location")), LAUNCH_TIMEOUT));
+        // Finds the duration.
+        assertNotNull(device.wait(Until.findObject(By.textContains("Duration")), LAUNCH_TIMEOUT));
+
+    }
+
+}
