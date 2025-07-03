@@ -134,24 +134,11 @@ public class FirebaseManager {
 
     /**
      * method signs the user into their account if the email and password are valid
-     * @param maybeEmail the user-inputted email of the user, which may be invalid
-     * @param maybePassword the user-inputted password of the user, which may be invalid
+     * @param email the email of the user
+     * @param password the password of the user
      * @param callback the callback which is called after the sign in either succeeds or fails
      */
-    public void signIn(Result<Email> maybeEmail, Result<Password> maybePassword, SignInCallback callback) {
-        if (maybeEmail.isError()) {
-            callback.reject(maybeEmail.getError());
-            return;
-        }
-
-        if (maybePassword.isError()) {
-            callback.reject(maybePassword.getError());
-            return;
-        }
-
-        Email email = maybeEmail.unwrap();
-        Password password = maybePassword.unwrap();
-
+    public void signIn(Email email, Password password, SignInCallback callback) {
         FirebaseAuth.getInstance().signInWithEmailAndPassword(email.getInner(), password.getInner())
             .addOnCompleteListener(task -> {
                 if (!task.isSuccessful()) {
@@ -255,9 +242,11 @@ public class FirebaseManager {
                     return;
                 }
 
-                User newUser = new User(uid, maybeUsername.unwrap(),
-                        maybeEmail.unwrap(),
-                        maybeRoleList.unwrap()
+                User newUser = new User(
+                    uid,
+                    maybeUsername.unwrap(),
+                    maybeEmail.unwrap(),
+                    maybeRoleList.unwrap()
                 );
 
                 callback.resolve(newUser);
@@ -269,5 +258,30 @@ public class FirebaseManager {
                 callback.reject(new RuntimeException("Failed to get user"));
             }
         });
+    }
+
+
+    /**
+     * interface defines the callback for the setUserRole() method below
+     */
+    public interface SetUserRoleCallback {
+        void resolve();
+        void reject(Exception e);
+    }
+
+    /**
+     * method sets the role of the user currently logged in to the given role
+     * @param role the role to set the user to
+     */
+    public void setUserRole(Role role, SetUserRoleCallback callback) {
+        String userId = FirebaseAuth.getInstance().getUid();
+        if (userId == null) {
+            callback.reject(new Exception("User not logged in"));
+            return;
+        }
+        DatabaseReference roleRef = FirebaseDatabase.getInstance()
+            .getReference("users").child(userId).child("roles").child("0");
+        roleRef.setValue(role.toString());
+        callback.resolve();
     }
 }

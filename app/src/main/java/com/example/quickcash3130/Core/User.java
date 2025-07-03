@@ -1,22 +1,13 @@
 package com.example.quickcash3130.Core;
 
-import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.RoleList;
 import com.example.quickcash3130.Core.UserAttributes.Username;
-import com.example.quickcash3130.DashboardActivity;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class User {

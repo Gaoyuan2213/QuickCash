@@ -19,7 +19,10 @@ import com.example.quickcash3130.Core.UserAttributes.Password;
 
 public class MainActivity extends AppCompatActivity {
 
+    EditText emailInputField;
+    EditText passwordInputField;
     Button registerBtn;
+    Button loginBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,28 +35,70 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-
+        getViewElements();
         handleNavigateToRegister();
         handleValidLoginInputs();
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // if user is already logged in, redirect to dashboard
+        if (FirebaseManager.getInstance().isLoggedIn()) {
+            Toast.makeText(MainActivity.this, "Already logged in, redirecting", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+            startActivity(intent);
+            return;
+        }
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
+        emailInputField = findViewById(R.id.emailInputField);
+        passwordInputField = findViewById(R.id.passwordInputField);
+        registerBtn = findViewById(R.id.registerBtn);
+        loginBtn = findViewById(R.id.loginBtn);
+    }
+
+    /**
+     * method initializes the register button to redirect to the registration page on click
+     */
     private void handleNavigateToRegister() {
         Intent intent = new Intent(this, Registration.class);
-        registerBtn = findViewById(R.id.registerBtn);
         registerBtn.setOnClickListener(view -> startActivity(intent));
     }
 
+    /**
+     * method initializes the login button to commence the login process on click
+     */
     private void handleValidLoginInputs() {
-        Button loginBtn = findViewById(R.id.loginBtn);
         loginBtn.setOnClickListener(view -> validateLoginInputs());
     }
 
+    /**
+     * method commences the login process by validating the inputs and if valid, signing the user in
+     */
     private void validateLoginInputs() {
-        EditText emailInputField = findViewById(R.id.emailInputField);
-        EditText passwordInputField = findViewById(R.id.passwordInputField);
         Result<Email> maybeEmail = Email.fromEditText(emailInputField);
         Result<Password> maybePassword = Password.fromEditText(passwordInputField);
 
-        FirebaseManager.getInstance().signIn(maybeEmail, maybePassword, new FirebaseManager.SignInCallback() {
+        if (maybeEmail.isError()) {
+            Toast.makeText(MainActivity.this, maybeEmail.getError().getMessage(), Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (maybePassword.isError()) {
+            Toast.makeText(MainActivity.this, maybePassword.getError().getMessage(), Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Email email = maybeEmail.unwrap();
+        Password password = maybePassword.unwrap();
+
+        FirebaseManager.getInstance().signIn(email, password, new FirebaseManager.SignInCallback() {
             @Override
             public void resolve() {
                 Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();

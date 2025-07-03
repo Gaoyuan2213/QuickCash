@@ -45,7 +45,27 @@ public class Registration extends AppCompatActivity {
             return insets;
         });
 
-        // Fields References
+        getViewElements();
+        initSignUpBtn();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // if the user is already logged in, redirect to dashboard
+        if (FirebaseManager.getInstance().isLoggedIn()) {
+            Toast.makeText(Registration.this, "Already logged in, redirecting", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(Registration.this, DashboardActivity.class);
+            startActivity(intent);
+            return;
+        }
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
         usernameField = findViewById(R.id.registrationUsernameInputField);
         emailField = findViewById(R.id.resetPasswordEmail);
         passwordField = findViewById(R.id.registrationPasswordInputField);
@@ -53,8 +73,12 @@ public class Registration extends AppCompatActivity {
         signUpButton = findViewById(R.id.registrationSubmitBtn);
         employerRadioButton = findViewById(R.id.employerRadioBtn);
         employeeRadioButton = findViewById(R.id.employeeRadioButton);
+    }
 
-        // Handle signup form
+    /**
+     * method initializes the sign up button to commence the registration process on click
+     */
+    private void initSignUpBtn() {
         signUpButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
