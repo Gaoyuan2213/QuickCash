@@ -9,8 +9,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.quickcash3130.Core.FirebaseManager;
+import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.controller.UserManager;
 
 
 public class DashboardActivity extends AppCompatActivity {
@@ -57,7 +58,7 @@ public class DashboardActivity extends AppCompatActivity {
      * method loads the user role and username from the database to the screen
      */
     private void loadUserInfo() {
-        FirebaseManager.getInstance().getUser(new FirebaseManager.UserCallback() {
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
             public void resolve(User user) {
                 String username = user.getUsername();

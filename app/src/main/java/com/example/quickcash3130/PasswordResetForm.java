@@ -12,9 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.Core.FirebaseManager;
+import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Password;
+import com.example.quickcash3130.controller.SetPasswordManager;
 
 public class PasswordResetForm extends AppCompatActivity {
     EditText enterNewPassword;
@@ -65,7 +66,7 @@ public class PasswordResetForm extends AppCompatActivity {
                     return;
                 }
 
-                FirebaseManager.getInstance().setPassword(password, new FirebaseManager.SetPasswordCallback() {
+                FirebaseManager.getInstance().setPassword(password, new SetPasswordManager.Callback() {
                     @Override
                     public void resolve() {
                         Toast.makeText(PasswordResetForm.this, "Password updated successfully", Toast.LENGTH_SHORT).show();

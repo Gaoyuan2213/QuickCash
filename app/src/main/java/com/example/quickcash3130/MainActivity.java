@@ -12,10 +12,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.Core.FirebaseManager;
+import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Password;
+import com.example.quickcash3130.controller.SignInManager;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -98,7 +99,7 @@ public class MainActivity extends AppCompatActivity {
         Email email = maybeEmail.unwrap();
         Password password = maybePassword.unwrap();
 
-        FirebaseManager.getInstance().signIn(email, password, new FirebaseManager.SignInCallback() {
+        FirebaseManager.getInstance().signIn(email, password, new SignInManager.Callback() {
             @Override
             public void resolve() {
                 Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();

@@ -16,10 +16,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.Core.FirebaseManager;
+import com.example.quickcash3130.controller.FirebaseManager;
 
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.controller.SetUserRoleManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -178,7 +179,7 @@ public class SettingsActivity extends AppCompatActivity {
                         return;
                     }
                     Role role = maybeRole.unwrap();
-                    FirebaseManager.getInstance().setUserRole(role, new FirebaseManager.SetUserRoleCallback() {
+                    FirebaseManager.getInstance().setUserRole(role, new SetUserRoleManager.Callback() {
                         @Override
                         public void resolve() {
                             finish();

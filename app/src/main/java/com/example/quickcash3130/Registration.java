@@ -15,13 +15,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.Core.FirebaseManager;
+import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.controller.RegisterManager;
 
 public class Registration extends AppCompatActivity {
     EditText usernameField;
@@ -137,7 +138,7 @@ public class Registration extends AppCompatActivity {
             role = Role.EMPLOYEE;
         }
 
-        FirebaseManager.getInstance().register(email, password, username, role, new FirebaseManager.RegisterCallback() {
+        FirebaseManager.getInstance().register(email, password, username, role, new RegisterManager.Callback() {
             @Override
             public void resolve(User user) {
                 Toast.makeText(Registration.this,"Account Created Successfully.", Toast.LENGTH_SHORT).show();

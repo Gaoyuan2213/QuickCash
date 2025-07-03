@@ -1,0 +1,95 @@
+package com.example.quickcash3130.controller;
+
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+
+import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.RoleList;
+import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.GenericTypeIndicator;
+import com.google.firebase.database.ValueEventListener;
+
+import java.util.ArrayList;
+
+/**
+ * class manages backend logic to get user information from the database
+ */
+public class UserManager {
+    /**
+     * interface defines the callback used in the getUser() method below
+     */
+    public interface Callback {
+        void resolve(User user);
+        void reject(Exception e);
+    }
+
+    /**
+     * Gets specified user and executes passed callback on the data.
+     * @param callback The callback which is the function that will run on the supplied user data.
+     */
+    public static void getUser(Callback callback) {
+        FirebaseDatabase db = FirebaseDatabase.getInstance();
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) {
+            callback.reject(new RuntimeException("Not logged in"));
+            return;
+        }
+
+        DatabaseReference dbref = db
+                .getReference("users")
+                .child(uid);
+
+        dbref.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String uid = snapshot.child("id").getValue(String.class);
+                String emailString = snapshot.child("email").getValue(String.class);
+                String usernameString = snapshot.child("username").getValue(String.class);
+                ArrayList<String> roles = snapshot.child("roles")
+                        .getValue(new GenericTypeIndicator<>() { });
+
+                String role = (roles == null || roles.isEmpty()) ? null : roles.get(0);
+
+                Result<Email> maybeEmail = Email.fromString(emailString);
+                Result<Username> maybeUsername = Username.fromString(usernameString);
+                Result<RoleList> maybeRoleList = RoleList.fromRoleString(role);
+
+                if (maybeEmail.isError()) {
+                    callback.reject(maybeEmail.getError());
+                    return;
+                }
+                if (maybeUsername.isError()) {
+                    callback.reject(maybeUsername.getError());
+                    return;
+                }
+                else if (maybeRoleList.isError()) {
+                    callback.reject(maybeRoleList.getError());
+                    return;
+                }
+
+                User newUser = new User(
+                        uid,
+                        maybeUsername.unwrap(),
+                        maybeEmail.unwrap(),
+                        maybeRoleList.unwrap()
+                );
+
+                callback.resolve(newUser);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", "Cancelled DB execution! Error: " + error);
+                callback.reject(new RuntimeException("Failed to get user"));
+            }
+        });
+    }
+}
