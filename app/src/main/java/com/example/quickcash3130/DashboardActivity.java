@@ -5,6 +5,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.location.Address;
+import android.location.Geocoder;
 import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
@@ -28,6 +30,10 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Locale;
 
 
 public class DashboardActivity extends AppCompatActivity {
@@ -258,7 +264,9 @@ public class DashboardActivity extends AppCompatActivity {
                         editor.putFloat("user_longitude", (float) longitude);
                         editor.apply();
 
-                        locationTextView.setText(String.format("📍 Location detected (%.4f, %.4f)", latitude, longitude));
+                        // Convert coordinates to readable address
+                        String locationText = getReadableLocation(latitude, longitude);
+                        locationTextView.setText("📍 " + locationText);
                         Log.d(TAG, "Location detected: " + latitude + ", " + longitude);
                     } else {
                         locationTextView.setText("📍 Unable to detect location - jobs will show without distance");
@@ -269,6 +277,48 @@ public class DashboardActivity extends AppCompatActivity {
                     locationTextView.setText("📍 Location detection failed - jobs will show without distance");
                     Log.e(TAG, "Failed to get location", e);
                 });
+    }
+
+    private String getReadableLocation(double latitude, double longitude) {
+        try {
+            Geocoder geocoder = new Geocoder(this, Locale.getDefault());
+            List<Address> addresses = geocoder.getFromLocation(latitude, longitude, 1);
+
+            if (addresses != null && !addresses.isEmpty()) {
+                Address address = addresses.get(0);
+
+                // Try to get a meaningful location string
+                String locality = address.getLocality(); // City
+                String subLocality = address.getSubLocality(); // Neighborhood
+                String thoroughfare = address.getThoroughfare(); // Street name
+                String adminArea = address.getAdminArea(); // State/Province
+
+                // Build location string with available components
+                if (thoroughfare != null && !thoroughfare.isEmpty()) {
+                    if (locality != null && !locality.isEmpty()) {
+                        return thoroughfare + ", " + locality;
+                    }
+                    return thoroughfare;
+                } else if (subLocality != null && !subLocality.isEmpty()) {
+                    if (locality != null && !locality.isEmpty()) {
+                        return subLocality + ", " + locality;
+                    }
+                    return subLocality;
+                } else if (locality != null && !locality.isEmpty()) {
+                    if (adminArea != null && !adminArea.isEmpty()) {
+                        return locality + ", " + adminArea;
+                    }
+                    return locality;
+                } else if (adminArea != null && !adminArea.isEmpty()) {
+                    return adminArea;
+                }
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "Geocoder error: " + e.getMessage());
+        }
+
+        // Fallback to coordinates if geocoding fails
+        return String.format("Location detected (%.4f, %.4f)", latitude, longitude);
     }
 
 }
