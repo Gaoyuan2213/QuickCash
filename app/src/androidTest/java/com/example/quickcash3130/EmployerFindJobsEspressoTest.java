@@ -19,7 +19,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
 
-public class EmployerJobSearchEspressoTest {
+public class EmployerFindJobsEspressoTest {
 
     private FirebaseManager mockFirebaseManager;
 
@@ -39,7 +39,7 @@ public class EmployerJobSearchEspressoTest {
         }).when(mockFirebaseManager).getUser(any());
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
 
-        ActivityScenario<JobSearchActivity> scenario = ActivityScenario.launch(JobSearchActivity.class);
+        ActivityScenario<FindJobsActivity> scenario = ActivityScenario.launch(FindJobsActivity.class);
         scenario.onActivity(activity -> { });
     }
 
@@ -49,9 +49,9 @@ public class EmployerJobSearchEspressoTest {
     }
 
     @Test
-    public void employerCannotViewSearchPageTest() {
+    public void employerCannotViewFindJobsPageTest() {
         Espresso.closeSoftKeyboard();
-        Espresso.onView(withId(R.id.jobSearchPage))
+        Espresso.onView(withId(R.id.findJobsPage))
             .check(doesNotExist());
     }
 }

@@ -56,8 +56,8 @@ public class DashboardActivity extends AppCompatActivity {
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
-        jobSearchBtn = findViewById(R.id.jobSearchBtn);
-        jobPostBtn = findViewById(R.id.jobPostBtn);
+        jobSearchBtn = findViewById(R.id.findJobBtn);
+        jobPostBtn = findViewById(R.id.postJobBtn);
     }
 
     /**

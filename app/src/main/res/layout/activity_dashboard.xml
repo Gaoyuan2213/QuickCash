@@ -31,15 +31,15 @@
         android:textSize="22sp" />
 
     <Button
-        android:id="@+id/jobSearchBtn"
+        android:id="@+id/findJobBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
-        android:text="Search for job"
+        android:text="Find a job"
         android:visibility="gone" />
 
     <Button
-        android:id="@+id/jobPostBtn"
+        android:id="@+id/postJobBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Post a job"
