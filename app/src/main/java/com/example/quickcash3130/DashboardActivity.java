@@ -32,6 +32,7 @@ public class DashboardActivity extends AppCompatActivity {
         getViewElements();
         initSettingsBtn();
         initJobSearchBtn();
+        initJobPostBtn();
     }
 
     @Override
@@ -109,13 +110,26 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     /**
-     * method initiazes the job search button to redirect to job search page on click
+     * method initializes the job search button to redirect to job search page on click
      */
     private void initJobSearchBtn() {
         jobSearchBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(DashboardActivity.this, JobSearchActivity.class);
+                Intent intent = new Intent(DashboardActivity.this, FindJobsActivity.class);
+                startActivity(intent);
+            }
+        });
+    }
+
+    /**
+     * method initializes the job search button to redirect to job search page on click
+     */
+    private void initJobPostBtn() {
+        jobPostBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(DashboardActivity.this, PostJobActivity.class);
                 startActivity(intent);
             }
         });
