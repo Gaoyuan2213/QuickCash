@@ -8,11 +8,22 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 public class PostJobManager {
+    /**
+     * interface defines callback used in postJob() method below
+     */
     public interface Callback {
         void resolve();
         void reject(Exception e);
     }
 
+    /**
+     * method adds a new job posting to the Firebase
+     * @param title the title for the job
+     * @param description a description of the job
+     * @param category the category of the job
+     * @param duration the duration the job is offered
+     * @param callback the callback that is called when the posting either succeeds or fails
+     */
     public static void postJob(String title, String description, String category, String duration, Callback callback) {
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override

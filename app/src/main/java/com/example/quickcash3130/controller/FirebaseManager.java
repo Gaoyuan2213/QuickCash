@@ -144,4 +144,13 @@ public class FirebaseManager {
     public void postJob(String title, String description, String category, String duration, PostJobManager.Callback callback) {
         PostJobManager.postJob(title, description, category, duration, callback);
     }
+
+
+    /**
+     * method finds all jobs from Firebase
+     * @param callback the callback that is called after the jobs are successfully fetched, or fails
+     */
+    public void findJobs(FindJobsManager.Callback callback) {
+        FindJobsManager.findJobs(callback);
+    }
 }

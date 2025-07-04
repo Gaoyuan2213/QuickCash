@@ -2,18 +2,14 @@ package com.example.quickcash3130;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.Adapter.JobAdapter;
 import com.example.quickcash3130.Models.JobData;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.FindJobsManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,28 +33,21 @@ public class FindJobsActivity extends AppCompatActivity {
         adapter = new JobAdapter(jobList, this);
         recyclerView.setAdapter(adapter);
 
-        loadJobsFromFirebase();
+        loadJobs();
     }
 
-    private void loadJobsFromFirebase() {
-        DatabaseReference jobsRef = FirebaseDatabase.getInstance().getReference("jobs");
-
-        jobsRef.addListenerForSingleValueEvent(new ValueEventListener() {
+    private void loadJobs() {
+        FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
+            public void resolve(List<JobData> jobs) {
                 jobList.clear();
-                for (DataSnapshot jobSnap : snapshot.getChildren()) {
-                    JobData job = jobSnap.getValue(JobData.class);
-                    if (job != null) {
-                        jobList.add(job);
-                    }
-                }
+                jobList.addAll(jobs);
                 adapter.notifyDataSetChanged();
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(FindJobsActivity.this, "Error loading jobs", Toast.LENGTH_SHORT).show();
+            public void reject(Exception e) {
+                Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }
