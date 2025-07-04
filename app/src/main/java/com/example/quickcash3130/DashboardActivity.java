@@ -57,6 +57,10 @@ public class DashboardActivity extends AppCompatActivity {
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
+
+        Button myJobsBtn = findViewById(R.id.myJobs);
+        myJobsBtn.setVisibility(View.GONE);
+
         launcher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -106,8 +110,16 @@ public class DashboardActivity extends AppCompatActivity {
             post_button.setVisibility(View.VISIBLE);
             welcomeTextView.setText(message);
 
+            Button myJobsBtn = findViewById(R.id.myJobs);
+            myJobsBtn.setVisibility(View.VISIBLE);
+
             post_button.setOnClickListener(v -> {
                 Intent intent = new Intent(DashboardActivity.this, PostJobActivity.class);
+                startActivity(intent);
+            });
+
+            myJobsBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, EmployerPostings.class);
                 startActivity(intent);
             });
         }
