@@ -17,9 +17,6 @@
         tools:targetApi="31">
 
         <activity
-            android:name=".FindJobsActivity"
-            android:exported="false" />
-        <activity
             android:name=".PasswordResetForm"
             android:exported="false" />
         <activity
