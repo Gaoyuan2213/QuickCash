@@ -1,8 +1,11 @@
 package com.example.quickcash3130;
 
+import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -13,8 +16,11 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 
 import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -31,10 +37,13 @@ public class DashboardActivity extends AppCompatActivity {
 
     private TextView roleTextView;
     private TextView welcomeTextView;
+    private TextView locationTextView;
     private Button settingsBtn;
+    private FusedLocationProviderClient fusedLocationClient;
 
     final String TAG = "DASHBOARD";
     private ActivityResultLauncher<Intent> launcher;
+    private ActivityResultLauncher<String[]> locationPermissionLauncher;
 
     @Override
     protected void onStart() {
@@ -51,12 +60,14 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-
-
         setContentView(R.layout.activity_dashboard);
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
+        locationTextView = findViewById(R.id.locationTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
+
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+
         launcher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -65,7 +76,22 @@ public class DashboardActivity extends AppCompatActivity {
                         String role = prefs.getString("role", "");
                         updateInterface(role);
                         Toast.makeText(this, "role-switch successful!", Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
 
+        locationPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestMultiplePermissions(),
+                result -> {
+                    Boolean fineLocationGranted = result.getOrDefault(Manifest.permission.ACCESS_FINE_LOCATION, false);
+                    Boolean coarseLocationGranted = result.getOrDefault(Manifest.permission.ACCESS_COARSE_LOCATION, false);
+
+                    if (fineLocationGranted != null && fineLocationGranted) {
+                        getCurrentLocation();
+                    } else if (coarseLocationGranted != null && coarseLocationGranted) {
+                        getCurrentLocation();
+                    } else {
+                        locationTextView.setText("📍 Location permission needed to find nearby jobs");
                     }
                 }
         );
@@ -74,10 +100,8 @@ public class DashboardActivity extends AppCompatActivity {
         String role = prefs.getString("role", "");
         updateInterface(role);
 
-
         loadUserRole();
         initSettingsBtn();
-
     }
 
     public void updateInterface(String Selected){
@@ -94,6 +118,10 @@ public class DashboardActivity extends AppCompatActivity {
             post_button.setVisibility(View.GONE);
             welcomeTextView.setText(message);
 
+            // Show location for employees and request location permission
+            locationTextView.setVisibility(View.VISIBLE);
+            requestLocationPermission();
+
             find_button.setOnClickListener(v -> {
                 Intent intent = new Intent(DashboardActivity.this, FindJobsActivity.class);
                 startActivity(intent);
@@ -105,6 +133,9 @@ public class DashboardActivity extends AppCompatActivity {
             find_button.setVisibility(View.GONE);
             post_button.setVisibility(View.VISIBLE);
             welcomeTextView.setText(message);
+
+            // Hide location for employers
+            locationTextView.setVisibility(View.GONE);
 
             post_button.setOnClickListener(v -> {
                 Intent intent = new Intent(DashboardActivity.this, PostJobActivity.class);
@@ -194,6 +225,50 @@ public class DashboardActivity extends AppCompatActivity {
                 launcher.launch(intent);
             }
         });
+    }
+
+    private void requestLocationPermission() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            locationPermissionLauncher.launch(new String[]{
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+            });
+        } else {
+            getCurrentLocation();
+        }
+    }
+
+    private void getCurrentLocation() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+
+        fusedLocationClient.getLastLocation()
+                .addOnSuccessListener(this, location -> {
+                    if (location != null) {
+                        double latitude = location.getLatitude();
+                        double longitude = location.getLongitude();
+
+                        // Save location to SharedPreferences for use in FindJobsActivity
+                        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
+                        SharedPreferences.Editor editor = prefs.edit();
+                        editor.putFloat("user_latitude", (float) latitude);
+                        editor.putFloat("user_longitude", (float) longitude);
+                        editor.apply();
+
+                        locationTextView.setText(String.format("📍 Location detected (%.4f, %.4f)", latitude, longitude));
+                        Log.d(TAG, "Location detected: " + latitude + ", " + longitude);
+                    } else {
+                        locationTextView.setText("📍 Unable to detect location - jobs will show without distance");
+                        Log.w(TAG, "Location is null");
+                    }
+                })
+                .addOnFailureListener(this, e -> {
+                    locationTextView.setText("📍 Location detection failed - jobs will show without distance");
+                    Log.e(TAG, "Failed to get location", e);
+                });
     }
 
 }

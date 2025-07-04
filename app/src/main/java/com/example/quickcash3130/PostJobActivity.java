@@ -1,8 +1,13 @@
 package com.example.quickcash3130;
 
+import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.location.Address;
+import android.location.Geocoder;
+import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.EditText;
@@ -10,17 +15,27 @@ import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 
 import com.example.quickcash3130.Models.JobData;
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
+import java.io.IOException;
+import java.util.List;
+import java.util.Locale;
+
 public class PostJobActivity extends AppCompatActivity {
 
-    private EditText inputTitle, inputDescription, inputCategory, inputDuration;
+    private EditText inputTitle, inputDescription, inputCategory, inputDuration, inputLocation;
     private Button btnPostJob;
+    private FusedLocationProviderClient fusedLocationClient;
+    private double jobLatitude = 0.0;
+    private double jobLongitude = 0.0;
     private static final String TAG = "PostJobActivity";
 
     @Override
