@@ -37,8 +37,8 @@ public class DashboardActivity extends AppCompatActivity {
     private Button settingsBtn;
     private Button jobSearchBtn;
     private Button jobPostBtn;
+    private Button myJobsBtn;
     private FusedLocationProviderClient fusedLocationClient;
-
 
     final String TAG = "DASHBOARD";
     private ActivityResultLauncher<String[]> locationPermissionLauncher;
@@ -70,6 +70,7 @@ public class DashboardActivity extends AppCompatActivity {
         initSettingsBtn();
         initJobSearchBtn();
         initJobPostBtn();
+        initMyJobsBtn();
     }
 
     @Override
@@ -97,6 +98,7 @@ public class DashboardActivity extends AppCompatActivity {
         settingsBtn = findViewById(R.id.settingsBtn);
         jobSearchBtn = findViewById(R.id.findJobBtn);
         jobPostBtn = findViewById(R.id.postJobBtn);
+        myJobsBtn = findViewById(R.id.myJobs);
     }
 
     /**
@@ -119,10 +121,12 @@ public class DashboardActivity extends AppCompatActivity {
                     // show employer-specific UI
                     jobSearchBtn.setVisibility(View.GONE);
                     jobPostBtn.setVisibility(View.VISIBLE);
+                    myJobsBtn.setVisibility(View.VISIBLE);
                 } else if (role.equals("EMPLOYEE")) {
                     // show employee-specific UI
                     jobSearchBtn.setVisibility(View.VISIBLE);
                     jobPostBtn.setVisibility(View.GONE);
+                    myJobsBtn.setVisibility(View.GONE);
                 }
             }
 
@@ -174,6 +178,17 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
     }
+
+    /**
+     * method initializes the my jobs button to redirect to the employer postings page on click
+     */
+    private void initMyJobsBtn() {
+        myJobsBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, EmployerPostings.class);
+            startActivity(intent);
+        });
+    }
+
 
     private void requestLocationPermission() {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
