@@ -1,0 +1,58 @@
+package com.example.quickcash3130.controller;
+
+import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.Models.JobData;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
+public class PostJobManager {
+    public interface Callback {
+        void resolve();
+        void reject(Exception e);
+    }
+
+    public static void postJob(String title, String description, String category, String duration, Callback callback) {
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(User user) {
+                if (user.getRole() != Role.EMPLOYER) {
+                    callback.reject(new Exception("Must be an employer to post a job"));
+                    return;
+                }
+
+                DatabaseReference jobsRef = FirebaseDatabase.getInstance().getReference("jobs");
+                String jobId = jobsRef.push().getKey();
+
+                if (jobId == null) {
+                    callback.reject(new Exception("Failed to generate job ID. Please try again."));
+                    return;
+                }
+
+                String employerId = user.getId();
+                JobData job = new JobData(jobId, employerId, title, description, category, duration);
+
+                jobsRef.child(jobId).setValue(job)
+                    .addOnSuccessListener(_unused -> {
+                        callback.resolve();
+                    })
+                    .addOnFailureListener(e -> {
+                        callback.reject(new Exception("Failed to post job: " + e.getMessage()));
+                    });
+            }
+
+            @Override
+            public void reject(Exception e) {
+                callback.reject(e);
+            }
+        });
+
+        String employerId = FirebaseAuth.getInstance().getUid();
+        if (employerId == null) {
+            callback.reject(new Exception("User not signed in"));
+        }
+
+
+    }
+}

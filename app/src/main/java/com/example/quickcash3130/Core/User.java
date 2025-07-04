@@ -8,10 +8,10 @@ import com.example.quickcash3130.Core.UserAttributes.Username;
 
 public class User {
 
-    public @NonNull String id;
-    public @NonNull Username username;
-    public @NonNull Email email;
-    public @NonNull Role role;
+    private @NonNull String id;
+    private @NonNull Username username;
+    private @NonNull Email email;
+    private @NonNull Role role;
 
     /**
      * Constructor for the User Class.
@@ -23,7 +23,6 @@ public class User {
      * @param role     The role the user is associated with.
      */
     public User(String id, Username username, Email email, Role role) {
-
         this.id = id;
         this.username = username;
         this.email = email;
@@ -36,6 +35,10 @@ public class User {
     }
 
     // Getters
+    public String getId() {
+        return this.id;
+    }
+
     public String getUsername() {
         return this.username.toString();
     }
