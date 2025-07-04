@@ -22,9 +22,20 @@ public class PostJobManager {
      * @param description a description of the job
      * @param category the category of the job
      * @param duration the duration the job is offered
+     * @param jobLatitude the latitude at which the job is located, or 0.0 if not given
+     * @param jobLongitude the longitude at which the job is located, or 0.0 if not given
      * @param callback the callback that is called when the posting either succeeds or fails
      */
-    public static void postJob(String title, String description, String category, String duration, Callback callback) {
+    public static void postJob(
+        String title,
+        String description,
+        String category,
+        String duration,
+        double jobLatitude,
+        double jobLongitude,
+        String jobLocationName,
+        Callback callback
+    ) {
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
             public void resolve(User user) {
@@ -42,7 +53,14 @@ public class PostJobManager {
                 }
 
                 String employerId = user.getId();
-                JobData job = new JobData(jobId, employerId, title, description, category, duration);
+                JobData job;
+                if (jobLatitude != 0.0 && jobLongitude != 0.0 && jobLocationName != null) {
+                    // Create job with location data
+                    job = new JobData(jobId, employerId, title, description, category, duration, jobLatitude, jobLongitude, jobLocationName);
+                } else {
+                    // Create job without location data
+                    job = new JobData(jobId, employerId, title, description, category, duration);
+                }
 
                 jobsRef.child(jobId).setValue(job)
                     .addOnSuccessListener(_unused -> {

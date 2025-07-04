@@ -139,10 +139,31 @@ public class FirebaseManager {
      * @param description a description of the job
      * @param category the category of the job
      * @param duration the duration the job is offered
+     * @param jobLatitude the latitude at which the job is located, or 0.0 if not given
+     * @param jobLongitude the longitude at which the job is located, or 0.0 if not given
      * @param callback the callback that is called when the posting either succeeds or fails
      */
-    public void postJob(String title, String description, String category, String duration, PostJobManager.Callback callback) {
-        PostJobManager.postJob(title, description, category, duration, callback);
+    public void postJob(
+        String title,
+        String description,
+        String category,
+        String duration,
+        double jobLatitude,
+        double jobLongitude,
+        String jobLocationName,
+        PostJobManager.Callback callback
+    ) {
+
+        PostJobManager.postJob(
+            title,
+            description,
+            category,
+            duration,
+            jobLatitude,
+            jobLongitude,
+            jobLocationName,
+            callback
+        );
     }
 
 

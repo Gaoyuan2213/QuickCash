@@ -1,13 +1,11 @@
 package com.example.quickcash3130;
 
+import android.app.Activity; // Import Activity
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.RelativeLayout;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -16,14 +14,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
 import com.example.quickcash3130.controller.FirebaseManager;
 
-import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.controller.SetUserRoleManager;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -33,6 +28,9 @@ public class SettingsActivity extends AppCompatActivity {
     private Button logoutCancelBtn;
     private Button logoutConfirmBtn;
     private Button resetPasswordBtn;
+    private Button switchRoleBtn; // New button for switching role
+
+    private ActivityResultLauncher<Intent> roleSwitchLauncher; // Launcher for ConfirmEmailRoleSwitchActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,7 +47,21 @@ public class SettingsActivity extends AppCompatActivity {
         initCloseSettingsBtn();
         initLogoutBtn();
         initPasswordResetBtn();
-        initRoleSelect();
+        initSwitchRoleBtn(); // Initialize the new button
+
+        // Launcher to get result back from ConfirmEmailRoleSwitchActivity
+        roleSwitchLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        // Role switch was successful in ConfirmEmailRoleSwitchActivity,
+                        // now signal success back to DashboardActivity.
+                        setResult(Activity.RESULT_OK); // This result is for DashboardActivity
+                        finish(); // Close SettingsActivity and go back to Dashboard
+                    }
+                    // No need for an else here, if not RESULT_OK, just stay in settings or user cancelled
+                }
+        );
     }
 
     @Override
@@ -61,7 +73,6 @@ public class SettingsActivity extends AppCompatActivity {
             Toast.makeText(SettingsActivity.this, "Not logged in, redirecting", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
             startActivity(intent);
-            return;
         }
     }
 
@@ -70,11 +81,12 @@ public class SettingsActivity extends AppCompatActivity {
      */
     private void getViewElements() {
         closeSettingsBtn = findViewById(R.id.closeSettingsBtn);
-        logoutBtn = findViewById(R.id.logoutBtn);
-        logoutConfirmationPopup = findViewById(R.id.logoutConfirmationPopup);
-        logoutCancelBtn = findViewById(R.id.logoutCancelBtn);
-        logoutConfirmBtn = findViewById(R.id.logoutConfirmBtn);
-        resetPasswordBtn = findViewById(R.id.resetPasswordBtn);
+        logoutBtn = findViewById(R.id.logoutBtn); // Ensure this ID exists in your XML
+        logoutConfirmationPopup = findViewById(R.id.logoutConfirmationPopup); // Ensure this ID exists
+        logoutCancelBtn = findViewById(R.id.logoutCancelBtn); // Ensure this ID exists
+        logoutConfirmBtn = findViewById(R.id.logoutConfirmBtn); // Ensure this ID exists
+        resetPasswordBtn = findViewById(R.id.resetPasswordBtn); // Ensure this ID exists
+        switchRoleBtn = findViewById(R.id.switchRoleBtn); // IMPORTANT: Add this ID to your activity_settings.xml
     }
 
     /**
@@ -126,7 +138,10 @@ public class SettingsActivity extends AppCompatActivity {
                 FirebaseManager.getInstance().signOut();
                 Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
-                SettingsActivity.this.startActivity(intent);
+
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finishAffinity(); // Finishes this activity and all parent activities.
             }
         });
     }
@@ -146,56 +161,13 @@ public class SettingsActivity extends AppCompatActivity {
         });
     }
 
-    /**
-     * method initializes the role select dropdown
-     */
-    private void initRoleSelect() {
-        Spinner roleSpinner = findViewById(R.id.Select_role);
-        List<String> roles = new ArrayList<>();
-        roles.add("select your role");
-        roles.add("EMPLOYEE");
-        roles.add("EMPLOYER");
-        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
-                androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, roles);
-        spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
-        roleSpinner.setAdapter(spinnerAdapter);
-        roleListener(roleSpinner);
-    }
-
-    /**
-     * method initializes the role select spinner functionality to switch roles on click
-     * @param view the dropdown spinner with the role options
-     */
-    private void roleListener(Spinner view) {
-        view.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String selectedRole = parent.getItemAtPosition(position).toString();
-                if (!selectedRole.equals("select your role")) {
-                    Result<Role> maybeRole = Role.fromString(selectedRole);
-                    if (maybeRole.isError()) {
-                        Toast.makeText(SettingsActivity.this, "Invalid role selected", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    Role role = maybeRole.unwrap();
-                    FirebaseManager.getInstance().setUserRole(role, new SetUserRoleManager.Callback() {
-                        @Override
-                        public void resolve() {
-                            finish();
-                        }
-
-                        @Override
-                        public void reject(Exception e) {
-                            Toast.makeText(SettingsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                        }
-                    });
-                }
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-
-            }
-        });
+    // NEW METHOD to initialize the Switch Role Button
+    private void initSwitchRoleBtn() {
+        if (switchRoleBtn != null) {
+            switchRoleBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(SettingsActivity.this, ConfirmEmailRoleSwitchActivity.class);
+                roleSwitchLauncher.launch(intent); // Launch for result
+            });
+        }
     }
 }

@@ -1,34 +1,72 @@
 package com.example.quickcash3130;
 
+import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Address;
+import android.location.Geocoder;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 
+import com.google.android.gms.location.FusedLocationProviderClient;
 import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.Core.User;
+import com.google.android.gms.location.LocationServices;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Locale;
 
 
 public class DashboardActivity extends AppCompatActivity {
 
     private TextView roleTextView;
     private TextView welcomeTextView;
+    private TextView locationTextView;
     private Button settingsBtn;
     private Button jobSearchBtn;
     private Button jobPostBtn;
+    private FusedLocationProviderClient fusedLocationClient;
+
 
     final String TAG = "DASHBOARD";
+    private ActivityResultLauncher<String[]> locationPermissionLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
         getViewElements();
+
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+
+        locationPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestMultiplePermissions(),
+                result -> {
+                    Boolean fineLocationGranted = result.getOrDefault(Manifest.permission.ACCESS_FINE_LOCATION, false);
+                    Boolean coarseLocationGranted = result.getOrDefault(Manifest.permission.ACCESS_COARSE_LOCATION, false);
+
+                    if (fineLocationGranted != null && fineLocationGranted) {
+                        getCurrentLocation();
+                    } else if (coarseLocationGranted != null && coarseLocationGranted) {
+                        getCurrentLocation();
+                    } else {
+                        locationTextView.setText("📍 Location permission needed to find nearby jobs");
+                    }
+                }
+        );
+
         initSettingsBtn();
         initJobSearchBtn();
         initJobPostBtn();
@@ -55,6 +93,7 @@ public class DashboardActivity extends AppCompatActivity {
     private void getViewElements() {
         roleTextView = findViewById(R.id.roleTextView);
         welcomeTextView = findViewById(R.id.welcomeTextView);
+        locationTextView = findViewById(R.id.locationTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
         jobSearchBtn = findViewById(R.id.findJobBtn);
         jobPostBtn = findViewById(R.id.postJobBtn);
@@ -93,6 +132,8 @@ public class DashboardActivity extends AppCompatActivity {
                 finish();
             }
         });
+
+        requestLocationPermission();
     }
 
     /**
@@ -133,4 +174,86 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
     }
+
+    private void requestLocationPermission() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            locationPermissionLauncher.launch(new String[]{
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+            });
+        } else {
+            getCurrentLocation();
+        }
+    }
+
+    private void getCurrentLocation() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+
+        fusedLocationClient.getLastLocation()
+                .addOnSuccessListener(this, location -> {
+                    if (location != null) {
+                        double latitude = location.getLatitude();
+                        double longitude = location.getLongitude();
+
+                        // Convert coordinates to readable address
+                        String locationText = getReadableLocation(latitude, longitude);
+                        locationTextView.setText("📍 " + locationText);
+                        Log.d(TAG, "Location detected: " + latitude + ", " + longitude);
+                    } else {
+                        locationTextView.setText("📍 Unable to detect location - jobs will show without distance");
+                        Log.w(TAG, "Location is null");
+                    }
+                })
+                .addOnFailureListener(this, e -> {
+                    locationTextView.setText("📍 Location detection failed - jobs will show without distance");
+                    Log.e(TAG, "Failed to get location", e);
+                });
+    }
+
+    private String getReadableLocation(double latitude, double longitude) {
+        try {
+            Geocoder geocoder = new Geocoder(this, Locale.getDefault());
+            List<Address> addresses = geocoder.getFromLocation(latitude, longitude, 1);
+
+            if (addresses != null && !addresses.isEmpty()) {
+                Address address = addresses.get(0);
+
+                // Try to get a meaningful location string
+                String locality = address.getLocality(); // City
+                String subLocality = address.getSubLocality(); // Neighborhood
+                String thoroughfare = address.getThoroughfare(); // Street name
+                String adminArea = address.getAdminArea(); // State/Province
+
+                // Build location string with available components
+                if (thoroughfare != null && !thoroughfare.isEmpty()) {
+                    if (locality != null && !locality.isEmpty()) {
+                        return thoroughfare + ", " + locality;
+                    }
+                    return thoroughfare;
+                } else if (subLocality != null && !subLocality.isEmpty()) {
+                    if (locality != null && !locality.isEmpty()) {
+                        return subLocality + ", " + locality;
+                    }
+                    return subLocality;
+                } else if (locality != null && !locality.isEmpty()) {
+                    if (adminArea != null && !adminArea.isEmpty()) {
+                        return locality + ", " + adminArea;
+                    }
+                    return locality;
+                } else if (adminArea != null && !adminArea.isEmpty()) {
+                    return adminArea;
+                }
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "Geocoder error: " + e.getMessage());
+        }
+
+        // Fallback to coordinates if geocoding fails
+        return String.format("Location detected (%.4f, %.4f)", latitude, longitude);
+    }
+
 }

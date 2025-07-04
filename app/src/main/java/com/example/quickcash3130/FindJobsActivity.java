@@ -1,5 +1,6 @@
 package com.example.quickcash3130;
 import android.content.Intent;
+import android.location.Location;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -16,6 +17,8 @@ import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.UserManager;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 
@@ -24,6 +27,8 @@ public class FindJobsActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private JobAdapter adapter;
     private List<JobData> jobList;
+    private double userLatitude = 0.0; // TODO - get location
+    private double userLongitude = 0.0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +39,8 @@ public class FindJobsActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         jobList = new ArrayList<>();
-        adapter = new JobAdapter(jobList, this);
+
+        adapter = new JobAdapter(jobList, this, userLatitude, userLongitude);
         recyclerView.setAdapter(adapter);
 
         loadJobs();
@@ -75,6 +81,19 @@ public class FindJobsActivity extends AppCompatActivity {
             public void resolve(List<JobData> jobs) {
                 jobList.clear();
                 jobList.addAll(jobs);
+
+                // Sort jobs by distance if user location is available
+                if (userLatitude != 0.0 && userLongitude != 0.0) {
+                    Collections.sort(jobList, new Comparator<JobData>() {
+                        @Override
+                        public int compare(JobData job1, JobData job2) {
+                            float distance1 = calculateDistance(userLatitude, userLongitude, job1.latitude, job1.longitude);
+                            float distance2 = calculateDistance(userLatitude, userLongitude, job2.latitude, job2.longitude);
+                            return Float.compare(distance1, distance2);
+                        }
+                    });
+                }
+
                 adapter.notifyDataSetChanged();
             }
 
@@ -83,5 +102,17 @@ public class FindJobsActivity extends AppCompatActivity {
                 Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private float calculateDistance(double lat1, double lon1, double lat2, double lon2) {
+        Location location1 = new Location("");
+        location1.setLatitude(lat1);
+        location1.setLongitude(lon1);
+
+        Location location2 = new Location("");
+        location2.setLatitude(lat2);
+        location2.setLongitude(lon2);
+
+        return location1.distanceTo(location2) / 1000; // Convert to kilometers
     }
 }
