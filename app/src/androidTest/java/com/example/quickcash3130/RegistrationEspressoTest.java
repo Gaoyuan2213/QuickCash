@@ -4,6 +4,7 @@ import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
@@ -40,11 +41,12 @@ public class RegistrationEspressoTest {
     public void testInputsAreFunctioning() {
         Espresso.onView(withId(R.id.resetPasswordEmail)).perform(typeText("email@email.com"));
         Espresso.onView(withId(R.id.registrationUsernameInputField)).perform(typeText("username"));
-        Espresso.onView(withId(R.id.registrationPasswordInputField)).perform(typeText("password1"));
-        Espresso.onView(withId(R.id.registrationConfirmPasswordInputField)).perform(typeText("password1"));
+        Espresso.onView(withId(R.id.registrationPasswordInputField)).perform(typeText("Password1!"));
+        Espresso.onView(withId(R.id.registrationConfirmPasswordInputField)).perform(typeText("Password1!"));
 
         Espresso.closeSoftKeyboard();
 
         Espresso.onView(withId(R.id.registrationSubmitBtn)).perform(click());
+        Mockito.verify(mockFirebaseManager, times(1)).register(any(), any(), any(), any(), any());
     }
 }

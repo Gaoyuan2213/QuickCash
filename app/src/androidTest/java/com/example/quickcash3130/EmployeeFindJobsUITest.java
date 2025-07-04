@@ -54,48 +54,48 @@ public class EmployeeFindJobsUITest {
 
         List<JobData> jobs = new ArrayList<>();
         jobs.add(new JobData(
-            "",
-            "",
+            "1",
+            "1",
             "Job 1",
             "lorem",
             "Babysitter",
             "duration"
         ));
         jobs.add(new JobData(
-            "",
-            "",
+            "2",
+            "2",
             "Job 1",
             "lorem",
             "Pet Walker",
             "duration"
         ));
         jobs.add(new JobData(
-            "",
-            "",
+            "3",
+            "3",
             "Job 1",
             "lorem",
             "Grocery Shopper",
             "duration"
         ));
         jobs.add(new JobData(
-            "",
-            "",
+            "4",
+            "4",
             "Job 1",
             "lorem",
             "Babysitter",
             "duration"
         ));
         jobs.add(new JobData(
-            "",
-            "",
+            "5",
+            "5",
             "Job 1",
             "lorem",
             "Pet Walker",
             "duration"
         ));
         jobs.add(new JobData(
-            "",
-            "",
+            "6",
+            "6",
             "Job 1",
             "lorem",
             "Grocery Shopper",

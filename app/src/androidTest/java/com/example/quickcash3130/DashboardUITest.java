@@ -80,10 +80,12 @@ public class DashboardUITest {
     public void checkIfMovedBackFromSettingsActivity() throws UiObjectNotFoundException {
         UiObject setting = device.findObject(new UiSelector().text("Settings"));
         setting.click();
-        UiObject spinner = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/Select_role"));
-        spinner.click();
-        UiObject employeeOption = device.findObject(new UiSelector().text("EMPLOYEE"));
-        employeeOption.click();
+        UiObject switchRoleBtn = device.findObject(new UiSelector().text("Switch Role"));
+        switchRoleBtn.click();
+        UiObject emailValidateText = device.findObject(new UiSelector().resourceId(launcherPackage + ":id/emailConfirmEditText"));
+        emailValidateText.setText("test@test.com");
+        UiObject emailValidateConfirmBtn = device.findObject(new UiSelector().text("Confirm"));
+        emailValidateConfirmBtn.click();
         assertTrue(device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
 
@@ -98,16 +100,19 @@ public class DashboardUITest {
     public void checkIfRoleUpdated() throws UiObjectNotFoundException {
         UiObject setting = device.findObject(new UiSelector().text("Settings"));
         setting.click();
-        UiObject spinner = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/Select_role"));
-        spinner.click();
-        UiObject employeeOption = device.findObject(new UiSelector().text("EMPLOYEE"));
-        employeeOption.click();
+        UiObject switchRoleBtn = device.findObject(new UiSelector().text("Switch Role"));
+        switchRoleBtn.click();
+        UiObject emailValidateText = device.findObject(new UiSelector().resourceId(launcherPackage + ":id/emailConfirmEditText"));
+        emailValidateText.setText("test@test.com");
+        UiObject emailValidateConfirmBtn = device.findObject(new UiSelector().text("Confirm"));
+        emailValidateConfirmBtn.click();
         UiObject roleLabel = device.findObject(new UiSelector().textContains("Your role is: "));
-        assertTrue("Role not changed to employee", roleLabel.getText().contains("EMPLOYEE"));
-        setting.click();
-        spinner.click();
-        UiObject employerOption = device.findObject(new UiSelector().text("EMPLOYER"));
-        employerOption.click();
         assertTrue("Role not changed to employer", roleLabel.getText().contains("EMPLOYER"));
+
+        setting.click();
+        switchRoleBtn.click();
+        emailValidateText.setText("test@test.com");
+        emailValidateConfirmBtn.click();
+        assertTrue("Role not changed to employee", roleLabel.getText().contains("EMPLOYEE"));
     }
 }

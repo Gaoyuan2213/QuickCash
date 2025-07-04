@@ -8,5 +8,5 @@
     <string name="welcome_text">Welcome</string>
     <string name="logoutSuccessful">Logged out successfully!</string>
     <string name="hint_enter_email" />
-    <string name="button_confirm_switch" />
+    <string name="button_confirm_switch">Confirm</string>
 </resources>
