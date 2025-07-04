@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import com.example.quickcash3130.Core.RustTypes.Result;
 
 public enum Role {
+
     /**
      * The employer role.
      */

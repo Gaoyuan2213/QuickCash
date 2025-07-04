@@ -93,12 +93,23 @@ public class DashboardActivity extends AppCompatActivity {
             find_button.setVisibility(View.VISIBLE);
             post_button.setVisibility(View.GONE);
             welcomeTextView.setText(message);
+
+            find_button.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, FindJobsActivity.class);
+                startActivity(intent);
+            });
+
         } else if (Selected.equals(Role.EMPLOYER.toString())) {
             Button find_button = findViewById(R.id.Find);
             Button post_button = findViewById(R.id.Post);
             find_button.setVisibility(View.GONE);
             post_button.setVisibility(View.VISIBLE);
             welcomeTextView.setText(message);
+
+            post_button.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, PostJobActivity.class);
+                startActivity(intent);
+            });
         }
     }
     public void saveRoleInformation(String role_name){
