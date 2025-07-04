@@ -2,10 +2,12 @@ package com.example.quickcash3130.Adapter;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log; // Import Log
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast; // Import Toast for error handling
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -20,6 +22,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     private final List<JobData> jobList;
     private final Context context;
+    private static final String ADAPTER_TAG = "JobAdapter"; // For logging
 
     public JobAdapter(List<JobData> jobList, Context context) {
         this.jobList = jobList;
@@ -35,25 +38,48 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull JobViewHolder holder, int position) {
-        JobData job = jobList.get(position);
+        // It's safer to use holder.getAdapterPosition() if you're modifying the list
+        // but for a simple click, 'position' is usually fine if list modifications are handled correctly.
+        final JobData job = jobList.get(position); // Use final for use in lambda
+
+        if (job == null) {
+            Log.e(ADAPTER_TAG, "Job object is null at position: " + position);
+            return;
+        }
+
         holder.title.setText(job.title);
         holder.category.setText("Category: " + job.category);
         holder.duration.setText("Duration: " + job.duration);
 
         holder.itemView.setOnClickListener(v -> {
+
+
             Intent intent = new Intent(context, JobDetailsActivity.class);
+
+            // ***** ADD THIS LINE *****
+            if (job.jobId != null && !job.jobId.isEmpty()) {
+                intent.putExtra("job_id", job.jobId);
+                Log.d(ADAPTER_TAG, "Passing job_id: " + job.jobId + " for title: " + job.title);
+            } else {
+                Log.e(ADAPTER_TAG, "job_id is null or empty for job titled: " + job.title);
+                Toast.makeText(context, "Cannot open details: Job ID missing for this item.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            // ************************
+
             intent.putExtra("job_title", job.title);
             intent.putExtra("job_desc", job.description);
             intent.putExtra("job_category", job.category);
-            intent.putExtra("job_location", "Not implemented"); // Placeholder
+            intent.putExtra("job_location", "Not implemented"); // Placeholder for now
             intent.putExtra("job_duration", job.duration);
+
             context.startActivity(intent);
         });
     }
 
     @Override
     public int getItemCount() {
-        return jobList.size();
+        return jobList != null ? jobList.size() : 0;
     }
 
     public static class JobViewHolder extends RecyclerView.ViewHolder {
