@@ -70,9 +70,6 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             intent.putExtra("job_title", job.title);
             intent.putExtra("job_desc", job.description);
             intent.putExtra("job_category", job.category);
-            // Consider if you actually have job.location in your JobData model
-            // If JobData has a location field, use it: intent.putExtra("job_location", job.location);
-            // Otherwise, if it's always "Not implemented" for now, that's fine.
             intent.putExtra("job_location", "Not implemented"); // Placeholder for now
             intent.putExtra("job_duration", job.duration);
 
