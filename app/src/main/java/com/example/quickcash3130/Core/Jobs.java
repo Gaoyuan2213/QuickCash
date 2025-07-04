@@ -3,12 +3,9 @@ package com.example.quickcash3130.Core;
 import androidx.annotation.NonNull;
 
 import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.RoleList;
-import com.google.type.LatLng;
 
 public class Jobs {
-    public @NonNull String id;
+    public @NonNull String jobId;
     public @NonNull String employerId;
     public @NonNull String title;
     public @NonNull String description;
@@ -34,7 +31,7 @@ public class Jobs {
             String category,
             String duration
     ) {
-        this.id = jobId;
+        this.jobId = jobId;
         this.employerId = employerId;
 
         this.title = title.trim();
