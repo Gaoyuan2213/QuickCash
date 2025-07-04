@@ -60,6 +60,10 @@
             android:name=".FindJobsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".EmployerPostings"
+            android:exported="false" />
+
 
     </application>
 </manifest>

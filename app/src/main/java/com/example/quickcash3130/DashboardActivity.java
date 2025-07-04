@@ -72,6 +72,9 @@ public class DashboardActivity extends AppCompatActivity {
         locationTextView = findViewById(R.id.locationTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
 
+        Button myJobsBtn = findViewById(R.id.myJobs);
+        myJobsBtn.setVisibility(View.GONE);
+
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
 
         launcher = registerForActivityResult(
@@ -140,11 +143,19 @@ public class DashboardActivity extends AppCompatActivity {
             post_button.setVisibility(View.VISIBLE);
             welcomeTextView.setText(message);
 
+            Button myJobsBtn = findViewById(R.id.myJobs);
+            myJobsBtn.setVisibility(View.VISIBLE);
+
             // Hide location for employers
             locationTextView.setVisibility(View.GONE);
 
             post_button.setOnClickListener(v -> {
                 Intent intent = new Intent(DashboardActivity.this, PostJobActivity.class);
+                startActivity(intent);
+            });
+
+            myJobsBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(DashboardActivity.this, EmployerPostings.class);
                 startActivity(intent);
             });
         }
