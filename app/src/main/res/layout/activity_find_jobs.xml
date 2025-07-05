@@ -9,7 +9,78 @@
         android:id="@+id/findJobsPage"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/findJobsHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Find jobs"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/findJobsCategoryTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Category"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/findJobsCategoryText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="Any"
+            android:inputType="text" />
+
+        <TextView
+            android:id="@+id/findJobsLocationTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Location"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/findJobsLocationText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="Any"
+            android:inputType="text" />
+
+        <TextView
+            android:id="@+id/findJobsKeywordsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Keywords"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/findJobsKeywordsDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enter the keywords space separated (Dog Pet)"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/findJobsKeywordsText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="Any"
+            android:inputType="text" />
+
+        <Button
+            android:id="@+id/findJobsSubmitBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Search" />
+
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/jobRecyclerView"
