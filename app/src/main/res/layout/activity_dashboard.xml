@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="48dp">
 
     <Button
         android:id="@+id/settingsBtn"
@@ -15,11 +16,11 @@
 
     <TextView
         android:id="@+id/roleTextView"
-        android:text="Loading role..."
-        android:textSize="18sp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp" />
+        android:layout_marginTop="10dp"
+        android:text="Loading role..."
+        android:textSize="18sp" />
 
     <TextView
         android:id="@+id/welcomeTextView"
@@ -33,27 +34,29 @@
         android:id="@+id/locationTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="📍 Detecting your location for nearby jobs..."
-        android:textSize="16sp"
         android:layout_marginTop="8dp"
-        android:visibility="gone" />
+        android:text="📍 Detecting your location for nearby jobs..."
+        android:textSize="16sp" />
 
     <Button
-        android:id="@+id/Find"
+        android:id="@+id/findJobBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
-        android:text="Find a job" />
+        android:text="Find a job"
+        android:visibility="gone" />
 
     <Button
-        android:id="@+id/Post"
+        android:id="@+id/postJobBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Post a job" />
+        android:text="Post a job"
+        android:visibility="gone" />
 
     <Button
         android:id="@+id/myJobs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="My Jobs" />
+        android:text="My Jobs"
+        android:visibility="gone" />
 </LinearLayout>

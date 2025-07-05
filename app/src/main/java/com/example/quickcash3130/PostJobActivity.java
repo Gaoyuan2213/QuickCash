@@ -20,6 +20,11 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
+import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.PostJobManager;
+import com.example.quickcash3130.controller.UserManager;
 import com.example.quickcash3130.Models.JobData;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -34,8 +39,12 @@ import java.util.Locale;
 
 public class PostJobActivity extends AppCompatActivity {
 
-    private EditText inputTitle, inputDescription, inputCategory, inputDuration;
-    private Button btnPostJob, btnAddLocation;
+    private EditText inputTitle;
+    private EditText inputDescription;
+    private EditText inputCategory;
+    private EditText inputDuration;
+    private Button btnPostJob;
+    private Button btnAddLocation;
     private TextView locationDisplayText;
     private FusedLocationProviderClient fusedLocationClient;
     private double jobLatitude = 0.0;
@@ -79,23 +88,21 @@ public class PostJobActivity extends AppCompatActivity {
         btnPostJob.setOnClickListener(v -> postJobToFirebase());
         btnAddLocation.setOnClickListener(v -> requestLocationPermission());
 
-        SharedPreferences prefs = getSharedPreferences("user", Context.MODE_PRIVATE);
-        String role = prefs.getString("role", "");
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(User user) {
+                if (user.getRole() != Role.EMPLOYER) {
+                    Toast.makeText(PostJobActivity.this, "Only employers can post jobs.", Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+            }
 
-        if (!role.equals("EMPLOYER")) {
-            Toast.makeText(this, "Only employers can post jobs.", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser == null) {
-            Toast.makeText(this, "No authenticated user found. Please login.", Toast.LENGTH_LONG).show();
-            // Optionally, redirect to login activity
-            // Intent intent = new Intent(PostJobActivity.this, LoginActivity.class);
-            // startActivity(intent);
-            finish();
-        }
+            @Override
+            public void reject(Exception e) {
+                Toast.makeText(PostJobActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
     }
 
     private void postJobToFirebase() {
@@ -109,41 +116,27 @@ public class PostJobActivity extends AppCompatActivity {
             return;
         }
 
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser == null) {
-            Toast.makeText(this, "Authentication error. User not signed in.", Toast.LENGTH_LONG).show();
-            // Optionally, navigate to login
-            finish(); // Or navigate to login
-            return;
-        }
-        String employerId = currentUser.getUid();
-
-        DatabaseReference jobsRef = FirebaseDatabase.getInstance().getReference("jobs");
-        String jobId = jobsRef.push().getKey();
-
-        if (jobId == null) {
-            Toast.makeText(this, "Failed to generate job ID. Please try again.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        JobData job;
-        if (jobLatitude != 0.0 && jobLongitude != 0.0 && jobLocationName != null) {
-            // Create job with location data
-            job = new JobData(jobId, employerId, title, description, category, duration, jobLatitude, jobLongitude, jobLocationName);
-        } else {
-            // Create job without location data
-            job = new JobData(jobId, employerId, title, description, category, duration);
-        }
-
-        jobsRef.child(jobId).setValue(job)
-                .addOnSuccessListener(unused -> {
+        FirebaseManager.getInstance().postJob(
+            title,
+            description,
+            category,
+            duration,
+            jobLatitude,
+            jobLongitude,
+            jobLocationName,
+            new PostJobManager.Callback() {
+                @Override
+                public void resolve() {
                     Toast.makeText(PostJobActivity.this, "Job posted!", Toast.LENGTH_SHORT).show();
-                    finish(); // Close activity after successful post
-                })
-                .addOnFailureListener(e -> {
-                    Log.e(TAG, "Failed to post job to Firebase: " + e.getMessage(), e);
-                    Toast.makeText(PostJobActivity.this, "Failed to post job: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                });
+                    finish();
+                }
+
+                @Override
+                public void reject(Exception e) {
+                    Toast.makeText(PostJobActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            }
+        );
     }
 
     private void requestLocationPermission() {

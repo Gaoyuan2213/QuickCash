@@ -1,35 +1,23 @@
 package com.example.quickcash3130;
 
 import android.app.Activity; // Import Activity
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-// import android.util.Log; // Optional: for debugging
 import android.view.View;
 import android.widget.Button;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
-// Remove EdgeToEdge and related Core imports if not strictly needed for this simplified settings page
-// import androidx.core.graphics.Insets;
-// import androidx.core.view.ViewCompat;
-// import androidx.core.view.WindowInsetsCompat;
 
-// Remove FirebaseManager if logout is handled directly via FirebaseAuth
-// import com.example.quickcash3130.Core.FirebaseManager;
-import com.google.firebase.auth.FirebaseAuth; // Import FirebaseAuth
-
-// Remove Role enum and Spinner related imports
-// import com.example.quickcash3130.Core.UserAttributes.Role;
-// import java.util.ArrayList;
-// import java.util.List;
-// import android.widget.AdapterView;
-// import android.widget.ArrayAdapter;
-// import android.widget.Spinner;
+import com.example.quickcash3130.controller.FirebaseManager;
 
 
 public class SettingsActivity extends AppCompatActivity {
@@ -42,31 +30,24 @@ public class SettingsActivity extends AppCompatActivity {
     private Button resetPasswordBtn;
     private Button switchRoleBtn; // New button for switching role
 
-    // private FirebaseManager firebaseManager; // Replaced with direct FirebaseAuth
-
     private ActivityResultLauncher<Intent> roleSwitchLauncher; // Launcher for ConfirmEmailRoleSwitchActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // EdgeToEdge.enable(this); // Can be removed if not desired for this simpler layout
-        setContentView(R.layout.activity_settings); // Make sure this layout has the new switchRoleBtn
-        /*
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_settings);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        */
 
-        // setFirebaseManager(new FirebaseManager()); // Replaced
         getViewElements();
         initCloseSettingsBtn();
         initLogoutBtn();
         initPasswordResetBtn();
         initSwitchRoleBtn(); // Initialize the new button
-
-        // this.loadspinner(); // REMOVE THIS LINE AND THE loadspinner() and role_listener() methods
 
         // Launcher to get result back from ConfirmEmailRoleSwitchActivity
         roleSwitchLauncher = registerForActivityResult(
@@ -83,12 +64,21 @@ public class SettingsActivity extends AppCompatActivity {
         );
     }
 
-    /*
-    public void setFirebaseManager(FirebaseManager firebaseManager) { // No longer needed
-        this.firebaseManager = firebaseManager;
-    }
-    */
+    @Override
+    protected void onResume() {
+        super.onResume();
 
+        // if the user is not logged in, do not allow them to load this page, redirect to login page
+        if (!FirebaseManager.getInstance().isLoggedIn()) {
+            Toast.makeText(SettingsActivity.this, "Not logged in, redirecting", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
+            startActivity(intent);
+        }
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
     private void getViewElements() {
         closeSettingsBtn = findViewById(R.id.closeSettingsBtn);
         logoutBtn = findViewById(R.id.logoutBtn); // Ensure this ID exists in your XML
@@ -99,91 +89,85 @@ public class SettingsActivity extends AppCompatActivity {
         switchRoleBtn = findViewById(R.id.switchRoleBtn); // IMPORTANT: Add this ID to your activity_settings.xml
     }
 
+    /**
+     * method initializes the close settings button to close the settings page on click
+     */
     private void initCloseSettingsBtn() {
-        closeSettingsBtn.setOnClickListener(v -> {
-            // setResult(Activity.RESULT_CANCELED); // Inform Dashboard no change that requires immediate update
-            finish(); // Simply finish and go back to Dashboard
+        closeSettingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
         });
     }
 
+    /**
+     * method initializes the logout button to show a confirmation popup on click
+     */
     private void initLogoutBtn() {
-        // Ensure logoutBtn is not null
-        if (logoutBtn != null && logoutConfirmationPopup != null) {
-            logoutBtn.setOnClickListener(v -> logoutConfirmationPopup.setVisibility(View.VISIBLE));
-            initLogoutCancelBtn();
-            initLogoutConfirmBtn();
-        }
+        logoutBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                logoutConfirmationPopup.setVisibility(View.VISIBLE);
+            }
+        });
+
+        initLogoutCancelBtn();
+        initLogoutConfirmBtn();
     }
 
+    /**
+     * method initializes the logout cancel button to close the confirmation popup on click
+     */
     private void initLogoutCancelBtn() {
-        if (logoutCancelBtn != null && logoutConfirmationPopup != null) {
-            logoutCancelBtn.setOnClickListener(v -> logoutConfirmationPopup.setVisibility(View.GONE));
-        }
+        logoutCancelBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                logoutConfirmationPopup.setVisibility(View.GONE);
+            }
+        });
     }
 
+    /**
+     * method initializes the logout confirm button to log out the user and redirect to the login page on click
+     */
     private void initLogoutConfirmBtn() {
-        if (logoutConfirmBtn != null) {
-            logoutConfirmBtn.setOnClickListener(v -> {
-                FirebaseAuth.getInstance().signOut(); // Use FirebaseAuth directly
-
-                // Clear SharedPreferences on logout
-                SharedPreferences prefs = getSharedPreferences("user", Context.MODE_PRIVATE);
-                SharedPreferences.Editor editor = prefs.edit();
-                editor.clear();
-                editor.apply();
-
-                Toast.makeText(SettingsActivity.this, "Logged out successfully", Toast.LENGTH_LONG).show(); // Use string resource if available
-
-                // ***** THIS IS THE CORRECTED LINE *****
+        logoutConfirmBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                FirebaseManager.getInstance().signOut();
+                Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
 
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finishAffinity(); // Finishes this activity and all parent activities.
-            });
-        }
+            }
+        });
     }
 
+    /**
+     * method initializes the password reset button to redirect to the reset password page on click
+     */
     private void initPasswordResetBtn() {
-        if (resetPasswordBtn != null) {
-            resetPasswordBtn.setOnClickListener(v -> {
+        resetPasswordBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
                 Intent intent = new Intent(SettingsActivity.this, ResetPassword.class);
+                // do not put the reset password form in history
                 intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
                 startActivity(intent);
-            });
-        }
+            }
+        });
     }
 
     // NEW METHOD to initialize the Switch Role Button
     private void initSwitchRoleBtn() {
         if (switchRoleBtn != null) {
             switchRoleBtn.setOnClickListener(v -> {
-                SharedPreferences prefs = getSharedPreferences("user", Context.MODE_PRIVATE);
-                String currentRole = prefs.getString("role", ""); // Get current role
-
-                if (currentRole.isEmpty()) {
-                    Toast.makeText(this, "Could not determine current role.", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
                 Intent intent = new Intent(SettingsActivity.this, ConfirmEmailRoleSwitchActivity.class);
-                intent.putExtra("CURRENT_ROLE", currentRole); // Pass current role to the confirmation activity
                 roleSwitchLauncher.launch(intent); // Launch for result
             });
         }
     }
-
-    // REMOVE loadspinner() method
-    /*
-    private void loadspinner(){
-        // ... entire method content removed ...
-    }
-    */
-
-    // REMOVE role_listener() method
-    /*
-    private void role_listener(Spinner view){
-        // ... entire method content removed ...
-    }
-    */
 }

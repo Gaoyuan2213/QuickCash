@@ -3,6 +3,7 @@ package com.example.quickcash3130;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 
 import android.content.Context;
 import android.content.Intent;
@@ -15,16 +16,39 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
+import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.Core.UserAttributes.Email;
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.UserManager;
+
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 
 public class EmployerPostingsUITest {
     private static final int LAUNCH_TIMEOUT = 5000;
     private final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
+    private FirebaseManager mockFirebaseManager;
 
     @Before
     public void setup() {
+        mockFirebaseManager = Mockito.mock(FirebaseManager.class);
+        Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
+        Mockito.doAnswer(invocation -> {
+            UserManager.Callback callback = invocation.getArgument(0);
+            callback.resolve(new User(
+                    "",
+                    Username.fromString("Test").unwrap(),
+                    Email.fromString("test@test.com").unwrap(),
+                    Role.EMPLOYER
+            ));
+            return null;
+        }).when(mockFirebaseManager).getUser(any());
+        FirebaseManager.setInstanceToMock(mockFirebaseManager);
+
         device = UiDevice.getInstance(getInstrumentation());
         Context context = ApplicationProvider.getApplicationContext();
         final Intent intent = context.getPackageManager().getLaunchIntentForPackage(LAUNCHER_PACKAGE);
@@ -34,12 +58,6 @@ public class EmployerPostingsUITest {
 
     @Test
     public void checkIfEmployerCanViewPostedJobs() throws UiObjectNotFoundException {
-        UiObject email = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/emailInputField"));
-        email.setText("kevin@email.com");
-        UiObject password = device.findObject(new UiSelector().resourceId("com.example.quickcash3130:id/passwordInputField"));
-        password.setText("Password1!");
-        UiObject login = device.findObject(new UiSelector().text("Login"));
-        login.click();
         UiObject myJobs = device.findObject(new UiSelector().text("My Jobs"));
         myJobs.click();
         assertTrue(device.findObject(new UiSelector().textContains("My Postings")).exists());

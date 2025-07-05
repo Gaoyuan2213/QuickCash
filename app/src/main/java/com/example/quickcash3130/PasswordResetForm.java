@@ -7,24 +7,20 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.UserAttributes.Password;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.example.quickcash3130.controller.SetPasswordManager;
 
 public class PasswordResetForm extends AppCompatActivity {
     EditText enterNewPassword;
     EditText enterNewPasswordConfirm;
-    Button submitNewPassword;
-    FirebaseAuth fAuth;
+    Button submitNewPasswordBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,52 +33,51 @@ public class PasswordResetForm extends AppCompatActivity {
             return insets;
         });
 
-        // Field references
+        getViewElements();
+        initSubmitNewPasswordBtn();
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
         enterNewPassword = findViewById(R.id.editTextTextPassword);
         enterNewPasswordConfirm = findViewById(R.id.editTextTextPassword3);
-        submitNewPassword = findViewById(R.id.passwordConfirmButton);
-        fAuth = FirebaseAuth.getInstance();
+        submitNewPasswordBtn = findViewById(R.id.passwordConfirmButton);
+    }
 
-        submitNewPassword.setOnClickListener(new View.OnClickListener() {
+    /**
+     * method initializes the submit new password button to change the user's password on click
+     */
+    private void initSubmitNewPasswordBtn() {
+        submitNewPasswordBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Result<Password> maybe_password = Password.fromEditText(enterNewPassword);
+                Result<Password> maybePassword = Password.fromEditText(enterNewPassword);
+                if (maybePassword.isError()) {
+                    Toast.makeText(PasswordResetForm.this, maybePassword.getError().getMessage(),  Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Password password = maybePassword.unwrap();
+
                 String passwordConfirm = enterNewPasswordConfirm.getText().toString().trim();
-
-                if (maybe_password.isError()) {
-                    Toast.makeText(
-                            PasswordResetForm.this,
-                            maybe_password.getError().getMessage(),
-                            Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                Password password = maybe_password.unwrap();
-
                 if (!password.validateOther(passwordConfirm)) {
-                    Toast.makeText(PasswordResetForm.this, "Invalid new password", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                FirebaseUser user = fAuth.getCurrentUser();
-                if (user == null) {
-                    Toast.makeText(PasswordResetForm.this, "User is not authenticated", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(PasswordResetForm.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                user.updatePassword(password.toString()).addOnCompleteListener(new OnCompleteListener<Void>() {
+                FirebaseManager.getInstance().setPassword(password, new SetPasswordManager.Callback() {
                     @Override
-                    public void onComplete(@NonNull Task<Void> task) {
-
-                        if (!task.isSuccessful()) {
-                            Toast.makeText(PasswordResetForm.this, "Failed to update password", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-
+                    public void resolve() {
                         Toast.makeText(PasswordResetForm.this, "Password updated successfully", Toast.LENGTH_SHORT).show();
                         finish();
                     }
-                });
 
+                    @Override
+                    public void reject(Exception e) {
+                        Toast.makeText(PasswordResetForm.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                });
             }
         });
     }

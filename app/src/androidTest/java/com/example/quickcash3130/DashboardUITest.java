@@ -1,64 +1,118 @@
 package com.example.quickcash3130;
 
-import static androidx.test.espresso.Espresso.onData;
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
-import static org.hamcrest.CoreMatchers.containsString;
-import static org.hamcrest.CoreMatchers.instanceOf;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.Matchers.allOf;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 
-import androidx.test.core.app.ActivityScenario;
-import androidx.test.espresso.matcher.ViewMatchers;
+import android.content.Context;
+import android.content.Intent;
 
+import androidx.test.core.app.ApplicationProvider;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
+
+import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.SetUserRoleManager;
+import com.example.quickcash3130.controller.UserManager;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 
-public class DashboardUITest
-{
-    public ActivityScenario<DashboardActivity> scenario;
+public class DashboardUITest {
+    final String launcherPackage = "com.example.quickcash3130";
+    private UiDevice device;
+    private FirebaseManager mockFirebaseManager;
+    private static final int LAUNCH_TIMEOUT = 5000;
+
     @Before
     public void setup(){
-        scenario = ActivityScenario.launch(DashboardActivity.class);
-        scenario.onActivity(activity -> {
-        });
+        User user = new User(
+            "",
+            Username.fromString("Test").unwrap(),
+            Email.fromString("test@test.com").unwrap(),
+            Role.EMPLOYEE
+        );
+        mockFirebaseManager = Mockito.mock(FirebaseManager.class);
+        Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
+
+        Mockito.doAnswer(invocation -> {
+            UserManager.Callback callback = invocation.getArgument(0);
+            callback.resolve(user);
+            return null;
+        }).when(mockFirebaseManager).getUser(any());
+
+        Mockito.doAnswer(invocation -> {
+            Role role = invocation.getArgument(0);
+            SetUserRoleManager.Callback callback = invocation.getArgument(1);
+            callback.resolve();
+            user.setRole(role);
+            return null;
+        }).when(mockFirebaseManager).setUserRole(any(), any());
+
+        FirebaseManager.setInstanceToMock(mockFirebaseManager);
+
+        device = UiDevice.getInstance(getInstrumentation());
+        Context context = ApplicationProvider.getApplicationContext();
+        Intent launchIntent = context.getPackageManager().getLaunchIntentForPackage(launcherPackage);
+        assert launchIntent != null;
+        launchIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        context.startActivity(launchIntent);
+        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+    }
+
+    @After
+    public void tearDown() {
+        FirebaseManager.resetInstance();
     }
 
     @Test
-    public void check_if_hide_find_button(){
-        onView(withId(R.id.settingsBtn)).perform(click());
-        onView(withId(R.id.Select_role)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is("EMPLOYER"))).perform(click());
-        onView(withId(R.id.Find)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
-
-    }
-    @Test
-    public void check_if_hide_post_button(){
-        onView(withId(R.id.settingsBtn)).perform(click());
-        onView(withId(R.id.Select_role)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is("EMPLOYEE"))).perform(click());
-        onView(withId(R.id.Post)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
-    }
-    @Test
-    public void check_if_show_message_employer(){
-        onView(withId(R.id.settingsBtn)).perform(click());
-        onView(withId(R.id.Select_role)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is("EMPLOYER"))).perform(click());
-        onView(withId(R.id.welcomeTextView)).check(matches(withText(containsString(Role.EMPLOYER.toString()))));
-    }
-    @Test
-    public void check_if_show_message_employee(){
-        onView(withId(R.id.settingsBtn)).perform(click());
-        onView(withId(R.id.Select_role)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is("EMPLOYEE"))).perform(click());
-        onView(withId(R.id.welcomeTextView)).check(matches(withText(containsString(Role.EMPLOYEE.toString()))));
+    public void checkIfMovedBackFromSettingsActivity() throws UiObjectNotFoundException {
+        UiObject setting = device.findObject(new UiSelector().text("Settings"));
+        setting.click();
+        UiObject switchRoleBtn = device.findObject(new UiSelector().text("Switch Role"));
+        switchRoleBtn.click();
+        UiObject emailValidateText = device.findObject(new UiSelector().resourceId(launcherPackage + ":id/emailConfirmEditText"));
+        emailValidateText.setText("test@test.com");
+        UiObject emailValidateConfirmBtn = device.findObject(new UiSelector().text("Confirm"));
+        emailValidateConfirmBtn.click();
+        assertTrue(device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
 
+    @Test
+    public void checkIfUsernameShows() throws UiObjectNotFoundException {
+        UiObject welTextview = device.findObject(new UiSelector().textContains("Welcome"));
+        String actualText = welTextview.getText();
+        assertTrue(actualText.contains("Test"));
+    }
+
+    @Test
+    public void checkIfRoleUpdated() throws UiObjectNotFoundException {
+        UiObject setting = device.findObject(new UiSelector().text("Settings"));
+        setting.click();
+        UiObject switchRoleBtn = device.findObject(new UiSelector().text("Switch Role"));
+        switchRoleBtn.click();
+        UiObject emailValidateText = device.findObject(new UiSelector().resourceId(launcherPackage + ":id/emailConfirmEditText"));
+        emailValidateText.setText("test@test.com");
+        UiObject emailValidateConfirmBtn = device.findObject(new UiSelector().text("Confirm"));
+        emailValidateConfirmBtn.click();
+        UiObject roleLabel = device.findObject(new UiSelector().textContains("Your role is: "));
+        assertTrue("Role not changed to employer", roleLabel.getText().contains("EMPLOYER"));
+
+        setting.click();
+        switchRoleBtn.click();
+        emailValidateText.setText("test@test.com");
+        emailValidateConfirmBtn.click();
+        assertTrue("Role not changed to employee", roleLabel.getText().contains("EMPLOYEE"));
+    }
 }

@@ -3,11 +3,9 @@ package com.example.quickcash3130;
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.location.Address;
 import android.location.Geocoder;
-import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -20,16 +18,11 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
-import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.google.android.gms.location.FusedLocationProviderClient;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.Core.User;
 import com.google.android.gms.location.LocationServices;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
 import java.io.IOException;
 import java.util.List;
@@ -38,56 +31,25 @@ import java.util.Locale;
 
 public class DashboardActivity extends AppCompatActivity {
 
-    DatabaseReference userRef;
-    String email;
-
     private TextView roleTextView;
     private TextView welcomeTextView;
     private TextView locationTextView;
     private Button settingsBtn;
+    private Button jobSearchBtn;
+    private Button jobPostBtn;
+    private Button myJobsBtn;
     private FusedLocationProviderClient fusedLocationClient;
 
     final String TAG = "DASHBOARD";
-    private ActivityResultLauncher<Intent> launcher;
     private ActivityResultLauncher<String[]> locationPermissionLauncher;
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-
-        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-        String role = prefs.getString("role", "");
-
-        saveRoleInformation(role);
-
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_dashboard);
-        roleTextView = findViewById(R.id.roleTextView);
-        welcomeTextView = findViewById(R.id.welcomeTextView);
-        locationTextView = findViewById(R.id.locationTextView);
-        settingsBtn = findViewById(R.id.settingsBtn);
-
-        Button myJobsBtn = findViewById(R.id.myJobs);
-        myJobsBtn.setVisibility(View.GONE);
+        getViewElements();
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
-
-        launcher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == RESULT_OK) {
-                        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-                        String role = prefs.getString("role", "");
-                        updateInterface(role);
-                        Toast.makeText(this, "role-switch successful!", Toast.LENGTH_SHORT).show();
-                    }
-                }
-        );
 
         locationPermissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestMultiplePermissions(),
@@ -105,108 +67,49 @@ public class DashboardActivity extends AppCompatActivity {
                 }
         );
 
-        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-        String role = prefs.getString("role", "");
-        updateInterface(role);
-
-        loadUserRole();
         initSettingsBtn();
+        initJobSearchBtn();
+        initJobPostBtn();
+        initMyJobsBtn();
     }
 
-    public void updateInterface(String Selected){
-        saveRoleInformation(Selected);
-        TextView welcomeTextView = findViewById(R.id.welcomeTextView);
-        String message;
-        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-        String name = prefs.getString("name", "");
-        message = " Welcome "+ name + " !";
-        if(Selected.equals(Role.EMPLOYEE.toString())){
-            Button post_button = findViewById(R.id.Post);
-            Button find_button = findViewById(R.id.Find);
-            find_button.setVisibility(View.VISIBLE);
-            post_button.setVisibility(View.GONE);
-            welcomeTextView.setText(message);
+    @Override
+    protected void onResume() {
+        super.onResume();
 
-            // Show location for employees and request location permission
-            locationTextView.setVisibility(View.VISIBLE);
-            requestLocationPermission();
-
-            find_button.setOnClickListener(v -> {
-                Intent intent = new Intent(DashboardActivity.this, FindJobsActivity.class);
-                startActivity(intent);
-            });
-
-        } else if (Selected.equals(Role.EMPLOYER.toString())) {
-            Button find_button = findViewById(R.id.Find);
-            Button post_button = findViewById(R.id.Post);
-            find_button.setVisibility(View.GONE);
-            post_button.setVisibility(View.VISIBLE);
-            welcomeTextView.setText(message);
-
-            Button myJobsBtn = findViewById(R.id.myJobs);
-            myJobsBtn.setVisibility(View.VISIBLE);
-
-            // Hide location for employers
-            locationTextView.setVisibility(View.GONE);
-
-            post_button.setOnClickListener(v -> {
-                Intent intent = new Intent(DashboardActivity.this, PostJobActivity.class);
-                startActivity(intent);
-            });
-
-            myJobsBtn.setOnClickListener(v -> {
-                Intent intent = new Intent(DashboardActivity.this, EmployerPostings.class);
-                startActivity(intent);
-            });
-        }
-    }
-    public void saveRoleInformation(String role_name){
-
-        if (role_name == null || role_name.isEmpty()) {
-            Log.e(TAG, "Failed to set role information! Role isn't set!");
+        // if the user is not logged in, do not allow them on this page, redirect to login page
+        if (!FirebaseManager.getInstance().isLoggedIn()) {
+            Toast.makeText(DashboardActivity.this, "Not logged in, redirecting", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
+            startActivity(intent);
             return;
         }
 
+        loadUserInfo(); // reload the user info every time the page is returned to
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
         roleTextView = findViewById(R.id.roleTextView);
-        roleTextView.setText(String.format("Your role is: %s", role_name));
-
-        DatabaseReference roleRef;
-        FirebaseDatabase database = FirebaseDatabase.getInstance();
-
-        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-        String uid = prefs.getString("uid", null);
-
-        assert uid != null;
-
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putString("role", role_name);
-
-        roleRef = database.getReference("users").child(uid).child("roles").child("0");
-        roleRef.setValue(role_name);
+        welcomeTextView = findViewById(R.id.welcomeTextView);
+        locationTextView = findViewById(R.id.locationTextView);
+        settingsBtn = findViewById(R.id.settingsBtn);
+        jobSearchBtn = findViewById(R.id.findJobBtn);
+        jobPostBtn = findViewById(R.id.postJobBtn);
+        myJobsBtn = findViewById(R.id.myJobs);
     }
 
-
-    private void loadUserRole() {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) {
-            Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-
-        String userId = user.getUid();
-        DatabaseReference userRef = FirebaseDatabase.getInstance()
-                .getReference("users")
-                .child(userId);
-
-        userRef.addListenerForSingleValueEvent(new ValueEventListener() {
+    /**
+     * method loads the user role and username from the database to the screen
+     */
+    private void loadUserInfo() {
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void onDataChange(DataSnapshot snapshot) {
-                if (!snapshot.exists()) {
-                    return;
-                }
-                String username = snapshot.child("username").getValue(String.class);
-                String role = snapshot.child("roles").child("0").getValue(String.class);
+            public void resolve(User user) {
+                String username = user.getUsername();
+                String role = user.getRole().toString();
 
                 welcomeTextView = findViewById(R.id.welcomeTextView);
                 welcomeTextView.setText("Welcome, " + username + "!");
@@ -214,35 +117,78 @@ public class DashboardActivity extends AppCompatActivity {
                 roleTextView = findViewById(R.id.roleTextView);
                 roleTextView.setText("Your role is: " + role);
 
-                SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-                SharedPreferences.Editor editor = prefs.edit();
-                editor.putString("role", role);
-
-                // Optional: Dynamically show content
                 if (role.equals("EMPLOYER")) {
                     // show employer-specific UI
+                    jobSearchBtn.setVisibility(View.GONE);
+                    jobPostBtn.setVisibility(View.VISIBLE);
+                    myJobsBtn.setVisibility(View.VISIBLE);
                 } else if (role.equals("EMPLOYEE")) {
                     // show employee-specific UI
+                    jobSearchBtn.setVisibility(View.VISIBLE);
+                    jobPostBtn.setVisibility(View.GONE);
+                    myJobsBtn.setVisibility(View.GONE);
                 }
-
             }
 
             @Override
-            public void onCancelled(DatabaseError error) {
-                Toast.makeText(DashboardActivity.this, "Failed to load user role", Toast.LENGTH_SHORT).show();
+            public void reject(Exception e) {
+                Toast.makeText(DashboardActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                finish();
             }
         });
+
+        requestLocationPermission();
     }
 
+    /**
+     * method initializes the settings button to redirect to the settings page on click
+     */
     private void initSettingsBtn() {
-        findViewById(R.id.settingsBtn).setOnClickListener(new View.OnClickListener() {
+        settingsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(DashboardActivity.this, SettingsActivity.class);
-                launcher.launch(intent);
+                startActivity(intent);
             }
         });
     }
+
+    /**
+     * method initializes the job search button to redirect to job search page on click
+     */
+    private void initJobSearchBtn() {
+        jobSearchBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(DashboardActivity.this, FindJobsActivity.class);
+                startActivity(intent);
+            }
+        });
+    }
+
+    /**
+     * method initializes the job search button to redirect to job search page on click
+     */
+    private void initJobPostBtn() {
+        jobPostBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(DashboardActivity.this, PostJobActivity.class);
+                startActivity(intent);
+            }
+        });
+    }
+
+    /**
+     * method initializes the my jobs button to redirect to the employer postings page on click
+     */
+    private void initMyJobsBtn() {
+        myJobsBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, EmployerPostings.class);
+            startActivity(intent);
+        });
+    }
+
 
     private void requestLocationPermission() {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
@@ -267,13 +213,6 @@ public class DashboardActivity extends AppCompatActivity {
                     if (location != null) {
                         double latitude = location.getLatitude();
                         double longitude = location.getLongitude();
-
-                        // Save location to SharedPreferences for use in FindJobsActivity
-                        SharedPreferences prefs = getApplicationContext().getSharedPreferences("user", Context.MODE_PRIVATE);
-                        SharedPreferences.Editor editor = prefs.edit();
-                        editor.putFloat("user_latitude", (float) latitude);
-                        editor.putFloat("user_longitude", (float) longitude);
-                        editor.apply();
 
                         // Convert coordinates to readable address
                         String locationText = getReadableLocation(latitude, longitude);

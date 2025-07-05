@@ -1,8 +1,5 @@
 package com.example.quickcash3130;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -10,25 +7,24 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Role; // Your Role enum
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.SetUserRoleManager;
+import com.example.quickcash3130.controller.UserManager;
 
 public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
 
     private static final String TAG = "ConfirmEmailRoleSwitch";
     private EditText emailConfirmEditText;
     private TextView instructionTextView;
-    private Button confirmSwitchButton, cancelSwitchButton;
-
-    private String currentRoleString;
-    private String targetRoleString;
-    private FirebaseUser firebaseUser;
+    private Button confirmSwitchButton;
+    private Button cancelSwitchButton;
+    private User currentUser;
+    private Role currentRole;
+    private Role targetRole;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,43 +35,40 @@ public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
         emailConfirmEditText = findViewById(R.id.emailConfirmEditText);
         confirmSwitchButton = findViewById(R.id.confirmSwitchButton);
         cancelSwitchButton = findViewById(R.id.cancelSwitchButton);
+    }
 
-        firebaseUser = FirebaseAuth.getInstance().getCurrentUser();
+    @Override
+    protected void onResume() {
+        super.onResume();
 
-        if (firebaseUser == null) {
-            Toast.makeText(this, "User not authenticated.", Toast.LENGTH_LONG).show();
-            finish();
-            return;
-        }
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(User user) {
+                // Get the current role passed from SettingsActivity
+                currentUser = user;
+                currentRole = user.getRole();
+                if (currentRole == Role.EMPLOYEE) {
+                    targetRole = Role.EMPLOYER;
+                } else if (currentRole == Role.EMPLOYER) {
+                    targetRole = Role.EMPLOYEE;
+                }
 
-        // Get the current role passed from SettingsActivity
-        currentRoleString = getIntent().getStringExtra("CURRENT_ROLE");
-        if (currentRoleString == null || currentRoleString.isEmpty()) {
-            Toast.makeText(this, "Error: Current role not provided.", Toast.LENGTH_LONG).show();
-            finish();
-            return;
-        }
+                instructionTextView.setText("Enter your email to switch to " + targetRole.toString() + " role.");
 
-        // Determine target role
-        if (currentRoleString.equals(Role.EMPLOYEE.toString())) {
-            targetRoleString = Role.EMPLOYER.toString();
-        } else if (currentRoleString.equals(Role.EMPLOYER.toString())) {
-            targetRoleString = Role.EMPLOYEE.toString();
-        } else {
-            Toast.makeText(this, "Error: Invalid current role.", Toast.LENGTH_LONG).show();
-            finish();
-            return;
-        }
+                confirmSwitchButton.setOnClickListener(v -> attemptRoleSwitch());
+                cancelSwitchButton.setOnClickListener(v -> finish());
+            }
 
-        instructionTextView.setText("Enter your email to switch to " + targetRoleString + " role.");
-
-        confirmSwitchButton.setOnClickListener(v -> attemptRoleSwitch());
-        cancelSwitchButton.setOnClickListener(v -> finish());
+            @Override
+            public void reject(Exception e) {
+                Toast.makeText(ConfirmEmailRoleSwitchActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void attemptRoleSwitch() {
         String enteredEmail = emailConfirmEditText.getText().toString().trim();
-        String actualUserEmail = firebaseUser.getEmail();
+        String actualUserEmail = currentUser.getEmail();
 
         if (enteredEmail.isEmpty()) {
             Toast.makeText(this, "Please enter your email.", Toast.LENGTH_SHORT).show();
@@ -83,42 +76,33 @@ public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
         }
 
         if (actualUserEmail == null) {
-            Toast.makeText(this, "Could not retrieve your email. Try again.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Could not retrieve your email. Try again.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (enteredEmail.toLowerCase().equals(actualUserEmail.toLowerCase())) {
+        if (enteredEmail.trim().toLowerCase().equals(actualUserEmail.trim().toLowerCase())) {
             // Email matches, proceed with role switch
-            updateRoleInFirebaseAndPrefs(targetRoleString);
+            updateRole(targetRole);
         } else {
             // Email does not match
-            Toast.makeText(this, "Invalid email. Role switch cancelled.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Invalid email. Role switch cancelled.", Toast.LENGTH_SHORT).show();
         }
     }
 
-    private void updateRoleInFirebaseAndPrefs(String newRole) {
-        String uid = firebaseUser.getUid();
-        DatabaseReference roleRef = FirebaseDatabase.getInstance()
-                .getReference("users")
-                .child(uid)
-                .child("roles")
-                .child("0"); // Assuming role is stored at index 0
+    private void updateRole(Role role) {
+        FirebaseManager.getInstance().setUserRole(role, new SetUserRoleManager.Callback() {
+            @Override
+            public void resolve() {
+                Toast.makeText(ConfirmEmailRoleSwitchActivity.this, "Role switched to " + role.toString() + " successfully!", Toast.LENGTH_SHORT).show();
+                setResult(RESULT_OK); // Signal success to DashboardActivity
+                finish();
+            }
 
-        roleRef.setValue(newRole)
-                .addOnSuccessListener(aVoid -> {
-                    // Update SharedPreferences
-                    SharedPreferences prefs = getSharedPreferences("user", Context.MODE_PRIVATE);
-                    SharedPreferences.Editor editor = prefs.edit();
-                    editor.putString("role", newRole);
-                    editor.apply();
-
-                    Toast.makeText(this, "Role switched to " + newRole + " successfully!", Toast.LENGTH_SHORT).show();
-                    setResult(RESULT_OK); // Signal success to DashboardActivity
-                    finish();
-                })
-                .addOnFailureListener(e -> {
-                    Log.e(TAG, "Failed to update role in Firebase: " + e.getMessage());
-                    Toast.makeText(this, "Failed to switch role: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                });
+            @Override
+            public void reject(Exception e) {
+                Log.e(TAG, "Failed to update role in Firebase: " + e.getMessage());
+                Toast.makeText(ConfirmEmailRoleSwitchActivity.this, "Failed to switch role: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

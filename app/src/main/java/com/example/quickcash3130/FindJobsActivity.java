@@ -1,22 +1,20 @@
 package com.example.quickcash3130;
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.Adapter.JobAdapter;
+import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Models.JobData;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.FindJobsManager;
+import com.example.quickcash3130.controller.UserManager;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -29,8 +27,8 @@ public class FindJobsActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private JobAdapter adapter;
     private List<JobData> jobList;
-    private double userLatitude;
-    private double userLongitude;
+    private double userLatitude = 0.0; // TODO - get location
+    private double userLongitude = 0.0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,30 +40,47 @@ public class FindJobsActivity extends AppCompatActivity {
 
         jobList = new ArrayList<>();
 
-        // Get user location from SharedPreferences
-        SharedPreferences prefs = getSharedPreferences("user", Context.MODE_PRIVATE);
-        userLatitude = prefs.getFloat("user_latitude", 0.0f);
-        userLongitude = prefs.getFloat("user_longitude", 0.0f);
-
         adapter = new JobAdapter(jobList, this, userLatitude, userLongitude);
         recyclerView.setAdapter(adapter);
 
-        loadJobsFromFirebase();
+        loadJobs();
     }
 
-    private void loadJobsFromFirebase() {
-        DatabaseReference jobsRef = FirebaseDatabase.getInstance().getReference("jobs");
+    @Override
+    protected void onResume() {
+        super.onResume();
 
-        jobsRef.addListenerForSingleValueEvent(new ValueEventListener() {
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                jobList.clear();
-                for (DataSnapshot jobSnap : snapshot.getChildren()) {
-                    JobData job = jobSnap.getValue(JobData.class);
-                    if (job != null) {
-                        jobList.add(job);
-                    }
+            public void resolve(User user) {
+                if (user.getRole() == Role.EMPLOYER) {
+                    Toast.makeText(FindJobsActivity.this, "Employers cannot search for jobs", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(FindJobsActivity.this, DashboardActivity.class);
+                    startActivity(intent);
                 }
+            }
+
+            @Override
+            public void reject(Exception e) {
+                if (FirebaseManager.getInstance().isLoggedIn()) {
+                    Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(FindJobsActivity.this, DashboardActivity.class);
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(FindJobsActivity.this, "Not logged in", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(FindJobsActivity.this, MainActivity.class);
+                    startActivity(intent);
+                }
+            }
+        });
+    }
+
+    private void loadJobs() {
+        FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
+            @Override
+            public void resolve(List<JobData> jobs) {
+                jobList.clear();
+                jobList.addAll(jobs);
 
                 // Sort jobs by distance if user location is available
                 if (userLatitude != 0.0 && userLongitude != 0.0) {
@@ -83,8 +98,8 @@ public class FindJobsActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(FindJobsActivity.this, "Error loading jobs", Toast.LENGTH_SHORT).show();
+            public void reject(Exception e) {
+                Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }
