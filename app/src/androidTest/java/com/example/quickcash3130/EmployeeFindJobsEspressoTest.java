@@ -12,7 +12,6 @@ import static org.mockito.ArgumentMatchers.any;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.contrib.RecyclerViewActions;
-//import androidx.test.espresso.contrib.RecyclerViewActions;
 
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;

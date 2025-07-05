@@ -35,7 +35,6 @@ import org.mockito.Mockito;
 import java.util.ArrayList;
 import java.util.List;
 
-import kotlinx.coroutines.Job;
 
 public class EmployeeFindJobsUITest {
     private static final int LAUNCH_TIMEOUT = 5000;
@@ -152,6 +151,9 @@ public class EmployeeFindJobsUITest {
         UiObject2 postJobBtn = device.wait(Until.findObject(By.text("Find a job")), LAUNCH_TIMEOUT);
         postJobBtn.click();
 
+        UiObject2 searchBtn = device.wait(Until.findObject(By.text("Search")), LAUNCH_TIMEOUT);
+        searchBtn.click();
+
         UiObject2 recyclerCards = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
         UiObject2 firstCard = recyclerCards.getChildren().get(0);
 
@@ -177,8 +179,11 @@ public class EmployeeFindJobsUITest {
      */
     @Test
     public void testViewButtonWorks() {
-        UiObject2 postJobBtn = device.wait(Until.findObject(By.text("Find a job")), LAUNCH_TIMEOUT);
-        postJobBtn.click();
+        UiObject2 findJobBtn = device.wait(Until.findObject(By.text("Find a job")), LAUNCH_TIMEOUT);
+        findJobBtn.click();
+
+        UiObject2 searchBtn = device.wait(Until.findObject(By.text("Search")), LAUNCH_TIMEOUT);
+        searchBtn.click();
 
         UiObject2 recyclerCards = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
         UiObject2 firstCard = recyclerCards.getChildren().get(0);
