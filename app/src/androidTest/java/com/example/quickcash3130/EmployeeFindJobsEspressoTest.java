@@ -1,13 +1,18 @@
 package com.example.quickcash3130;
 
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.mockito.ArgumentMatchers.any;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
+import androidx.test.espresso.contrib.RecyclerViewActions;
+//import androidx.test.espresso.contrib.RecyclerViewActions;
 
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
@@ -52,7 +57,7 @@ public class EmployeeFindJobsEspressoTest {
         jobs.add(new JobData(
                 "2",
                 "2",
-                "Job 1",
+                "Job 2",
                 "lorem",
                 "Pet Walker",
                 "duration"
@@ -60,7 +65,7 @@ public class EmployeeFindJobsEspressoTest {
         jobs.add(new JobData(
                 "3",
                 "3",
-                "Job 1",
+                "Job 3",
                 "lorem",
                 "Grocery Shopper",
                 "duration"
@@ -68,7 +73,7 @@ public class EmployeeFindJobsEspressoTest {
         jobs.add(new JobData(
                 "4",
                 "4",
-                "Job 1",
+                "Job 4",
                 "lorem",
                 "Babysitter",
                 "duration"
@@ -76,7 +81,7 @@ public class EmployeeFindJobsEspressoTest {
         jobs.add(new JobData(
                 "5",
                 "5",
-                "Job 1",
+                "Job 5",
                 "lorem",
                 "Pet Walker",
                 "duration"
@@ -84,7 +89,7 @@ public class EmployeeFindJobsEspressoTest {
         jobs.add(new JobData(
                 "6",
                 "6",
-                "Job 1",
+                "Job 6",
                 "lorem",
                 "Grocery Shopper",
                 "duration"
@@ -116,17 +121,36 @@ public class EmployeeFindJobsEspressoTest {
         FirebaseManager.resetInstance();
     }
 
+    /**
+     * test checks that no jobs are shown before the search button is clicked
+     */
     @Test
-    public void employeeSearchNoFiltersTest() {
+    public void employeeFindJobsNoSearchTest() {
+        Espresso.closeSoftKeyboard();
+
+        for (int i = 1; i <= 6; i++) {
+            Espresso.onView(withText(String.format("Job %d", i)))
+                .check(doesNotExist());
+        }
+    }
+
+    /**
+     * test checks that all jobs are shown if the search button is clicked without filters
+     */
+    @Test
+    public void employeeFindJobsNoFiltersTest() {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withText("Search"))
                 .perform(click());
 
-        Espresso.onView(withText("Job 1")).check(matches(isDisplayed()));
-        Espresso.onView(withText("Job 2")).check(matches(isDisplayed()));
-        Espresso.onView(withText("Job 3")).check(matches(isDisplayed()));
-        Espresso.onView(withText("Job 4")).check(matches(isDisplayed()));
-        Espresso.onView(withText("Job 5")).check(matches(isDisplayed()));
-        Espresso.onView(withText("Job 6")).check(matches(isDisplayed()));
+        for (int i = 1; i <= 6; i++) {
+            Espresso.onView(withId(R.id.jobRecyclerView))
+                .perform(RecyclerViewActions.scrollTo(
+                    hasDescendant(withText(String.format("Job %d", i)))
+                ));
+
+            Espresso.onView(withText(String.format("Job %d", i)))
+                .check(matches(isDisplayed()));
+        }
     }
 }

@@ -64,7 +64,7 @@ public class EmployeeFindJobsUITest {
         jobs.add(new JobData(
             "2",
             "2",
-            "Job 1",
+            "Job 2",
             "lorem",
             "Pet Walker",
             "duration"
@@ -72,7 +72,7 @@ public class EmployeeFindJobsUITest {
         jobs.add(new JobData(
             "3",
             "3",
-            "Job 1",
+            "Job 3",
             "lorem",
             "Grocery Shopper",
             "duration"
@@ -80,7 +80,7 @@ public class EmployeeFindJobsUITest {
         jobs.add(new JobData(
             "4",
             "4",
-            "Job 1",
+            "Job 4",
             "lorem",
             "Babysitter",
             "duration"
@@ -88,7 +88,7 @@ public class EmployeeFindJobsUITest {
         jobs.add(new JobData(
             "5",
             "5",
-            "Job 1",
+            "Job 5",
             "lorem",
             "Pet Walker",
             "duration"
@@ -96,7 +96,7 @@ public class EmployeeFindJobsUITest {
         jobs.add(new JobData(
             "6",
             "6",
-            "Job 1",
+            "Job 6",
             "lorem",
             "Grocery Shopper",
             "duration"
