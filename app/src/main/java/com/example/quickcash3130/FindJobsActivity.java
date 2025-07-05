@@ -3,6 +3,7 @@ import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -25,6 +26,7 @@ import java.util.List;
 
 public class FindJobsActivity extends AppCompatActivity {
 
+    private EditText findJobsCategoryText;
     private Button findJobsSubmitBtn;
     private RecyclerView recyclerView;
     private JobAdapter adapter;
@@ -74,7 +76,9 @@ public class FindJobsActivity extends AppCompatActivity {
      * method initializes the local fields to the respective views on the activity
      */
     private void getViewElements() {
+        findJobsCategoryText = findViewById(R.id.findJobsCategoryText);
         findJobsSubmitBtn = findViewById(R.id.findJobsSubmitBtn);
+
         recyclerView = findViewById(R.id.jobRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
@@ -89,19 +93,29 @@ public class FindJobsActivity extends AppCompatActivity {
      */
     private void initFindJobsSubmitBtn() {
         findJobsSubmitBtn.setOnClickListener(v -> {
-            loadJobs();
+            String category = findJobsCategoryText.getText().toString();
+            if (category.isBlank()) { category = null; }
+            loadJobs(category);
         });
     }
 
     /**
      * method loads jobs from the Firebase
+     * @param category the category filter for the jobs, or null for no filtering
      */
-    private void loadJobs() {
+    private void loadJobs(String category) {
         FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
             public void resolve(List<JobData> jobs) {
                 jobList.clear();
-                jobList.addAll(jobs);
+                for (JobData job : jobs) {
+                    // if a category filter is given and this job does not match, do not show
+                    if (category != null && !job.category.equalsIgnoreCase(category)) {
+                        continue;
+                    }
+
+                    jobList.add(job);
+                }
 
                 // Sort jobs by distance if user location is available
                 if (userLatitude != 0.0 && userLongitude != 0.0) {
