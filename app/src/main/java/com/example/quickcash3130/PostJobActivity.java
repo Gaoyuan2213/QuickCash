@@ -25,13 +25,8 @@ import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.PostJobManager;
 import com.example.quickcash3130.controller.UserManager;
-import com.example.quickcash3130.Models.JobData;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 
 import java.io.IOException;
 import java.util.List;
