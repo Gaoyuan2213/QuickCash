@@ -37,7 +37,7 @@ public class EmployerPostings extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerViewJobs);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        jobAdapter = new JobAdapter(jobList, this);
+        jobAdapter = new JobAdapter(jobList, this, "EMPLOYER");
         recyclerView.setAdapter(jobAdapter);
 
         currentUser = FirebaseAuth.getInstance().getCurrentUser();

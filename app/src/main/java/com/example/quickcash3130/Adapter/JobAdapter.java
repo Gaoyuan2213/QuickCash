@@ -13,6 +13,7 @@ import android.widget.Toast; // Import Toast for error handling
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quickcash3130.EmployerJobDetailsActivity;
 import com.example.quickcash3130.JobDetailsActivity;
 import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.R;
@@ -26,19 +27,22 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     private static final String ADAPTER_TAG = "JobAdapter"; // For logging
     private final double userLatitude;
     private final double userLongitude;
+    private final String userRole;
 
-    public JobAdapter(List<JobData> jobList, Context context) {
+    public JobAdapter(List<JobData> jobList, Context context, String userRole) {
         this.jobList = jobList;
         this.context = context;
         this.userLatitude = 0.0;
         this.userLongitude = 0.0;
+        this.userRole = userRole;
     }
 
-    public JobAdapter(List<JobData> jobList, Context context, double userLatitude, double userLongitude) {
+    public JobAdapter(List<JobData> jobList, Context context, double userLatitude, double userLongitude, String userRole) {
         this.jobList = jobList;
         this.context = context;
         this.userLatitude = userLatitude;
         this.userLongitude = userLongitude;
+        this.userRole = userRole;
     }
 
     @NonNull
@@ -75,19 +79,28 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         holder.itemView.setOnClickListener(v -> {
 
 
-            Intent intent = new Intent(context, JobDetailsActivity.class);
+            Intent intent;
 
             // ***** ADD THIS LINE *****
-            if (job.jobId != null && !job.jobId.isEmpty()) {
-                intent.putExtra("job_id", job.jobId);
-                Log.d(ADAPTER_TAG, "Passing job_id: " + job.jobId + " for title: " + job.title);
-            } else {
+            if (job.jobId == null || job.jobId.isEmpty()) {
+                Log.e(ADAPTER_TAG, "job_id is null");
+                Toast.makeText(context, "job id is null", Toast.LENGTH_LONG).show();
+                return;
+            }
+            else if ("EMPLOYER".equalsIgnoreCase(userRole)) {
+                intent = new Intent(context, EmployerJobDetailsActivity.class);
+            }
+            else if ("EMPLOYEE".equalsIgnoreCase(userRole)) {
+                intent = new Intent(context, JobDetailsActivity.class);
+            }
+            else {
                 Log.e(ADAPTER_TAG, "job_id is null or empty for job titled: " + job.title);
                 Toast.makeText(context, "Cannot open details: Job ID missing for this item.", Toast.LENGTH_LONG).show();
                 return;
             }
             // ************************
 
+            intent.putExtra("job_id", job.jobId);
             intent.putExtra("job_title", job.title);
             intent.putExtra("job_desc", job.description);
             intent.putExtra("job_category", job.category);
