@@ -7,6 +7,7 @@ import android.location.Location;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast; // Import Toast for error handling
 
@@ -16,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash3130.JobDetailsActivity;
 import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.R;
+import com.example.quickcash3130.ViewOnMapsActivity;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.google.android.gms.maps.model.LatLng;
 
@@ -76,13 +78,13 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             double distance = LocationConverterManager.calculateDistance(userLatLng, jobLatLng);
             holder.distance.setText(String.format("Distance: %.1f km", distance));
             holder.distance.setVisibility(View.VISIBLE);
+            holder.viewOnMap.setVisibility(View.VISIBLE);
         } else {
             holder.distance.setVisibility(View.GONE);
+            holder.viewOnMap.setVisibility(View.GONE);
         }
 
         holder.itemView.setOnClickListener(v -> {
-
-
             Intent intent = new Intent(context, JobDetailsActivity.class);
 
             // ***** ADD THIS LINE *****
@@ -106,6 +108,14 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
             context.startActivity(intent);
         });
+
+        holder.viewOnMap.setOnClickListener(v -> {
+            Intent intent = new Intent(context, ViewOnMapsActivity.class);
+            intent.putExtra("latitude", job.latitude);
+            intent.putExtra("longitude", job.longitude);
+            intent.putExtra("locationName", job.locationName);
+            context.startActivity(intent);
+        });
     }
 
     @Override
@@ -118,6 +128,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         TextView category;
         TextView duration;
         TextView distance;
+        Button viewOnMap;
 
         public JobViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -125,6 +136,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             category = itemView.findViewById(R.id.jobCategory);
             duration = itemView.findViewById(R.id.jobDuration);
             distance = itemView.findViewById(R.id.jobDistance);
+            viewOnMap = itemView.findViewById(R.id.jobViewOnMapBtn);
         }
     }
 }

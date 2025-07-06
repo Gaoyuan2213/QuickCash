@@ -1,24 +1,15 @@
 package com.example.quickcash3130;
 
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 import android.widget.LinearLayout;
 
 import androidx.test.core.app.ApplicationProvider;
-import androidx.test.espresso.Espresso;
-import androidx.test.espresso.contrib.RecyclerViewActions;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
@@ -240,7 +231,7 @@ public class EmployeeFindJobsUITest {
         UiObject job1ViewOnMap = job1Posting.getChild(new UiSelector().text("View on Map"));
         job1ViewOnMap.clickAndWaitForNewWindow();
 
-        UiObject mapMarker = device.findObject(new UiSelector().description("Bedford"));
+        UiObject mapMarker = device.findObject(new UiSelector().descriptionContains("Bedford"));
         mapMarker.click();
         assertNotNull("Map marker was not found", mapMarker);
     }
