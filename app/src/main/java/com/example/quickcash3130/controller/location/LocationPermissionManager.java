@@ -77,9 +77,9 @@ public class LocationPermissionManager {
     }
 
     /**
-     * method resets the instance to a valid instance
+     * method drops the instance to be null, for cleanup
      */
-    public static void resetInstance() {
+    public static void dropInstance() {
         instance = null;
     }
 

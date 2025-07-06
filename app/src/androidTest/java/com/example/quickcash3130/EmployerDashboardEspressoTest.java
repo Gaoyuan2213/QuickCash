@@ -26,6 +26,7 @@ import org.mockito.Mockito;
 public class EmployerDashboardEspressoTest {
 
     private FirebaseManager mockFirebaseManager;
+    private LocationPermissionManager mockLocationPermissionManager;
 
     @Before
     public void setup() {
@@ -43,13 +44,22 @@ public class EmployerDashboardEspressoTest {
         }).when(mockFirebaseManager).getUser(any());
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
 
+        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
+        Mockito.doAnswer(invocation -> {
+            LocationPermissionManager.Listener listener = invocation.getArgument(0);
+            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            return null;
+        }).when(mockLocationPermissionManager).getLocation(any());
+        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
+
         ActivityScenario<DashboardActivity> scenario = ActivityScenario.launch(DashboardActivity.class);
         scenario.onActivity(activity -> { });
     }
 
     @After
     public void tearDown() {
-        FirebaseManager.resetInstance();
+        FirebaseManager.dropInstance();
+        LocationPermissionManager.dropInstance();
     }
 
     @Test
