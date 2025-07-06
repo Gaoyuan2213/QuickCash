@@ -25,7 +25,7 @@ public class FirebaseManager {
      */
     public static FirebaseManager getInstance() {
         if (instance == null) {
-            resetInstance();
+            instance = new FirebaseManager();
         }
         return instance;
     }
@@ -43,7 +43,7 @@ public class FirebaseManager {
      * method resets the instance to a valid instance
      */
     public static void resetInstance() {
-        instance = new FirebaseManager();
+        instance = null;
     }
 
 
