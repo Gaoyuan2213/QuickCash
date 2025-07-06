@@ -1,7 +1,6 @@
 package com.example.quickcash3130;
 
 import android.content.Intent;
-import android.location.Location;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -18,9 +17,10 @@ import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.controller.location.LocationConverterManager;
+import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -28,12 +28,14 @@ import java.util.List;
 public class FindJobsActivity extends AppCompatActivity {
 
     private EditText findJobsCategoryText;
+    private EditText findJobsLocationText;
     private Button findJobsSubmitBtn;
     private RecyclerView recyclerView;
     private JobAdapter adapter;
     private List<JobData> jobList;
     private double userLatitude = 0.0; // TODO - get location
     private double userLongitude = 0.0;
+    private static final double LOCATION_FILTER_MAX_DISTANCE = 20; // max distance is 10 km away
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,6 +80,7 @@ public class FindJobsActivity extends AppCompatActivity {
      */
     private void getViewElements() {
         findJobsCategoryText = findViewById(R.id.findJobsCategoryText);
+        findJobsLocationText = findViewById(R.id.findJobsLocationText);
         findJobsSubmitBtn = findViewById(R.id.findJobsSubmitBtn);
 
         recyclerView = findViewById(R.id.jobRecyclerView);
@@ -94,41 +97,68 @@ public class FindJobsActivity extends AppCompatActivity {
      */
     private void initFindJobsSubmitBtn() {
         findJobsSubmitBtn.setOnClickListener(v -> {
-            String category = findJobsCategoryText.getText().toString();
+            String category = findJobsCategoryText.getText().toString().trim();
             if (category.isBlank()) { category = null; }
-            loadJobs(category);
+
+            String location = findJobsLocationText.getText().toString().trim();
+            if (location.isBlank()) { location = null; }
+
+            loadJobs(category, location);
         });
     }
 
     /**
      * method loads jobs from the Firebase
      * @param category the category filter for the jobs, or null for no filtering
+     * @param locationName the nearby location filter for the jobs, or null for no filtering
      */
-    private void loadJobs(String category) {
+    private void loadJobs(String category, String locationName) {
+        LatLng fetchedLocation = null;
+        if (locationName != null) {
+            fetchedLocation = LocationConverterManager.getLocationLatLngFromName(this, locationName);
+            if (fetchedLocation == null) {
+                Toast.makeText(
+                        FindJobsActivity.this,
+                        String.format("Could not find location '%s'", locationName),
+                        Toast.LENGTH_SHORT
+                ).show();
+                return;
+            }
+        }
+        LatLng location = fetchedLocation;
+
         FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
             public void resolve(List<JobData> jobs) {
                 jobList.clear();
                 for (JobData job : jobs) {
-                    // if a category filter is given and this job does not match, do not show
-                    if (category != null && !job.category.equalsIgnoreCase(category)) {
-                        continue;
-                    }
+                    LatLng jobLatLng = job.latitude == 0.0 && job.longitude == 0.0
+                        ? null
+                        : new LatLng(job.latitude, job.longitude);
 
-                    jobList.add(job);
+                    // if a category filter is given and this job does not match, do not show
+                    boolean isCategoryOkay = category == null || job.category.equalsIgnoreCase(category);
+
+                    // if a location filter is given and this job is further than the max distance, do not show
+                    boolean isLocationOkay = location == null || (jobLatLng != null &&
+                        LocationConverterManager.calculateDistance(jobLatLng, location) <= LOCATION_FILTER_MAX_DISTANCE);
+
+                    if (isCategoryOkay && isLocationOkay) {
+                        jobList.add(job);
+                    }
                 }
 
                 // Sort jobs by distance if user location is available
-                if (userLatitude != 0.0 && userLongitude != 0.0) {
-                    Collections.sort(jobList, new Comparator<JobData>() {
-                        @Override
-                        public int compare(JobData job1, JobData job2) {
-                            float distance1 = calculateDistance(userLatitude, userLongitude, job1.latitude, job1.longitude);
-                            float distance2 = calculateDistance(userLatitude, userLongitude, job2.latitude, job2.longitude);
-                            return Float.compare(distance1, distance2);
-                        }
-                    });
-                }
+//                if (userLatitude != 0.0 && userLongitude != 0.0) {
+//                    Collections.sort(jobList, new Comparator<JobData>() {
+//                        @Override
+//                        public int compare(JobData job1, JobData job2) {
+//                            float distance1 = calculateDistance(userLatitude, userLongitude, job1.latitude, job1.longitude);
+//                            float distance2 = calculateDistance(userLatitude, userLongitude, job2.latitude, job2.longitude);
+//                            return Float.compare(distance1, distance2);
+//                        }
+//                    });
+//                }
 
                 adapter.notifyDataSetChanged();
             }
@@ -138,17 +168,5 @@ public class FindJobsActivity extends AppCompatActivity {
                 Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
-    }
-
-    private float calculateDistance(double lat1, double lon1, double lat2, double lon2) {
-        Location location1 = new Location("");
-        location1.setLatitude(lat1);
-        location1.setLongitude(lon1);
-
-        Location location2 = new Location("");
-        location2.setLatitude(lat2);
-        location2.setLongitude(lon2);
-
-        return location1.distanceTo(location2) / 1000; // Convert to kilometers
     }
 }

@@ -210,7 +210,7 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.closeSoftKeyboard();
 
         Espresso.onView(withId(R.id.findJobsLocationText))
-                .perform(typeText("Halifax"));
+                .perform(typeText("Dalhousie University"));
 
         Espresso.onView(withText("Search"))
                 .perform(click());

@@ -116,7 +116,7 @@ public class LocationPermissionManager {
     private void updateListeners(Context context, Location location) {
         double latitude = location.getLatitude();
         double longitude = location.getLongitude();
-        String locationName = getReadableLocation(context, latitude, longitude);
+        String locationName = LocationConverterManager.getLocationNameFromLatLng(context, latitude, longitude);
         LocationData locationData = new LocationData(latitude, longitude, locationName);
         this.locationData = locationData;
         Log.d(TAG, "new location: " + locationName);
@@ -254,54 +254,4 @@ public class LocationPermissionManager {
             listener.invoke(this.locationData);
         }
     }
-
-
-    /**
-     * methods converts a latitude and longitude into a human-readable location string
-     * @param latitude the latitude of the location
-     * @param longitude the longitude of the location
-     * @return a string representing the location using words
-     */
-    private String getReadableLocation(Context context, double latitude, double longitude) {
-        try {
-            Geocoder geocoder = new Geocoder(context, Locale.getDefault());
-            List<Address> addresses = geocoder.getFromLocation(latitude, longitude, 1);
-
-            if (addresses != null && !addresses.isEmpty()) {
-                Address address = addresses.get(0);
-
-                // Try to get a meaningful location string
-                String locality = address.getLocality(); // City
-                String subLocality = address.getSubLocality(); // Neighborhood
-                String thoroughfare = address.getThoroughfare(); // Street name
-                String adminArea = address.getAdminArea(); // State/Province
-
-                // Build location string with available components
-                if (thoroughfare != null && !thoroughfare.isEmpty()) {
-                    if (locality != null && !locality.isEmpty()) {
-                        return thoroughfare + ", " + locality;
-                    }
-                    return thoroughfare;
-                } else if (subLocality != null && !subLocality.isEmpty()) {
-                    if (locality != null && !locality.isEmpty()) {
-                        return subLocality + ", " + locality;
-                    }
-                    return subLocality;
-                } else if (locality != null && !locality.isEmpty()) {
-                    if (adminArea != null && !adminArea.isEmpty()) {
-                        return locality + ", " + adminArea;
-                    }
-                    return locality;
-                } else if (adminArea != null && !adminArea.isEmpty()) {
-                    return adminArea;
-                }
-            }
-        } catch (IOException e) {
-            Log.d(TAG, "Geocoder error: " + e.getMessage());
-        }
-
-        // Fallback to coordinates if geocoding fails
-        return String.format("Location detected (%.4f, %.4f)", latitude, longitude);
-    }
-
 }
