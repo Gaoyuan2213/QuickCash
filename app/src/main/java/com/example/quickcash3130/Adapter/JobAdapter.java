@@ -3,7 +3,6 @@ package com.example.quickcash3130.Adapter;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log; // Import Log
-import android.location.Location;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -73,7 +72,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         // Show distance if user location is available and job has location
         LatLng jobLatLng = job.getLatLng();
         if (userLatLng != null && jobLatLng != null) {
-            double distance = LocationConverterManager.calculateDistance(userLatLng, jobLatLng);
+            double distance = LocationConverterManager.calculateDistanceKm(userLatLng, jobLatLng);
             holder.distance.setText(String.format("Distance: %.1f km", distance));
             holder.distance.setVisibility(View.VISIBLE);
         } else {

@@ -24,7 +24,6 @@ import com.google.android.gms.maps.model.LatLng;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.function.Consumer;
 
 
 public class FindJobsActivity extends AppCompatActivity {
@@ -153,7 +152,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
                     // if a location filter is given and this job is further than the max distance, do not show
                     boolean isLocationOkay = location == null || (jobLatLng != null &&
-                            LocationConverterManager.calculateDistance(jobLatLng, location) <= LOCATION_FILTER_MAX_DISTANCE);
+                            LocationConverterManager.calculateDistanceKm(jobLatLng, location) <= LOCATION_FILTER_MAX_DISTANCE);
 
                     if (isCategoryOkay && isLocationOkay) {
                         jobList.add(job);
@@ -197,7 +196,7 @@ public class FindJobsActivity extends AppCompatActivity {
                 LatLng jobLatLng = job.getLatLng();
                 double distance = jobLatLng == null
                         ? Double.POSITIVE_INFINITY
-                        : LocationConverterManager.calculateDistance(jobLatLng, latLng);
+                        : LocationConverterManager.calculateDistanceKm(jobLatLng, latLng);
                 jobsDistanceSortKeys.add(new JobDistanceSortKey(job, distance));
             }
 
