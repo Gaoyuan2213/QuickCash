@@ -2,6 +2,7 @@ package com.example.quickcash3130;
 import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,6 +25,7 @@ import java.util.List;
 
 public class FindJobsActivity extends AppCompatActivity {
 
+    private Button findJobsSubmitBtn;
     private RecyclerView recyclerView;
     private JobAdapter adapter;
     private List<JobData> jobList;
@@ -35,15 +37,8 @@ public class FindJobsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_find_jobs);
 
-        recyclerView = findViewById(R.id.jobRecyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
-        jobList = new ArrayList<>();
-
-        adapter = new JobAdapter(jobList, this, userLatitude, userLongitude);
-        recyclerView.setAdapter(adapter);
-
-        loadJobs();
+        getViewElements();
+        initFindJobsSubmitBtn();
     }
 
     @Override
@@ -69,6 +64,32 @@ public class FindJobsActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
+        findJobsSubmitBtn = findViewById(R.id.findJobsSubmitBtn);
+        recyclerView = findViewById(R.id.jobRecyclerView);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        jobList = new ArrayList<>();
+
+        adapter = new JobAdapter(jobList, this, userLatitude, userLongitude);
+        recyclerView.setAdapter(adapter);
+    }
+
+    /**
+     * method initializes the find jobs submit button to conduct the search on click
+     */
+    private void initFindJobsSubmitBtn() {
+        findJobsSubmitBtn.setOnClickListener(v -> {
+            loadJobs();
+        });
+    }
+
+    /**
+     * method loads jobs from the Firebase
+     */
     private void loadJobs() {
         FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
