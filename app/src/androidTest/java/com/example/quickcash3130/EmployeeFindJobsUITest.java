@@ -1,5 +1,10 @@
 package com.example.quickcash3130;
 
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -8,13 +13,18 @@ import static org.mockito.ArgumentMatchers.any;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
+import android.widget.LinearLayout;
 
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.contrib.RecyclerViewActions;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
@@ -56,52 +66,79 @@ public class EmployeeFindJobsUITest {
 
         List<JobData> jobs = new ArrayList<>();
         jobs.add(new JobData(
-            "1",
-            "1",
-            "Job 1",
-            "lorem",
-            "Babysitter",
-            "duration"
+                "1",
+                "1",
+                "Job 1",
+                "I have a 2-year old toddler who needs to be watched from 1pm to 4pm every " +
+                        "Tuesday and Friday. I also have a Pomeranian dog who is very active, so be aware",
+                "Babysitter",
+                "duration",
+                44.721275,
+                -63.707527,
+                "Bedford"
         ));
         jobs.add(new JobData(
-            "2",
-            "2",
-            "Job 2",
-            "lorem",
-            "Pet Walker",
-            "duration"
+                "2",
+                "2",
+                "Job 2",
+                "I have a pet German Shepherd dog who needs to go out on a walk twice a day. " +
+                        "I am able to do most morning walks, but night walks I am sometimes unable to go " +
+                        "and so would love some help. Any time from 4pm to 8pm would get great, a 1km course.",
+                "Pet Walker",
+                "duration",
+                45.344850,
+                -63.299531,
+                "Truro"
         ));
         jobs.add(new JobData(
-            "3",
-            "3",
-            "Job 3",
-            "lorem",
-            "Grocery Shopper",
-            "duration"
+                "3",
+                "3",
+                "Job 3",
+                "I would like someone to do my weekly grocery shopping for me, I live walking distance " +
+                        "from a grocery store and so it would not be too difficult. I will provide a list of what I " +
+                        "need that week. Any time would work as long as you are consistent every week.",
+                "Grocery Shopper",
+                "duration",
+                44.636420,
+                -63.591188,
+                "Dalhousie University"
         ));
         jobs.add(new JobData(
-            "4",
-            "4",
-            "Job 4",
-            "lorem",
-            "Babysitter",
-            "duration"
+                "4",
+                "4",
+                "Job 4",
+                "I have twins, 6 months old, who need to be watched while I go shopping (twice a week). " +
+                        "They're normally asleep, so it isn't a difficult task, I just need you to make sure they don't run away.",
+                "Babysitter",
+                "duration",
+                45.346262,
+                -73.421105,
+                "Montreal"
         ));
         jobs.add(new JobData(
-            "5",
-            "5",
-            "Job 5",
-            "lorem",
-            "Pet Walker",
-            "duration"
+                "5",
+                "5",
+                "Job 5",
+                "I have a pet chicken who needs to be waked every other day. He has a favorite " +
+                        "300 meter course so I would like you to follow that. Times are flexible ",
+                "Pet Walker",
+                "duration",
+                44.667293,
+                -63.570086,
+                "Dartmouth"
         ));
         jobs.add(new JobData(
-            "6",
-            "6",
-            "Job 6",
-            "lorem",
-            "Grocery Shopper",
-            "duration"
+                "6",
+                "6",
+                "Job 6",
+                "I have a pet dog who is very active, and so I would like someone to do " +
+                        "shopping for him. I need a new bag of dog food every week, and occasionally " +
+                        "a new harness or leash to talk him on walks.",
+                "Grocery Shopper",
+                "duration",
+                21.174285,
+                -77.370428,
+                "Cuba"
         ));
 
 
@@ -187,31 +224,47 @@ public class EmployeeFindJobsUITest {
     }
 
     /**
-     * test if the 'view on map' button is reachable
+     * test if the 'view on map' button on the job postings page correctly shows the marker on the screen
      */
     @Test
-    public void testViewButtonWorks() {
-        UiObject2 findJobBtn = device.wait(Until.findObject(By.text("Find a job")), LAUNCH_TIMEOUT);
-        findJobBtn.click();
+    public void jobPostingViewOnMapTest() throws UiObjectNotFoundException {
+        UiObject findJobBtn = device.findObject(new UiSelector().text("Find a job"));
+        findJobBtn.clickAndWaitForNewWindow();
 
-        UiObject2 searchBtn = device.wait(Until.findObject(By.text("Search")), LAUNCH_TIMEOUT);
+        UiObject searchBtn = device.findObject(new UiSelector().text("Search"));
         searchBtn.click();
 
-        UiObject2 recyclerCards = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
-        UiObject2 firstCard = recyclerCards.getChildren().get(0);
+        UiScrollable jobsScrollList = new UiScrollable(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/jobRecyclerView"));
+        UiObject job1Posting = jobsScrollList.getChildByText(new UiSelector().className(LinearLayout.class), "Job 1", true);
 
-        firstCard.click();
+        UiObject job1ViewOnMap = job1Posting.getChild(new UiSelector().text("View on Map"));
+        job1ViewOnMap.clickAndWaitForNewWindow();
 
-        UiObject2 viewOnMap = device.wait(Until.findObject(By.text("View on Map")), LAUNCH_TIMEOUT);
-        String viewOnMapResId = viewOnMap.getResourceName();
+        UiObject mapMarker = device.findObject(new UiSelector().description("Bedford"));
+        mapMarker.click();
+        assertNotNull("Map marker was not found", mapMarker);
+    }
 
-        // // With this uncommented, the test passes.
-        // // This implies the check for a new screen does work.
-        // device.pressBack(); // Don't uncomment!
+    /**
+     * test if the 'view on map' button on the job details page correctly shows the marker on the screen
+     */
+    @Test
+    public void jobDetailsViewOnMapTest() throws UiObjectNotFoundException {
+        UiObject findJobBtn = device.findObject(new UiSelector().text("Find a job"));
+        findJobBtn.clickAndWaitForNewWindow();
 
-        // Ensures that the view is different before & after clicking "View on Map"
-        assertNull("We can still see the \"View on Map\" button (likely didn't change activities!)",
-                device.wait(Until.findObject(By.res(viewOnMapResId)), LAUNCH_TIMEOUT)
-        );
+        UiObject searchBtn = device.findObject(new UiSelector().text("Search"));
+        searchBtn.click();
+
+        UiScrollable jobsScrollList = new UiScrollable(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/jobRecyclerView"));
+        UiObject job1Posting = jobsScrollList.getChildByText(new UiSelector().className(LinearLayout.class), "Job 1", true);
+        job1Posting.clickAndWaitForNewWindow();
+
+        UiObject viewOnMap = device.findObject(new UiSelector().text("View on Map"));
+        viewOnMap.clickAndWaitForNewWindow();
+
+        UiObject mapMarker = device.findObject(new UiSelector().description("Bedford"));
+        mapMarker.click();
+        assertNotNull("Map marker was not found", mapMarker);
     }
 }
