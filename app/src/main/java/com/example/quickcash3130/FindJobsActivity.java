@@ -22,15 +22,18 @@ import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
 
 public class FindJobsActivity extends AppCompatActivity {
 
     private EditText findJobsCategoryText;
     private EditText findJobsLocationText;
+    private EditText findJobsKeywordsText;
     private Button findJobsSubmitBtn;
     private RecyclerView recyclerView;
     private JobAdapter adapter;
@@ -93,6 +96,7 @@ public class FindJobsActivity extends AppCompatActivity {
     private void getViewElements() {
         findJobsCategoryText = findViewById(R.id.findJobsCategoryText);
         findJobsLocationText = findViewById(R.id.findJobsLocationText);
+        findJobsKeywordsText = findViewById(R.id.findJobsKeywordsText);
         findJobsSubmitBtn = findViewById(R.id.findJobsSubmitBtn);
 
         recyclerView = findViewById(R.id.jobRecyclerView);
@@ -115,7 +119,10 @@ public class FindJobsActivity extends AppCompatActivity {
             String location = findJobsLocationText.getText().toString().trim();
             if (location.isBlank()) { location = null; }
 
-            loadJobs(category, location);
+            String keywordsString = findJobsKeywordsText.getText().toString().trim();
+            String[] keywords = keywordsString.split("\\s+");
+
+            loadJobs(category, location, keywords);
         });
     }
 
@@ -123,8 +130,9 @@ public class FindJobsActivity extends AppCompatActivity {
      * method loads jobs from the Firebase
      * @param category the category filter for the jobs, or null for no filtering
      * @param locationName the nearby location filter for the jobs, or null for no filtering
+     * @param keywords a list of the keywords that must be in the job description, or empty for no filtering
      */
-    private void loadJobs(String category, String locationName) {
+    private void loadJobs(String category, String locationName, String[] keywords) {
         LatLng fetchedLocation = null;
         if (locationName != null) {
             fetchedLocation = LocationConverterManager.getLocationLatLngFromName(this, locationName);
@@ -155,7 +163,11 @@ public class FindJobsActivity extends AppCompatActivity {
                     boolean isLocationOkay = location == null || (jobLatLng != null &&
                             LocationConverterManager.calculateDistance(jobLatLng, location) <= LOCATION_FILTER_MAX_DISTANCE);
 
-                    if (isCategoryOkay && isLocationOkay) {
+                    boolean isKeywordsOkay = Arrays.stream(keywords).allMatch(
+                        keyword -> job.description.toLowerCase().contains(keyword)
+                    );
+
+                    if (isCategoryOkay && isLocationOkay && isKeywordsOkay) {
                         jobList.add(job);
                     }
                 }
