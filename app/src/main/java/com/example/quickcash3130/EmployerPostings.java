@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.Adapter.JobAdapter;
+import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Models.JobData;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -37,7 +38,7 @@ public class EmployerPostings extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerViewJobs);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        jobAdapter = new JobAdapter(jobList, this);
+        jobAdapter = new JobAdapter(jobList, this, Role.EMPLOYER);
         recyclerView.setAdapter(jobAdapter);
 
         currentUser = FirebaseAuth.getInstance().getCurrentUser();
