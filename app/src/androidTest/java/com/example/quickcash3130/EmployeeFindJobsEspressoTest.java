@@ -268,4 +268,126 @@ public class EmployeeFindJobsEspressoTest {
                     .check(doesNotExist());
         }
     }
+
+
+    /**
+     * test checks that all jobs are shown if the search button is clicked with category and location filters
+     */
+    @Test
+    public void employeeFindJobsCategoryAndLocationFiltersTest() {
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.findJobsCategoryText))
+                .perform(typeText("Grocery Shopper"));
+
+        Espresso.onView(withId(R.id.findJobsLocationText))
+                .perform(typeText("Dalhousie University"));
+
+        Espresso.onView(withText("Search"))
+                .perform(click());
+
+        for (int i : new int[] { 3 }) {
+            Espresso.onView(withId(R.id.jobRecyclerView))
+                    .perform(RecyclerViewActions.scrollTo(
+                            hasDescendant(withText(String.format("Job %d", i)))
+                    ));
+
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(matches(isDisplayed()));
+        }
+
+        for (int i : new int[] { 1, 2, 4, 5, 6 }) {
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(doesNotExist());
+        }
+    }
+
+    /**
+     * test checks that all jobs are shown if the search button is clicked with category and keywords filters
+     */
+    @Test
+    public void employeeFindJobsCategoryAndKeywordsFiltersTest() {
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.findJobsCategoryText))
+                .perform(typeText("Grocery Shopper"));
+
+        Espresso.onView(withId(R.id.findJobsKeywordsText))
+                .perform(typeText("walk dog"));
+
+        Espresso.onView(withText("Search"))
+                .perform(click());
+
+        for (int i : new int[] { 6 }) {
+            Espresso.onView(withId(R.id.jobRecyclerView))
+                    .perform(RecyclerViewActions.scrollTo(
+                            hasDescendant(withText(String.format("Job %d", i)))
+                    ));
+
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(matches(isDisplayed()));
+        }
+
+        for (int i : new int[] { 1, 2, 3, 4, 5 }) {
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(doesNotExist());
+        }
+    }
+
+    /**
+     * test checks that all jobs are shown if the search button is clicked with location and keywords filters
+     */
+    @Test
+    public void employeeFindJobsLocationAndKeywordsFiltersTest() {
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.findJobsLocationText))
+                .perform(typeText("Dalhousie University"));
+
+        Espresso.onView(withId(R.id.findJobsKeywordsText))
+                .perform(typeText("walk"));
+
+        Espresso.onView(withText("Search"))
+                .perform(click());
+
+        for (int i : new int[] { 3 }) {
+            Espresso.onView(withId(R.id.jobRecyclerView))
+                    .perform(RecyclerViewActions.scrollTo(
+                            hasDescendant(withText(String.format("Job %d", i)))
+                    ));
+
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(matches(isDisplayed()));
+        }
+
+        for (int i : new int[] { 1, 2, 4, 5, 6 }) {
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(doesNotExist());
+        }
+    }
+
+    /**
+     * test checks that all jobs are shown if the search button is clicked with category, location, and keywords filters
+     */
+    @Test
+    public void employeeFindJobsAllFiltersTest() {
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.findJobsCategoryText))
+                .perform(typeText("Grocery Shopper"));
+
+        Espresso.onView(withId(R.id.findJobsLocationText))
+                .perform(typeText("Dalhousie University"));
+
+        Espresso.onView(withId(R.id.findJobsKeywordsText))
+                .perform(typeText("walk dog"));
+
+        Espresso.onView(withText("Search"))
+                .perform(click());
+
+        for (int i = 1; i <= 6; i++) {
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(doesNotExist());
+        }
+    }
 }
