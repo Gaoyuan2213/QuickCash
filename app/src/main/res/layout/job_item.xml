@@ -42,13 +42,13 @@
 
         <TextView
             android:id="@+id/jobDistance"
-            android:text="Distance: 2.5 km"
-            android:textSize="14sp"
-            android:textColor="#4CAF50"
-            android:textStyle="bold"
-            android:layout_marginTop="2dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:visibility="gone" />
+            android:layout_marginTop="2dp"
+            android:text="Distance: 2.5 km"
+            android:textColor="#4CAF50"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="visible" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

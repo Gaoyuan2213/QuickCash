@@ -1,5 +1,7 @@
 package com.example.quickcash3130.Models;
 
+import com.google.android.gms.maps.model.LatLng;
+
 public class JobData {
     public String jobId;
     public String employerId;
@@ -37,5 +39,14 @@ public class JobData {
         this.latitude = latitude;
         this.longitude = longitude;
         this.locationName = locationName;
+    }
+
+    /**
+     * method returns the latitude-longitude coordinate of the job as a LatLng object
+     * @return a LatLng object, or null if the location is not set in the jobData
+     */
+    public LatLng getLatLng() {
+        if (latitude == 0.0 && longitude == 0.0) { return null; }
+        return new LatLng(latitude, longitude);
     }
 }

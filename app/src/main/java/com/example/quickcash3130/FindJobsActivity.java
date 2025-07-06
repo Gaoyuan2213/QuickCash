@@ -18,11 +18,13 @@ import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.UserManager;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Consumer;
 
 
 public class FindJobsActivity extends AppCompatActivity {
@@ -33,8 +35,7 @@ public class FindJobsActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private JobAdapter adapter;
     private List<JobData> jobList;
-    private double userLatitude = 0.0; // TODO - get location
-    private double userLongitude = 0.0;
+    private LatLng userLatLng; // the location of the user most recently detected, used for sorting
     private static final double LOCATION_FILTER_MAX_DISTANCE = 20; // max distance is 10 km away
 
     @Override
@@ -73,6 +74,17 @@ public class FindJobsActivity extends AppCompatActivity {
                 }
             }
         });
+
+        // detect the user's location
+        LocationPermissionManager.getInstance(this).getLocation(getLocationListener);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        // remove the listener for detecting the user's location, clean up
+        LocationPermissionManager.getInstance(this).removeListener(getLocationListener);
     }
 
     /**
@@ -88,7 +100,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
         jobList = new ArrayList<>();
 
-        adapter = new JobAdapter(jobList, this, userLatitude, userLongitude);
+        adapter = new JobAdapter(jobList, this, userLatLng);
         recyclerView.setAdapter(adapter);
     }
 
@@ -133,34 +145,29 @@ public class FindJobsActivity extends AppCompatActivity {
                 jobList.clear();
                 for (JobData job : jobs) {
                     LatLng jobLatLng = job.latitude == 0.0 && job.longitude == 0.0
-                        ? null
-                        : new LatLng(job.latitude, job.longitude);
+                            ? null
+                            : new LatLng(job.latitude, job.longitude);
 
                     // if a category filter is given and this job does not match, do not show
                     boolean isCategoryOkay = category == null || job.category.equalsIgnoreCase(category);
 
                     // if a location filter is given and this job is further than the max distance, do not show
                     boolean isLocationOkay = location == null || (jobLatLng != null &&
-                        LocationConverterManager.calculateDistance(jobLatLng, location) <= LOCATION_FILTER_MAX_DISTANCE);
+                            LocationConverterManager.calculateDistance(jobLatLng, location) <= LOCATION_FILTER_MAX_DISTANCE);
 
                     if (isCategoryOkay && isLocationOkay) {
                         jobList.add(job);
                     }
                 }
 
-                // Sort jobs by distance if user location is available
-//                if (userLatitude != 0.0 && userLongitude != 0.0) {
-//                    Collections.sort(jobList, new Comparator<JobData>() {
-//                        @Override
-//                        public int compare(JobData job1, JobData job2) {
-//                            float distance1 = calculateDistance(userLatitude, userLongitude, job1.latitude, job1.longitude);
-//                            float distance2 = calculateDistance(userLatitude, userLongitude, job2.latitude, job2.longitude);
-//                            return Float.compare(distance1, distance2);
-//                        }
-//                    });
-//                }
+                // if a location filter is not given, sort by the user's location if accessible
+                if (location == null) {
+                    sortJobList(userLatLng);
 
-                adapter.notifyDataSetChanged();
+                // if a location filter is given, sort by this location
+                } else {
+                    sortJobList(location);
+                }
             }
 
             @Override
@@ -169,4 +176,45 @@ public class FindJobsActivity extends AppCompatActivity {
             }
         });
     }
+
+
+    private class JobDistanceSortKey {
+        public JobData job;
+        public double distance;
+
+        public JobDistanceSortKey(JobData job, double distance) {
+            this.job = job;
+            this.distance = distance;
+        }
+    }
+
+    private void sortJobList(LatLng latLng) {
+        // if the location is null, no sorting can be done
+        if (latLng != null) {
+            // since calculating distance is expensive, cache these computations
+            ArrayList<JobDistanceSortKey> jobsDistanceSortKeys = new ArrayList<>(jobList.size());
+            for (JobData job : jobList) {
+                LatLng jobLatLng = job.getLatLng();
+                double distance = jobLatLng == null
+                        ? Double.POSITIVE_INFINITY
+                        : LocationConverterManager.calculateDistance(jobLatLng, latLng);
+                jobsDistanceSortKeys.add(new JobDistanceSortKey(job, distance));
+            }
+
+            jobsDistanceSortKeys.sort(Comparator.comparingDouble(o -> o.distance));
+
+            for (int i = 0; i < jobList.size(); i++) {
+                jobList.set(i, jobsDistanceSortKeys.get(i).job);
+            }
+        }
+
+        // update the recycler view to reflect this new sorting
+        adapter.notifyDataSetChanged();
+    }
+
+    private LocationPermissionManager.Listener getLocationListener = locationData -> {
+        this.userLatLng = new LatLng(locationData.getLatitude(), locationData.getLongitude());
+        adapter.setUserLatLng(userLatLng);
+        sortJobList(userLatLng);
+    };
 }

@@ -17,9 +17,7 @@ import androidx.core.content.ContextCompat;
 
 import com.example.quickcash3130.Core.LocationData;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 /**
