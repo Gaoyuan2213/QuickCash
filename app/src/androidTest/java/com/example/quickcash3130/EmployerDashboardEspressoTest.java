@@ -9,12 +9,14 @@ import static org.mockito.ArgumentMatchers.any;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
 import org.junit.Before;

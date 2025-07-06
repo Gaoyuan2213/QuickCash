@@ -16,13 +16,16 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
@@ -32,6 +35,7 @@ public class EmployerPostingsUITest {
     private final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
+    private LocationPermissionManager mockLocationPermissionManager;
 
     @Before
     public void setup() {
@@ -49,11 +53,25 @@ public class EmployerPostingsUITest {
         }).when(mockFirebaseManager).getUser(any());
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
 
+        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
+        Mockito.doAnswer(invocation -> {
+            LocationPermissionManager.Listener listener = invocation.getArgument(0);
+            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            return null;
+        }).when(mockLocationPermissionManager).getLocation(any());
+        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
+
         device = UiDevice.getInstance(getInstrumentation());
         Context context = ApplicationProvider.getApplicationContext();
         final Intent intent = context.getPackageManager().getLaunchIntentForPackage(LAUNCHER_PACKAGE);
         context.startActivity(intent);
         device.wait(Until.hasObject(By.pkg(LAUNCHER_PACKAGE).depth(0)), LAUNCH_TIMEOUT);
+    }
+
+    @After
+    public void tearDown() {
+        FirebaseManager.resetInstance();
+        LocationPermissionManager.resetInstance();
     }
 
     @Test

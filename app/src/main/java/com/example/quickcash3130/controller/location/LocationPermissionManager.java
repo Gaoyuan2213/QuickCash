@@ -17,6 +17,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.example.quickcash3130.Core.LocationData;
+import com.google.type.LatLng;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,8 +36,7 @@ public class LocationPermissionManager {
     private final LocationManager locationManager; // Manages location services
     private final LocationListener locationListener; // Listens for location updates
     private boolean isListening; // true if the location listener has been setup in the location manager
-    private Location location; // the most recently fetched location
-    private String locationName; // the name of the most recently fetched location
+    private LocationData locationData; // the most recently fetched location
     private List<Listener> listeners;
 
     private static final int LOCATION_LISTENER_MIN_TIME = 0;
@@ -86,7 +88,7 @@ public class LocationPermissionManager {
      * interface defines the listener that is called every time location is updated
      */
     public interface Listener {
-        void invoke(@NonNull Location location, String locationName);
+        void invoke(@NonNull LocationData locationData);
     }
 
     /**
@@ -112,12 +114,14 @@ public class LocationPermissionManager {
      * @param location the new location
      */
     private void updateListeners(Context context, Location location) {
-        String locationName = getReadableLocation(context, location.getLatitude(), location.getLongitude());
+        double latitude = location.getLatitude();
+        double longitude = location.getLongitude();
+        String locationName = getReadableLocation(context, latitude, longitude);
+        LocationData locationData = new LocationData(latitude, longitude, locationName);
+        this.locationData = locationData;
         Log.d(TAG, "new location: " + locationName);
-        this.location = location;
-        this.locationName = locationName;
         for (Listener listener : this.listeners) {
-            listener.invoke(location, locationName);
+            listener.invoke(locationData);
         }
     }
 
@@ -166,7 +170,7 @@ public class LocationPermissionManager {
                     callback.resolve();
 
                 } else {
-                    callback.reject(new LocationPermissionException());
+                    callback.reject(new Exception("Permission not given"));
                 }
             }
         );
@@ -219,41 +223,12 @@ public class LocationPermissionManager {
         addListener(listener);
 
         // if a valid location has previously been found, call it immediately
-        if (this.location != null) {
-            listener.invoke(this.location, this.locationName);
+        if (this.locationData != null) {
+            listener.invoke(this.locationData);
         }
     }
 
-//    /**
-//     * method tries to get the location of the user, requesting permission if not granted
-//     * @param activity the activity from which the location is being requested
-//     * @param callback the callback to run when the location is either fetched successfully or fails
-//     */
-//    public void getLocation(Activity activity, GetCallback callback) {
-//        // if permission is not given, reject
-//        if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-//            && ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-//
-//            callback.reject(new LocationPermissionException());
-//            return;
-//        }
-//
-//        fusedLocationClient.getLastLocation()
-//                .addOnSuccessListener(activity, location -> {
-//                    if (location != null) {
-//                        double latitude = location.getLatitude();
-//                        double longitude = location.getLongitude();
-//
-//                        // Convert coordinates to readable address
-//                        String locationText = getReadableLocation(activity, latitude, longitude);
-//                        callback.resolve(latitude, longitude, locationText);
-//                    } else {
-//                        callback.reject(new Exception("Location could not be found"));
-//                    }
-//                })
-//                .addOnFailureListener(activity, callback::reject);
-//    }
-//
+
     /**
      * method tries to get the location of the user, requesting permission if not granted
      * MUST NOT be called in onResume, as doing so will lead to an infinite loop and cause a crash
@@ -275,8 +250,8 @@ public class LocationPermissionManager {
         }
 
         addListener(listener);
-        if (this.location != null) {
-            listener.invoke(this.location, this.locationName);
+        if (this.locationData != null) {
+            listener.invoke(this.locationData);
         }
     }
 

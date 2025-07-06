@@ -15,12 +15,14 @@ import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.Until;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
 import org.junit.Before;
@@ -32,6 +34,7 @@ public class ResetPasswordUITest {
     final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
+    private LocationPermissionManager mockLocationPermissionManager;
 
     @Before
     public void setup() {
@@ -50,6 +53,14 @@ public class ResetPasswordUITest {
         Mockito.when(mockFirebaseManager.getUserEmail()).thenReturn("test@test.com");
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
 
+        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
+        Mockito.doAnswer(invocation -> {
+            LocationPermissionManager.Listener listener = invocation.getArgument(0);
+            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            return null;
+        }).when(mockLocationPermissionManager).getLocation(any());
+        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
+
         device = UiDevice.getInstance(getInstrumentation());
         Context context = ApplicationProvider.getApplicationContext();
         final Intent appIntent = context.getPackageManager().getLaunchIntentForPackage(LAUNCHER_PACKAGE);
@@ -60,6 +71,7 @@ public class ResetPasswordUITest {
     @After
     public void tearDown() {
         FirebaseManager.resetInstance();
+        LocationPermissionManager.resetInstance();
     }
 
     @Test

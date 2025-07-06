@@ -4,6 +4,8 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
+import static org.mockito.ArgumentMatchers.any;
+
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 
@@ -14,10 +16,13 @@ import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
 
-public class PasswordResetFormUITest {
+public class PasswordResetFormEspressoTest {
+
+    private FirebaseManager mockFirebaseManager;
+
     @Before
     public void setup() {
-        FirebaseManager mockFirebaseManager = Mockito.mock(FirebaseManager.class);
+        mockFirebaseManager = Mockito.mock(FirebaseManager.class);
         Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
 

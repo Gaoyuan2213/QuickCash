@@ -12,6 +12,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.controller.FirebaseManager;
@@ -28,9 +29,7 @@ public class PostJobActivity extends AppCompatActivity {
     private Button btnPostJob;
     private Button btnAddLocation;
     private TextView locationDisplayText;
-    private double jobLatitude = 0.0;
-    private double jobLongitude = 0.0;
-    private String jobLocationName = null;
+    private LocationData jobLocationData;
     private ActivityResultLauncher<String[]> permissionRequestLauncher;
     private static final String TAG = "PostJobActivity";
 
@@ -96,9 +95,9 @@ public class PostJobActivity extends AppCompatActivity {
             description,
             category,
             duration,
-            jobLatitude,
-            jobLongitude,
-            jobLocationName,
+            jobLocationData.getLatitude(),
+            jobLocationData.getLongitude(),
+            jobLocationData.getName(),
             new PostJobManager.Callback() {
                 @Override
                 public void resolve() {
@@ -157,13 +156,11 @@ public class PostJobActivity extends AppCompatActivity {
     /**
      * the listener that is called every time the location is updated after adding it to the post
      */
-    private LocationPermissionManager.Listener getLocationListener = (location, locationName) -> {
-        jobLatitude = location.getLatitude();
-        jobLongitude = location.getLongitude();
-        jobLocationName = locationName;
+    private LocationPermissionManager.Listener getLocationListener = locationData -> {
+        jobLocationData = locationData;
 
         // Update UI
-        locationDisplayText.setText("📍 " + jobLocationName);
+        locationDisplayText.setText("📍 " + jobLocationData.getName());
         locationDisplayText.setVisibility(View.VISIBLE);
         btnAddLocation.setText("Update location");
         btnAddLocation.setEnabled(true);

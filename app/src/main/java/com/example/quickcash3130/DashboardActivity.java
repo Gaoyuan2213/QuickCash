@@ -12,11 +12,11 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.UserManager;
 import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.controller.location.LocationPermissionException;
 
 
 public class DashboardActivity extends AppCompatActivity {
@@ -197,8 +197,8 @@ public class DashboardActivity extends AppCompatActivity {
      */
     private LocationPermissionManager.Listener getLocationListener = new LocationPermissionManager.Listener() {
         @Override
-        public void invoke(@NonNull Location location, String locationName) {
-            locationTextView.setText("📍 " + locationName);
+        public void invoke(@NonNull LocationData locationData) {
+            locationTextView.setText("📍 " + locationData.getName());
         }
     };
 }
