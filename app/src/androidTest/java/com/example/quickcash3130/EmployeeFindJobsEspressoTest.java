@@ -51,7 +51,8 @@ public class EmployeeFindJobsEspressoTest {
                 "1",
                 "1",
                 "Job 1",
-                "lorem",
+                "I have a 2-year old toddler who needs to be watched from 1pm to 4pm every " +
+                        "Tuesday and Friday. I also have a Pomeranian dog who is very active, so be aware",
                 "Babysitter",
                 "duration",
                 44.721275,
@@ -62,7 +63,9 @@ public class EmployeeFindJobsEspressoTest {
                 "2",
                 "2",
                 "Job 2",
-                "lorem",
+                "I have a pet German Shepherd dog who needs to go out on a walk twice a day. " +
+                        "I am able to do most morning walks, but night walks I am sometimes unable to go " +
+                        "and so would love some help. Any time from 4pm to 8pm would get great, a 1km course.",
                 "Pet Walker",
                 "duration",
                 45.344850,
@@ -73,7 +76,9 @@ public class EmployeeFindJobsEspressoTest {
                 "3",
                 "3",
                 "Job 3",
-                "lorem",
+                "I would like someone to do my weekly grocery shopping for me, I live walking distance " +
+                        "from a grocery store and so it would not be too difficult. I will provide a list of what I " +
+                        "need that week. Any time would work as long as you are consistent every week.",
                 "Grocery Shopper",
                 "duration",
                 44.636420,
@@ -84,7 +89,8 @@ public class EmployeeFindJobsEspressoTest {
                 "4",
                 "4",
                 "Job 4",
-                "lorem",
+                "I have twins, 6 months old, who need to be watched while I go shopping (twice a week). " +
+                        "They're normally asleep, so it isn't a difficult task, I just need you to make sure they don't run away.",
                 "Babysitter",
                 "duration",
                 45.346262,
@@ -95,7 +101,8 @@ public class EmployeeFindJobsEspressoTest {
                 "5",
                 "5",
                 "Job 5",
-                "lorem",
+                "I have a pet chicken who needs to be waked every other day. He has a favorite " +
+                        "300 meter course so I would like you to follow that. Times are flexible ",
                 "Pet Walker",
                 "duration",
                 44.667293,
@@ -106,7 +113,9 @@ public class EmployeeFindJobsEspressoTest {
                 "6",
                 "6",
                 "Job 6",
-                "lorem",
+                "I have a pet dog who is very active, and so I would like someone to do " +
+                        "shopping for him. I need a new bag of dog food every week, and occasionally " +
+                        "a new harness or leash to talk him on walks.",
                 "Grocery Shopper",
                 "duration",
                 21.174285,
@@ -226,6 +235,35 @@ public class EmployeeFindJobsEspressoTest {
         }
 
         for (int i : new int[] { 2, 4, 6 }) {
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(doesNotExist());
+        }
+    }
+
+    /**
+     * test checks that all jobs are shown if the search button is clicked with keyword filters
+     */
+    @Test
+    public void employeeFindJobsKeywordsFilterTest() {
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.findJobsKeywordsText))
+                .perform(typeText("walk dog"));
+
+        Espresso.onView(withText("Search"))
+                .perform(click());
+
+        for (int i : new int[] { 2, 6 }) {
+            Espresso.onView(withId(R.id.jobRecyclerView))
+                    .perform(RecyclerViewActions.scrollTo(
+                            hasDescendant(withText(String.format("Job %d", i)))
+                    ));
+
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(matches(isDisplayed()));
+        }
+
+        for (int i : new int[] { 1, 3, 4, 5 }) {
             Espresso.onView(withText(String.format("Job %d", i)))
                     .check(doesNotExist());
         }
