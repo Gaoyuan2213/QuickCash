@@ -31,7 +31,7 @@ public class JobDetailsActivity extends AppCompatActivity {
 
     private TextView titleView, descView, categoryView, locationView, durationView;
     private Button applyNowBtn; // Changed from local to member
-    // private Button viewOnMapBtn; // Keep if you use it
+     private Button viewOnMapBtn; // Keep if you use it
 
     private String currentJobId; // Essential for application logic
     private String currentUserUid;
@@ -53,7 +53,7 @@ public class JobDetailsActivity extends AppCompatActivity {
         locationView = findViewById(R.id.jobLocationText);
         durationView = findViewById(R.id.jobDurationText);
         applyNowBtn = findViewById(R.id.applyNowBtn); // Initialize the button
-        // viewOnMapBtn = findViewById(R.id.viewOnMapBtn);
+         viewOnMapBtn = findViewById(R.id.viewOnMapBtn);
 
 
         Intent intent = getIntent();
@@ -97,6 +97,8 @@ public class JobDetailsActivity extends AppCompatActivity {
         String jobTitle = safeGetStringExtra(intent, "job_title", "Title N/A");
         String jobDesc = safeGetStringExtra(intent, "job_desc", "Description N/A");
         String jobCategory = safeGetStringExtra(intent, "job_category", "Category N/A");
+        double jobLatitude = intent.getDoubleExtra("job_latitude", Double.NaN);
+        double jobLongitude = intent.getDoubleExtra("job_longitude", Double.NaN);
         String jobLocation = safeGetStringExtra(intent, "job_location", "Location N/A");
         String jobDuration = safeGetStringExtra(intent, "job_duration", "Duration N/A");
 
@@ -133,6 +135,22 @@ public class JobDetailsActivity extends AppCompatActivity {
                 showApplicationDialog();
             }
         });
+
+        // if the location is not given, disable the view on map button
+        if (Double.isNaN(jobLatitude) || Double.isNaN(jobLongitude)) {
+            viewOnMapBtn.setEnabled(false);
+
+        // if the location is given, go to the maps page on click
+        } else {
+            viewOnMapBtn.setEnabled(true);
+            viewOnMapBtn.setOnClickListener(v -> {
+                Intent mapIntent = new Intent(JobDetailsActivity.this, ViewOnMapsActivity.class);
+                mapIntent.putExtra("latitude", jobLatitude);
+                mapIntent.putExtra("longitude", jobLongitude);
+                mapIntent.putExtra("locationName", jobLocation);
+                startActivity(mapIntent);
+            });
+        }
 
         Log.d(TAG, "onCreate finished setting up views and listeners");
     }

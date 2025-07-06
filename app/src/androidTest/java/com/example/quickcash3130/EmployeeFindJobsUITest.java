@@ -263,7 +263,7 @@ public class EmployeeFindJobsUITest {
         UiObject viewOnMap = device.findObject(new UiSelector().text("View on Map"));
         viewOnMap.clickAndWaitForNewWindow();
 
-        UiObject mapMarker = device.findObject(new UiSelector().description("Bedford"));
+        UiObject mapMarker = device.findObject(new UiSelector().descriptionContains("Bedford"));
         mapMarker.click();
         assertNotNull("Map marker was not found", mapMarker);
     }

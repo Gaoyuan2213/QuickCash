@@ -99,6 +99,8 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             intent.putExtra("job_title", job.title);
             intent.putExtra("job_desc", job.description);
             intent.putExtra("job_category", job.category);
+            intent.putExtra("job_latitude", job.latitude);
+            intent.putExtra("job_longitude", job.longitude);
             intent.putExtra("job_location", job.locationName != null ? job.locationName : "Location not specified");
             intent.putExtra("job_duration", job.duration);
 

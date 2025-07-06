@@ -9,4 +9,5 @@
     <string name="logoutSuccessful">Logged out successfully!</string>
     <string name="hint_enter_email" />
     <string name="button_confirm_switch">Confirm</string>
+    <string name="title_activity_view_on_maps">ViewOnMapsActivity</string>
 </resources>
