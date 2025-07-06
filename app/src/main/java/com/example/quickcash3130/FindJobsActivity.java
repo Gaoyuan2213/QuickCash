@@ -40,7 +40,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
         jobList = new ArrayList<>();
 
-        adapter = new JobAdapter(jobList, this, userLatitude, userLongitude, "EMPLOYEE");
+        adapter = new JobAdapter(jobList, this, userLatitude, userLongitude, Role.EMPLOYEE);
         recyclerView.setAdapter(adapter);
 
         loadJobs();

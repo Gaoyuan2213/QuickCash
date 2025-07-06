@@ -1,6 +1,5 @@
 package com.example.quickcash3130.Adapter;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -63,10 +62,10 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
-            message = itemView.findViewById(R.id.textApplicationMessage);
-            employeeId = itemView.findViewById(R.id.textEmployeeId);
-            acceptBtn = itemView.findViewById(R.id.btnAccept);
-            declineBtn = itemView.findViewById(R.id.btnDecline);
+            message = itemView.findViewById(R.id.application_message);
+            employeeId = itemView.findViewById(R.id.employee_id_text);
+            acceptBtn = itemView.findViewById(R.id.accept_button);
+            declineBtn = itemView.findViewById(R.id.decline_button);
         }
     }
 

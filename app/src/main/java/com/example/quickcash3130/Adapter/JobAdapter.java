@@ -13,6 +13,7 @@ import android.widget.Toast; // Import Toast for error handling
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.EmployerJobDetailsActivity;
 import com.example.quickcash3130.JobDetailsActivity;
 import com.example.quickcash3130.Models.JobData;
@@ -27,9 +28,9 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     private static final String ADAPTER_TAG = "JobAdapter"; // For logging
     private final double userLatitude;
     private final double userLongitude;
-    private final String userRole;
+    private final Role userRole;
 
-    public JobAdapter(List<JobData> jobList, Context context, String userRole) {
+    public JobAdapter(List<JobData> jobList, Context context, Role userRole) {
         this.jobList = jobList;
         this.context = context;
         this.userLatitude = 0.0;
@@ -37,7 +38,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         this.userRole = userRole;
     }
 
-    public JobAdapter(List<JobData> jobList, Context context, double userLatitude, double userLongitude, String userRole) {
+    public JobAdapter(List<JobData> jobList, Context context, double userLatitude, double userLongitude, Role userRole) {
         this.jobList = jobList;
         this.context = context;
         this.userLatitude = userLatitude;
@@ -87,10 +88,10 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
                 Toast.makeText(context, "job id is null", Toast.LENGTH_LONG).show();
                 return;
             }
-            else if ("EMPLOYER".equalsIgnoreCase(userRole)) {
+            else if (userRole == Role.EMPLOYER) {
                 intent = new Intent(context, EmployerJobDetailsActivity.class);
             }
-            else if ("EMPLOYEE".equalsIgnoreCase(userRole)) {
+            else if (userRole == Role.EMPLOYEE) {
                 intent = new Intent(context, JobDetailsActivity.class);
             }
             else {
