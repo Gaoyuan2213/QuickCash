@@ -4,8 +4,6 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.location.Address;
-import android.location.Geocoder;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -18,12 +16,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.quickcash3130.Core.LocationData;
-import com.google.type.LatLng;
 
-import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
+import java.util.Set;
 
 /**
  * class is a singleton-based class that encapsulates Location logic,
@@ -37,7 +34,7 @@ public class LocationPermissionManager {
     private final LocationListener locationListener; // Listens for location updates
     private boolean isListening; // true if the location listener has been setup in the location manager
     private LocationData locationData; // the most recently fetched location
-    private List<Listener> listeners;
+    private Set<Listener> listeners;
 
     private static final int LOCATION_LISTENER_MIN_TIME = 0;
     private static final int LOCATION_LISTENER_MIN_DISTANCE = 10;
@@ -53,7 +50,7 @@ public class LocationPermissionManager {
         };
         this.locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
         this.isListening = false; // not listening yet when the manager is first constructed
-        this.listeners = new ArrayList<>();
+        this.listeners = new HashSet<>();
     }
 
     /**
