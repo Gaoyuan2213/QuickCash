@@ -1,6 +1,7 @@
 package com.example.quickcash3130;
 
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
@@ -29,6 +30,7 @@ import org.mockito.Mockito;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 public class EmployeeFindJobsEspressoTest {
@@ -140,7 +142,7 @@ public class EmployeeFindJobsEspressoTest {
     public void employeeFindJobsNoFiltersTest() {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withText("Search"))
-                .perform(click());
+            .perform(click());
 
         for (int i = 1; i <= 6; i++) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -150,6 +152,35 @@ public class EmployeeFindJobsEspressoTest {
 
             Espresso.onView(withText(String.format("Job %d", i)))
                 .check(matches(isDisplayed()));
+        }
+    }
+
+    /**
+     * test checks that all jobs are shown if the search button is clicked with a category filter
+     */
+    @Test
+    public void employeeFindJobsCategoryFilterTest() {
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.findJobsCategoryText))
+            .perform(typeText("Grocery Shopper"));
+
+        Espresso.onView(withText("Search"))
+            .perform(click());
+
+        for (int i : new int[] { 3, 6 }) {
+            Espresso.onView(withId(R.id.jobRecyclerView))
+                .perform(RecyclerViewActions.scrollTo(
+                    hasDescendant(withText(String.format("Job %d", i)))
+                ));
+
+            Espresso.onView(withText(String.format("Job %d", i)))
+                .check(matches(isDisplayed()));
+        }
+
+        for (int i : new int[] { 1, 2, 4, 5 }) {
+            Espresso.onView(withText(String.format("Job %d", i)))
+                .check(doesNotExist());
         }
     }
 }
