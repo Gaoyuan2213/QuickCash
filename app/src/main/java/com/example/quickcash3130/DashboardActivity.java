@@ -47,14 +47,6 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        // if the user is not logged in, do not allow them on this page, redirect to login page
-        if (!FirebaseManager.getInstance().isLoggedIn()) {
-            Toast.makeText(DashboardActivity.this, "Not logged in, redirecting", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
-            startActivity(intent);
-            return;
-        }
-
         loadUserInfo(); // reload the user info every time the page is returned to
     }
 
@@ -109,8 +101,10 @@ public class DashboardActivity extends AppCompatActivity {
 
             @Override
             public void reject(Exception e) {
-                Toast.makeText(DashboardActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                finish();
+                // if the user is not logged in, do not allow them on this page, redirect to login page
+                Toast.makeText(DashboardActivity.this, "Not logged in, redirecting", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
+                startActivity(intent);
             }
         });
 

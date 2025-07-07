@@ -60,15 +60,9 @@ public class FindJobsActivity extends AppCompatActivity {
 
             @Override
             public void reject(Exception e) {
-                if (FirebaseManager.getInstance().isLoggedIn()) {
-                    Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(FindJobsActivity.this, DashboardActivity.class);
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(FindJobsActivity.this, "Not logged in", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(FindJobsActivity.this, MainActivity.class);
-                    startActivity(intent);
-                }
+                Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(FindJobsActivity.this, MainActivity.class);
+                startActivity(intent);
             }
         });
     }
@@ -85,8 +79,9 @@ public class FindJobsActivity extends AppCompatActivity {
 
         jobList = new ArrayList<>();
 
-        adapter = new JobAdapter(jobList, this, userLatitude, userLongitude);
+        adapter = new JobAdapter(jobList, this, userLatitude, userLongitude, Role.EMPLOYEE);
         recyclerView.setAdapter(adapter);
+
     }
 
     /**
