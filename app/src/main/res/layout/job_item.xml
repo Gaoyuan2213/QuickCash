@@ -78,7 +78,7 @@
                 android:id="@+id/jobViewOnMapBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#D9D9D9"
+                android:backgroundTint="@color/buttonSecondary"
                 android:text="View on Map"
                 android:textColor="@color/black" />
         </LinearLayout>
