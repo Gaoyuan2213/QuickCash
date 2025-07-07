@@ -1,5 +1,6 @@
 package com.example.quickcash3130.controller;
 
+import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.google.firebase.auth.FirebaseAuth;
@@ -30,7 +31,18 @@ public class SignInManager {
                     return;
                 }
 
-                callback.resolve();
+                // check if the user metadata is stored correctly
+                FirebaseManager.getInstance().getUser(new UserManager.Callback() {
+                    @Override
+                    public void resolve(User user) {
+                        callback.resolve();
+                    }
+
+                    @Override
+                    public void reject(Exception e) {
+                        callback.reject(new Exception("Something went wrong, please use a different account: " + e.getMessage()));
+                    }
+                });
             });
     }
 }

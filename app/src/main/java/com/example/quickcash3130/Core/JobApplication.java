@@ -10,6 +10,7 @@ public class JobApplication {
     public @NonNull ID employeeId;
     public @NonNull String message;
     // public long timestamp; // Optional: Consider adding for sorting
+    public @NonNull String status;
 
     /**
      * Constructor method needed by firebase.
@@ -23,6 +24,7 @@ public class JobApplication {
         this.jobId = ""; // <-- Initialize
         this.employeeId = new ID(""); // Or however your ID class handles default construction
         this.message = "";
+        this.status = "PENDING";
     }
 
     // Private constructor for your factory method

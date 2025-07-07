@@ -139,8 +139,8 @@ public class EmployeeFindJobsUITest {
 
     @After
     public void tearDown() {
-        FirebaseManager.resetInstance();
-        LocationPermissionManager.resetInstance();
+        FirebaseManager.dropInstance();
+        LocationPermissionManager.dropInstance();
     }
 
     /**

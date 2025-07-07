@@ -14,6 +14,7 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.contrib.RecyclerViewActions;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
@@ -22,6 +23,7 @@ import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
 import org.junit.Before;
@@ -36,6 +38,7 @@ import java.util.stream.Collectors;
 public class EmployeeFindJobsEspressoTest {
 
     private FirebaseManager mockFirebaseManager;
+    private LocationPermissionManager mockLocationPermissionManager;
 
     @Before
     public void setup() {
@@ -131,13 +134,22 @@ public class EmployeeFindJobsEspressoTest {
 
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
 
+        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
+        Mockito.doAnswer(invocation -> {
+            LocationPermissionManager.Listener listener = invocation.getArgument(0);
+            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            return null;
+        }).when(mockLocationPermissionManager).getLocation(any());
+        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
+
         ActivityScenario<FindJobsActivity> scenario = ActivityScenario.launch(FindJobsActivity.class);
         scenario.onActivity(activity -> { });
     }
 
     @After
     public void tearDown() {
-        FirebaseManager.resetInstance();
+        FirebaseManager.dropInstance();
+        LocationPermissionManager.dropInstance();
     }
 
     /**

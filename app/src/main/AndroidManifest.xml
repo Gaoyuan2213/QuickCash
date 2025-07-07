@@ -64,6 +64,10 @@
             android:name=".EmployerPostings"
             android:exported="false" />
 
+        <activity
+            android:name=".EmployerJobDetailsActivity"
+            android:exported="false" />
+
 
     </application>
 </manifest>
