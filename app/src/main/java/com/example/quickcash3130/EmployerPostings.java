@@ -22,6 +22,9 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This activity shows the postings of employer.
+ */
 public class EmployerPostings extends AppCompatActivity {
 
     private RecyclerView recyclerView;

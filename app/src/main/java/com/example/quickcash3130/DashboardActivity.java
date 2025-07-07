@@ -32,6 +32,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 
+/**
+ * This activity is the main dashboard that gets displayed after a user login.
+ */
 public class DashboardActivity extends AppCompatActivity {
 
     private TextView roleTextView;

@@ -24,6 +24,9 @@ import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.controller.RegisterManager;
 
+/**
+ * This activity is the user registration form.
+ */
 public class Registration extends AppCompatActivity {
     EditText usernameField;
     EditText emailField;

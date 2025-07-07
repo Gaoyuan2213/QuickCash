@@ -23,6 +23,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * This activity displays all the jobs posted from an employer account.
+ * This displays the applications from a specific job ID.
+ */
 public class EmployerJobDetailsActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
@@ -66,7 +70,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
                 applicationList.clear();
                 for (DataSnapshot appSnap : snapshot.getChildren()) {
                     JobApplication app = appSnap.getValue(JobApplication.class);
-                    if (app != null) {
+                    if (app != null && app.status.equals("PENDING")) {
                         applicationList.add(app);
                     }
                 }
