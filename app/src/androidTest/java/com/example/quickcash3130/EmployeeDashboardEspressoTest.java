@@ -15,6 +15,7 @@ import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.Models.JobData;
+import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
@@ -112,6 +113,7 @@ public class EmployeeDashboardEspressoTest {
 
         mockFirebaseManager = Mockito.mock(FirebaseManager.class);
         Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
+
         Mockito.doAnswer(invocation -> {
             UserManager.Callback callback = invocation.getArgument(0);
             callback.resolve(new User(
@@ -122,12 +124,20 @@ public class EmployeeDashboardEspressoTest {
             ));
             return null;
         }).when(mockFirebaseManager).getUser(any());
+
+        Mockito.doAnswer(invocation -> {
+            FindJobsManager.Callback callback = invocation.getArgument(0);
+            callback.resolve(jobs);
+            return null;
+        }).when(mockFirebaseManager).findJobs(any());
+
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
+
 
         mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
         Mockito.doAnswer(invocation -> {
             LocationPermissionManager.Listener listener = invocation.getArgument(0);
-            listener.invoke(new LocationData(0.0, 0.0, "Dalhousie University"));
+            listener.invoke(new LocationData(44.636420, -63.591188, "Dalhousie University"));
             return null;
         }).when(mockLocationPermissionManager).getLocation(any());
         LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
@@ -149,7 +159,7 @@ public class EmployeeDashboardEspressoTest {
     public void employeeSuggestedJobsTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withText("Suggested nearby jobs"))
+        Espresso.onView(withText("Suggested nearby jobs:"))
                 .check(matches(isDisplayed()));
 
         // jobs 1, 3, and 5 are the 3 most nearby jobs, the other 3 are not nearby

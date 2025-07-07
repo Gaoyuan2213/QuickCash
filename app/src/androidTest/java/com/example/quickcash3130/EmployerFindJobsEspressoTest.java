@@ -45,7 +45,7 @@ public class EmployerFindJobsEspressoTest {
         mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
         Mockito.doAnswer(invocation -> {
             LocationPermissionManager.Listener listener = invocation.getArgument(0);
-            listener.invoke(new LocationData(0.0, 0.0, "Dalhousie University"));
+            listener.invoke(new LocationData(44.636420, -63.591188, "Dalhousie University"));
             return null;
         }).when(mockLocationPermissionManager).getLocation(any());
         LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);

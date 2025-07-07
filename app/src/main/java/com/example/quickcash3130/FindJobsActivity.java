@@ -20,6 +20,7 @@ import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.UserManager;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.util.JobDistanceSortKey;
 import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
@@ -227,19 +228,6 @@ public class FindJobsActivity extends AppCompatActivity {
     }
 
 
-    /**
-     * class defines the key that is used to sort the jobs by distance, caching the expensive
-     *    distance calculation to try improving performance
-     */
-    private static class JobDistanceSortKey {
-        public JobData job;
-        public double distance;
-
-        public JobDistanceSortKey(JobData job, double distance) {
-            this.job = job;
-            this.distance = distance;
-        }
-    }
 
     /**
      * method sorts the job list, updates the job count message, and sends a signal to the adapter to update the jobs
@@ -247,29 +235,16 @@ public class FindJobsActivity extends AppCompatActivity {
      * @param latLng the location to use as the origin, and sort the jobs based on distance to
      */
     private void updateJobList(LatLng latLng) {
-        // if the location is null, no sorting can be done
+        // sort the jobs if a location is given
         if (latLng != null) {
-            // since calculating distance is expensive, cache these computations
-            ArrayList<JobDistanceSortKey> jobsDistanceSortKeys = new ArrayList<>(jobList.size());
-            for (JobData job : jobList) {
-                LatLng jobLatLng = job.getLatLng();
-                double distance = jobLatLng == null
-                        ? Double.POSITIVE_INFINITY
-                        : LocationConverterManager.calculateDistance(jobLatLng, latLng);
-                jobsDistanceSortKeys.add(new JobDistanceSortKey(job, distance));
-            }
-
-            jobsDistanceSortKeys.sort(Comparator.comparingDouble(o -> o.distance));
-
-            for (int i = 0; i < jobList.size(); i++) {
-                jobList.set(i, jobsDistanceSortKeys.get(i).job);
-            }
+            JobDistanceSortKey.sort(jobList, latLng);
         }
 
         // update the job count message
         updateJobCountDesc();
 
-        // update the recycler view to reflect this new sorting
+        // update the recycler view to reflect this new location and sorting
+        adapter.setUserLatLng(userLatLng);
         adapter.notifyDataSetChanged();
     }
 
@@ -295,7 +270,6 @@ public class FindJobsActivity extends AppCompatActivity {
     private final LocationPermissionManager.Listener getLocationListener = locationData -> {
         this.userLatLng = new LatLng(locationData.getLatitude(), locationData.getLongitude());
         this.userLocationName = locationData.getName();
-        adapter.setUserLatLng(userLatLng);
         // only update the job list if the user has already done a search
         if (hasConductedSearch) {
             updateJobList(userLatLng);

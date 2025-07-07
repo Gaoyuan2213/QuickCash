@@ -1,5 +1,7 @@
 package com.example.quickcash3130.Core;
 
+import com.google.android.gms.maps.model.LatLng;
+
 public class LocationData {
     private double latitude;
     private double longitude;
@@ -15,4 +17,10 @@ public class LocationData {
     public double getLatitude() { return latitude; }
     public double getLongitude() { return longitude; }
     public String getName() { return name; }
+
+    /**
+     * method bundles the latitude and longitude into a LatLng object
+     * @return a LatLng object of the latitude-longitude coordinate of this location data
+     */
+    public LatLng getLatLng() { return new LatLng(latitude, longitude); }
 }
