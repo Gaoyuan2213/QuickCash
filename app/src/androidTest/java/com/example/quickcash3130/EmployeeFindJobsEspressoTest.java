@@ -8,6 +8,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 
 import androidx.test.core.app.ActivityScenario;
@@ -32,7 +33,6 @@ import org.mockito.Mockito;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 public class EmployeeFindJobsEspressoTest {
@@ -168,6 +168,10 @@ public class EmployeeFindJobsEspressoTest {
     public void employeeFindJobsNoSearchTest() {
         Espresso.closeSoftKeyboard();
 
+        // make sure text stating search does not exist, since have not searched yet
+        Espresso.onView(withText("No jobs matched your search"))
+                .check(doesNotExist());
+
         for (int i = 1; i <= 6; i++) {
             Espresso.onView(withText(String.format("Job %d", i)))
                 .check(doesNotExist());
@@ -182,6 +186,9 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withText("Search"))
             .perform(click());
+
+        Espresso.onView(withText("6 jobs matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i = 1; i <= 6; i++) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -206,6 +213,9 @@ public class EmployeeFindJobsEspressoTest {
 
         Espresso.onView(withText("Search"))
                 .perform(click());
+
+        Espresso.onView(withText("2 jobs matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i : new int[] { 3, 6 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -236,6 +246,9 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.onView(withText("Search"))
                 .perform(click());
 
+        Espresso.onView(withText("3 jobs matched your search"))
+                .check(matches(isDisplayed()));
+
         for (int i : new int[] { 1, 3, 5 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
                     .perform(RecyclerViewActions.scrollTo(
@@ -264,6 +277,9 @@ public class EmployeeFindJobsEspressoTest {
 
         Espresso.onView(withText("Search"))
                 .perform(click());
+
+        Espresso.onView(withText("2 jobs matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i : new int[] { 2, 6 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -298,6 +314,9 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.onView(withText("Search"))
                 .perform(click());
 
+        Espresso.onView(withText("1 job matched your search"))
+                .check(matches(isDisplayed()));
+
         for (int i : new int[] { 3 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
                     .perform(RecyclerViewActions.scrollTo(
@@ -330,6 +349,9 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.onView(withText("Search"))
                 .perform(click());
 
+        Espresso.onView(withText("1 job matched your search"))
+                .check(matches(isDisplayed()));
+
         for (int i : new int[] { 6 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
                     .perform(RecyclerViewActions.scrollTo(
@@ -361,6 +383,9 @@ public class EmployeeFindJobsEspressoTest {
 
         Espresso.onView(withText("Search"))
                 .perform(click());
+
+        Espresso.onView(withText("1 job matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i : new int[] { 3 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -396,6 +421,9 @@ public class EmployeeFindJobsEspressoTest {
 
         Espresso.onView(withText("Search"))
                 .perform(click());
+
+        Espresso.onView(withText("No jobs matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i = 1; i <= 6; i++) {
             Espresso.onView(withText(String.format("Job %d", i)))
