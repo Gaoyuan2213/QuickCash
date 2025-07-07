@@ -261,7 +261,10 @@ public class EmployeeFindJobsUITest {
         UiObject2 job1Posting = jobPostingsList.scrollUntil(Direction.DOWN, Until.findObject(By.text("Job 1")));
         job1Posting.click();
 
-        UiObject2 viewOnMapBtn = device.wait(Until.findObject(By.text("View on Map")), LAUNCH_TIMEOUT);
+        // since there is a button named 'View on Map' on the previous page as well, need to make sure changed pages
+        device.wait(Until.hasObject(By.text("Apply Now")), LAUNCH_TIMEOUT);
+
+        UiObject2 viewOnMapBtn = device.findObject(By.text("View on Map"));
         viewOnMapBtn.click();
 
         UiObject2 mapMarker = device.wait(Until.findObject(By.descContains("Bedford")), LAUNCH_TIMEOUT);

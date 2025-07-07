@@ -33,10 +33,12 @@ public class FindJobsActivity extends AppCompatActivity {
     private EditText findJobsLocationText;
     private EditText findJobsKeywordsText;
     private Button findJobsSubmitBtn;
+    private Button findJobsUseYourLocationBtn;
     private RecyclerView recyclerView;
     private JobAdapter adapter;
     private List<JobData> jobList;
     private LatLng userLatLng; // the location of the user most recently detected, used for sorting
+    private String userLocationName; // the name of the user's location, used for 'use your location' button
     private static final double LOCATION_FILTER_MAX_DISTANCE = 20; // max distance is 10 km away
 
     @Override
@@ -46,6 +48,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
         getViewElements();
         initFindJobsSubmitBtn();
+        initFindJobsUseYourLocationBtn();
     }
 
     @Override
@@ -96,6 +99,7 @@ public class FindJobsActivity extends AppCompatActivity {
         findJobsLocationText = findViewById(R.id.findJobsLocationText);
         findJobsKeywordsText = findViewById(R.id.findJobsKeywordsText);
         findJobsSubmitBtn = findViewById(R.id.findJobsSubmitBtn);
+        findJobsUseYourLocationBtn = findViewById(R.id.findJobsUseYourLocationBtn);
 
         recyclerView = findViewById(R.id.jobRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -121,6 +125,21 @@ public class FindJobsActivity extends AppCompatActivity {
             String[] keywords = keywordsString.split("\\s+");
 
             loadJobs(category, location, keywords);
+        });
+    }
+
+    /**
+     * method initializes the find jobs use your location button to fill location filter with
+     *    current location on click, or inform the user that the location could not be fetched
+     */
+    private void initFindJobsUseYourLocationBtn() {
+        findJobsUseYourLocationBtn.setOnClickListener(v -> {
+            if (userLocationName == null) {
+                Toast.makeText(FindJobsActivity.this, "Could not get location", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            findJobsLocationText.setText(userLocationName);
         });
     }
 
@@ -245,6 +264,7 @@ public class FindJobsActivity extends AppCompatActivity {
      */
     private final LocationPermissionManager.Listener getLocationListener = locationData -> {
         this.userLatLng = new LatLng(locationData.getLatitude(), locationData.getLongitude());
+        this.userLocationName = locationData.getName();
         adapter.setUserLatLng(userLatLng);
         sortJobList(userLatLng);
     };
