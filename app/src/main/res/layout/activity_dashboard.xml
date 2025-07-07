@@ -16,7 +16,7 @@
 
     <TextView
         android:id="@+id/roleTextView"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:text="Loading role..."
@@ -24,7 +24,7 @@
 
     <TextView
         android:id="@+id/welcomeTextView"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Welcome"
         android:text="Welcome!"
@@ -32,7 +32,7 @@
 
     <TextView
         android:id="@+id/locationTextView"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="📍 Detecting your location for nearby jobs..."
@@ -42,7 +42,7 @@
         android:id="@+id/findJobBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="25dp"
+        android:layout_marginTop="24dp"
         android:text="Find a job"
         android:visibility="gone" />
 
@@ -59,4 +59,35 @@
         android:layout_height="wrap_content"
         android:text="My Jobs"
         android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/suggestedJobsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/suggestedJobsDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Suggested nearby jobs:"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/suggestedJobsStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Loading..." />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/suggestedJobsRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fadeScrollbars="false"
+            android:scrollbars="vertical" />
+    </LinearLayout>
+
 </LinearLayout>

@@ -2,19 +2,23 @@ package com.example.quickcash3130;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
+import android.widget.LinearLayout;
 
+import androidx.cardview.widget.CardView;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.Direction;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
@@ -56,52 +60,79 @@ public class EmployeeFindJobsUITest {
 
         List<JobData> jobs = new ArrayList<>();
         jobs.add(new JobData(
-            "1",
-            "1",
-            "Job 1",
-            "lorem",
-            "Babysitter",
-            "duration"
+                "1",
+                "1",
+                "Job 1",
+                "I have a 2-year old toddler who needs to be watched from 1pm to 4pm every " +
+                        "Tuesday and Friday. I also have a Pomeranian dog who is very active, so be aware",
+                "Babysitter",
+                "6 months",
+                44.721275,
+                -63.707527,
+                "Bedford"
         ));
         jobs.add(new JobData(
-            "2",
-            "2",
-            "Job 2",
-            "lorem",
-            "Pet Walker",
-            "duration"
+                "2",
+                "2",
+                "Job 2",
+                "I have a pet German Shepherd dog who needs to go out on a walk twice a day. " +
+                        "I am able to do most morning walks, but night walks I am sometimes unable to go " +
+                        "and so would love some help. Any time from 4pm to 8pm would get great, a 1km course.",
+                "Pet Walker",
+                "1 year",
+                45.344850,
+                -63.299531,
+                "Truro"
         ));
         jobs.add(new JobData(
-            "3",
-            "3",
-            "Job 3",
-            "lorem",
-            "Grocery Shopper",
-            "duration"
+                "3",
+                "3",
+                "Job 3",
+                "I would like someone to do my weekly grocery shopping for me, I live walking distance " +
+                        "from a grocery store and so it would not be too difficult. I will provide a list of what I " +
+                        "need that week. Any time would work as long as you are consistent every week.",
+                "Grocery Shopper",
+                "1 month",
+                44.636420,
+                -63.591188,
+                "Dalhousie University"
         ));
         jobs.add(new JobData(
-            "4",
-            "4",
-            "Job 4",
-            "lorem",
-            "Babysitter",
-            "duration"
+                "4",
+                "4",
+                "Job 4",
+                "I have twins, 6 months old, who need to be watched while I go shopping (twice a week). " +
+                        "They're normally asleep, so it isn't a difficult task, I just need you to make sure they don't run away.",
+                "Babysitter",
+                "1 month",
+                45.346262,
+                -73.421105,
+                "Montreal"
         ));
         jobs.add(new JobData(
-            "5",
-            "5",
-            "Job 5",
-            "lorem",
-            "Pet Walker",
-            "duration"
+                "5",
+                "5",
+                "Job 5",
+                "I have a pet chicken who needs to be waked every other day. He has a favorite " +
+                        "300 meter course so I would like you to follow that. Times are flexible ",
+                "Pet Walker",
+                "2 months",
+                44.667293,
+                -63.570086,
+                "Dartmouth"
         ));
         jobs.add(new JobData(
-            "6",
-            "6",
-            "Job 6",
-            "lorem",
-            "Grocery Shopper",
-            "duration"
+                "6",
+                "6",
+                "Job 6",
+                "I have a pet dog who is very active, and so I would like someone to do " +
+                        "shopping for him. I need a new bag of dog food every week, and occasionally " +
+                        "a new harness or leash to talk him on walks.",
+                "Grocery Shopper",
+                "indefinite",
+                21.174285,
+                -77.370428,
+                "Cuba"
         ));
 
 
@@ -125,7 +156,7 @@ public class EmployeeFindJobsUITest {
         mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
         Mockito.doAnswer(invocation -> {
             LocationPermissionManager.Listener listener = invocation.getArgument(0);
-            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            listener.invoke(new LocationData(44.636420, -63.591188, "Dalhousie University"));
             return null;
         }).when(mockLocationPermissionManager).getLocation(any());
         LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
@@ -166,52 +197,78 @@ public class EmployeeFindJobsUITest {
         UiObject2 searchBtn = device.wait(Until.findObject(By.text("Search")), LAUNCH_TIMEOUT);
         searchBtn.click();
 
-        UiObject2 recyclerCards = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
-        UiObject2 firstCard = recyclerCards.getChildren().get(0);
-
-        firstCard.click();
+        UiObject2 jobPostingsList = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
+        UiObject2 job1Posting = jobPostingsList.scrollUntil(Direction.DOWN, Until.findObject(By.text("Job 1")));
+        job1Posting.click();
 
         // Checks all the values are present.
         // Gets the title ID
-        assertNotNull("Job NOT FOUND!", device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobTitleText")), LAUNCH_TIMEOUT));
+        assertNotNull("Job NOT FOUND!", device.wait(Until.findObject(By.text("Job 1")), LAUNCH_TIMEOUT));
         // Finds the description
-        assertNotNull("Description NOT FOUND!", device.wait(Until.findObject(By.textContains("Description")), LAUNCH_TIMEOUT));
+        assertNotNull("Description NOT FOUND!", device.wait(Until.findObject(By.textContains(
+                "I have a 2-year old toddler who needs to be watched from 1pm to 4pm every " +
+                "Tuesday and Friday. I also have a Pomeranian dog who is very active, so be aware"
+        )), LAUNCH_TIMEOUT));
         // Finds the category
-        assertNotNull("Category NOT FOUND!", device.wait(Until.findObject(By.textContains("Category")), LAUNCH_TIMEOUT));
+        assertNotNull("Category NOT FOUND!", device.wait(Until.findObject(By.textContains("Babysitter")), LAUNCH_TIMEOUT));
         // Finds the listed location
-        assertNotNull("Location NOT FOUND!", device.wait(Until.findObject(By.textContains("Location")), LAUNCH_TIMEOUT));
+        assertNotNull("Location NOT FOUND!", device.wait(Until.findObject(By.textContains("Bedford")), LAUNCH_TIMEOUT));
         // Finds the duration.
-        assertNotNull("Duration NOT FOUND!", device.wait(Until.findObject(By.textContains("Duration")), LAUNCH_TIMEOUT));
+        assertNotNull("Duration NOT FOUND!", device.wait(Until.findObject(By.textContains("6 months")), LAUNCH_TIMEOUT));
         // Finds the "Apply Now" button
-        assertNotNull("Can't find \"Apply Now\" button!", device.wait(Until.findObject(By.textContains("Apply Now")), LAUNCH_TIMEOUT));
+        assertNotNull("Can't find \"Apply Now\" button!", device.wait(Until.findObject(By.text("Apply Now")), LAUNCH_TIMEOUT));
     }
 
     /**
-     * test if the 'view on map' button is reachable
+     * test if the 'view on map' button on the job postings page correctly shows the marker on the screen
      */
     @Test
-    public void testViewButtonWorks() {
+    public void jobPostingViewOnMapTest() {
         UiObject2 findJobBtn = device.wait(Until.findObject(By.text("Find a job")), LAUNCH_TIMEOUT);
         findJobBtn.click();
 
         UiObject2 searchBtn = device.wait(Until.findObject(By.text("Search")), LAUNCH_TIMEOUT);
         searchBtn.click();
 
-        UiObject2 recyclerCards = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
-        UiObject2 firstCard = recyclerCards.getChildren().get(0);
+        UiObject2 jobPostingsList = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
+        UiObject2 job1ViewOnMapBtn = jobPostingsList.scrollUntil(Direction.DOWN, Until.findObject(
+                // find the 'view on map' button in the same posting container as Job 1
+                By.text("View on Map").hasAncestor(
+                    By.res(LAUNCHER_PACKAGE, "jobPostingContainer").hasDescendant(
+                            By.text("Job 1")
+                    )
+                )
+        ));
+        job1ViewOnMapBtn.click();
 
-        firstCard.click();
+        UiObject2 mapMarker = device.wait(Until.findObject(By.descContains("Bedford")), LAUNCH_TIMEOUT);
+        mapMarker.click();
+        assertNotNull("Map marker was not found", mapMarker);
+    }
 
-        UiObject2 viewOnMap = device.wait(Until.findObject(By.text("View on Map")), LAUNCH_TIMEOUT);
-        String viewOnMapResId = viewOnMap.getResourceName();
+    /**
+     * test if the 'view on map' button on the job details page correctly shows the marker on the screen
+     */
+    @Test
+    public void jobDetailsViewOnMapTest() {
+        UiObject2 findJobBtn = device.wait(Until.findObject(By.text("Find a job")), LAUNCH_TIMEOUT);
+        findJobBtn.click();
 
-        // // With this uncommented, the test passes.
-        // // This implies the check for a new screen does work.
-        // device.pressBack(); // Don't uncomment!
+        UiObject2 searchBtn = device.wait(Until.findObject(By.text("Search")), LAUNCH_TIMEOUT);
+        searchBtn.click();
 
-        // Ensures that the view is different before & after clicking "View on Map"
-        assertNull("We can still see the \"View on Map\" button (likely didn't change activities!)",
-                device.wait(Until.findObject(By.res(viewOnMapResId)), LAUNCH_TIMEOUT)
-        );
+        UiObject2 jobPostingsList = device.wait(Until.findObject(By.res(LAUNCHER_PACKAGE, "jobRecyclerView")), LAUNCH_TIMEOUT);
+        UiObject2 job1Posting = jobPostingsList.scrollUntil(Direction.DOWN, Until.findObject(By.text("Job 1")));
+        job1Posting.click();
+
+        // since there is a button named 'View on Map' on the previous page as well, need to make sure changed pages
+        device.wait(Until.hasObject(By.text("Apply Now")), LAUNCH_TIMEOUT);
+
+        UiObject2 viewOnMapBtn = device.findObject(By.text("View on Map"));
+        viewOnMapBtn.click();
+
+        UiObject2 mapMarker = device.wait(Until.findObject(By.descContains("Bedford")), LAUNCH_TIMEOUT);
+        mapMarker.click();
+        assertNotNull("Map marker was not found", mapMarker);
     }
 }

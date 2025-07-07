@@ -1,8 +1,10 @@
 package com.example.quickcash3130;
 
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 
@@ -47,7 +49,7 @@ public class EmployerDashboardEspressoTest {
         mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
         Mockito.doAnswer(invocation -> {
             LocationPermissionManager.Listener listener = invocation.getArgument(0);
-            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            listener.invoke(new LocationData(44.636420, -63.591188, "Dalhousie University"));
             return null;
         }).when(mockLocationPermissionManager).getLocation(any());
         LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
@@ -62,10 +64,23 @@ public class EmployerDashboardEspressoTest {
         LocationPermissionManager.dropInstance();
     }
 
+    /**
+     * test checks if employer cannot view the 'find a job' button
+     */
     @Test
-    public void employerCannotViewSearchBtnTest() {
+    public void employerCannotViewFindJobBtnTest() {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withId(R.id.findJobBtn))
             .check((matches(not(isDisplayed()))));
+    }
+
+    /**
+     * test checks if employer cannot view the suggested jobs
+     */
+    @Test
+    public void employerCannotViewSuggestedJobsTest() {
+        Espresso.closeSoftKeyboard();
+        Espresso.onView(withText("Suggested nearby jobs"))
+            .check(doesNotExist());
     }
 }

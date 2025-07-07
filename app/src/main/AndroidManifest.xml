@@ -16,6 +16,14 @@
         android:theme="@style/Theme.QuickCash3130"
         tools:targetApi="31">
 
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCiBmeoX6ELy44tXNHtm5JryHThd_fR6AI " />
+
+        <activity
+            android:name=".ViewOnMapsActivity"
+            android:exported="false"
+            android:label="@string/title_activity_view_on_maps" />
         <activity
             android:name=".PasswordResetForm"
             android:exported="false" />
@@ -34,7 +42,6 @@
         <activity
             android:name=".MainActivity"
             android:exported="true">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -49,17 +56,15 @@
             android:exported="false" is good practice here as this activity
             is likely only launched from within your app.
         -->
-
-        <activity android:name=".ConfirmEmailRoleSwitchActivity" />
-
+        <activity
+            android:name=".ConfirmEmailRoleSwitchActivity"
+            android:exported="false" />
         <activity
             android:name=".PostJobActivity"
             android:exported="false" />
-
         <activity
             android:name=".FindJobsActivity"
             android:exported="false" />
-
         <activity
             android:name=".EmployerPostings"
             android:exported="false" />
@@ -70,4 +75,5 @@
 
 
     </application>
+
 </manifest>

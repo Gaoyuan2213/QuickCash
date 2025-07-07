@@ -32,7 +32,6 @@ import org.mockito.Mockito;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 public class EmployeeFindJobsEspressoTest {
@@ -146,7 +145,7 @@ public class EmployeeFindJobsEspressoTest {
         mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
         Mockito.doAnswer(invocation -> {
             LocationPermissionManager.Listener listener = invocation.getArgument(0);
-            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            listener.invoke(new LocationData(44.636420, -63.591188, "Dalhousie University"));
             return null;
         }).when(mockLocationPermissionManager).getLocation(any());
         LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
@@ -168,6 +167,10 @@ public class EmployeeFindJobsEspressoTest {
     public void employeeFindJobsNoSearchTest() {
         Espresso.closeSoftKeyboard();
 
+        // make sure text stating search does not exist, since have not searched yet
+        Espresso.onView(withText("No jobs matched your search"))
+                .check(doesNotExist());
+
         for (int i = 1; i <= 6; i++) {
             Espresso.onView(withText(String.format("Job %d", i)))
                 .check(doesNotExist());
@@ -182,6 +185,9 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.closeSoftKeyboard();
         Espresso.onView(withText("Search"))
             .perform(click());
+
+        Espresso.onView(withText("6 jobs matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i = 1; i <= 6; i++) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -206,6 +212,9 @@ public class EmployeeFindJobsEspressoTest {
 
         Espresso.onView(withText("Search"))
                 .perform(click());
+
+        Espresso.onView(withText("2 jobs matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i : new int[] { 3, 6 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -236,6 +245,9 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.onView(withText("Search"))
                 .perform(click());
 
+        Espresso.onView(withText("3 jobs matched your search"))
+                .check(matches(isDisplayed()));
+
         for (int i : new int[] { 1, 3, 5 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
                     .perform(RecyclerViewActions.scrollTo(
@@ -264,6 +276,9 @@ public class EmployeeFindJobsEspressoTest {
 
         Espresso.onView(withText("Search"))
                 .perform(click());
+
+        Espresso.onView(withText("2 jobs matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i : new int[] { 2, 6 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -298,6 +313,9 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.onView(withText("Search"))
                 .perform(click());
 
+        Espresso.onView(withText("1 job matched your search"))
+                .check(matches(isDisplayed()));
+
         for (int i : new int[] { 3 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
                     .perform(RecyclerViewActions.scrollTo(
@@ -330,6 +348,9 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.onView(withText("Search"))
                 .perform(click());
 
+        Espresso.onView(withText("1 job matched your search"))
+                .check(matches(isDisplayed()));
+
         for (int i : new int[] { 6 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
                     .perform(RecyclerViewActions.scrollTo(
@@ -361,6 +382,9 @@ public class EmployeeFindJobsEspressoTest {
 
         Espresso.onView(withText("Search"))
                 .perform(click());
+
+        Espresso.onView(withText("1 job matched your search"))
+                .check(matches(isDisplayed()));
 
         for (int i : new int[] { 3 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
@@ -397,9 +421,26 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.onView(withText("Search"))
                 .perform(click());
 
+        Espresso.onView(withText("No jobs matched your search"))
+                .check(matches(isDisplayed()));
+
         for (int i = 1; i <= 6; i++) {
             Espresso.onView(withText(String.format("Job %d", i)))
                     .check(doesNotExist());
         }
+    }
+
+    /**
+     * test checks that clicking the 'use your location?' button correctly enters the location in the filter
+     */
+    @Test
+    public void employeeFindJobsUseYourLocationBtnTest() {
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withText("Use your location?"))
+                .perform(click());
+
+        Espresso.onView(withId(R.id.findJobsLocationText))
+                .check(matches(withText("Dalhousie University")));
     }
 }

@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,11 +20,11 @@ import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.UserManager;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.util.JobDistanceSortKey;
 import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
 
 
@@ -33,11 +34,15 @@ public class FindJobsActivity extends AppCompatActivity {
     private EditText findJobsLocationText;
     private EditText findJobsKeywordsText;
     private Button findJobsSubmitBtn;
+    private Button findJobsUseYourLocationBtn;
+    private TextView findJobsCountDesc;
     private RecyclerView recyclerView;
     private JobAdapter adapter;
     private List<JobData> jobList;
     private LatLng userLatLng; // the location of the user most recently detected, used for sorting
-    private static final double LOCATION_FILTER_MAX_DISTANCE = 20; // max distance is 10 km away
+    private String userLocationName; // the name of the user's location, used for 'use your location' button
+    private boolean hasConductedSearch = false; // when false, no jobs nor job count message should appear
+    private static final double LOCATION_FILTER_MAX_DISTANCE_KM = 20; // max distance is 20 km away
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +51,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
         getViewElements();
         initFindJobsSubmitBtn();
+        initFindJobsUseYourLocationBtn();
     }
 
     @Override
@@ -90,6 +96,8 @@ public class FindJobsActivity extends AppCompatActivity {
         findJobsLocationText = findViewById(R.id.findJobsLocationText);
         findJobsKeywordsText = findViewById(R.id.findJobsKeywordsText);
         findJobsSubmitBtn = findViewById(R.id.findJobsSubmitBtn);
+        findJobsUseYourLocationBtn = findViewById(R.id.findJobsUseYourLocationBtn);
+        findJobsCountDesc = findViewById(R.id.findJobsCountDesc);
 
         recyclerView = findViewById(R.id.jobRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -119,6 +127,21 @@ public class FindJobsActivity extends AppCompatActivity {
     }
 
     /**
+     * method initializes the find jobs use your location button to fill location filter with
+     *    current location on click, or inform the user that the location could not be fetched
+     */
+    private void initFindJobsUseYourLocationBtn() {
+        findJobsUseYourLocationBtn.setOnClickListener(v -> {
+            if (userLocationName == null) {
+                Toast.makeText(FindJobsActivity.this, "Could not get location", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            findJobsLocationText.setText(userLocationName);
+        });
+    }
+
+    /**
      * method loads jobs from the Firebase
      * @param category the category filter for the jobs, or null for no filtering
      * @param locationName the nearby location filter for the jobs, or null for no filtering
@@ -126,6 +149,10 @@ public class FindJobsActivity extends AppCompatActivity {
      */
     private void loadJobs(String category, String locationName, String[] keywords) {
         LatLng location = getLocationLatLng(locationName);
+
+        // if the location name is given but the location coordinates could not be found,
+        //    the user-entered location is wrong and the filtering cannot be done. Terminate the search
+        if (locationName != null && location == null) { return; }
 
         FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
@@ -139,7 +166,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
                     // if a location filter is given, and this job is further than the max distance or does not have a location, do not show
                     boolean isLocationFiltered = location != null && (jobLatLng == null ||
-                            LocationConverterManager.calculateDistanceKm(jobLatLng, location) > LOCATION_FILTER_MAX_DISTANCE);
+                            LocationConverterManager.calculateDistanceKm(jobLatLng, location) > LOCATION_FILTER_MAX_DISTANCE_KM);
 
                     // if a keywords filter is given and any keyword is not in the job description, do not show
                     boolean isKeywordsFiltered = Arrays.stream(keywords).anyMatch(
@@ -152,14 +179,16 @@ public class FindJobsActivity extends AppCompatActivity {
                     }
                 }
 
-                // if a location filter is not given, sort by the user's location if accessible
+                // update the job list
                 if (location == null) {
-                    sortJobList(userLatLng);
-
-                // if a location filter is given, sort by this location
+                    // if a location filter is not given, sort by the user's location if accessible
+                    updateJobList(userLatLng);
                 } else {
-                    sortJobList(location);
+                    // if a location filter is given, sort by this location
+                    updateJobList(location);
                 }
+
+                hasConductedSearch = true; // search was successful, so set flag to true
             }
 
             @Override
@@ -173,7 +202,7 @@ public class FindJobsActivity extends AppCompatActivity {
      * method gets a location's latitude-longitude coordinate from its name, or null if not found
      * it also informs the user if the location could not be found, via toast message
      * @param locationName the name of the location
-     * @return the latitude-longitude coordinate, or null if not found
+     * @return the lat-lng coords, or null if the location is not given or could not be found
      */
     private LatLng getLocationLatLng(String locationName) {
         if (locationName == null) { return null; }
@@ -192,46 +221,40 @@ public class FindJobsActivity extends AppCompatActivity {
     }
 
 
-    /**
-     * class defines the key that is used to sort the jobs by distance, caching the expensive
-     *    distance calculation to try improving performance
-     */
-    private static class JobDistanceSortKey {
-        public JobData job;
-        public double distance;
 
-        public JobDistanceSortKey(JobData job, double distance) {
-            this.job = job;
-            this.distance = distance;
+    /**
+     * method sorts the job list, updates the job count message, and sends a signal to the adapter to update the jobs
+     * intended to be called every time the job list changes, or the user's location changes and requires resorting
+     * @param latLng the location to use as the origin, and sort the jobs based on distance to
+     */
+    private void updateJobList(LatLng latLng) {
+        // sort the jobs if a location is given
+        if (latLng != null) {
+            JobDistanceSortKey.sort(jobList, latLng);
         }
+
+        // update the job count message
+        updateJobCountDesc();
+
+        // update the recycler view to reflect this new location and sorting
+        adapter.setUserLatLng(userLatLng);
+        adapter.notifyDataSetChanged();
     }
 
     /**
-     * method sorts the job list, and sends a signal to the adapter to update the jobs
-     * @param latLng the location to use as the origin, and sort the jobs based on distance to
+     * method updates the message showing the number of jobs that matched the search
      */
-    private void sortJobList(LatLng latLng) {
-        // if the location is null, no sorting can be done
-        if (latLng != null) {
-            // since calculating distance is expensive, cache these computations
-            ArrayList<JobDistanceSortKey> jobsDistanceSortKeys = new ArrayList<>(jobList.size());
-            for (JobData job : jobList) {
-                LatLng jobLatLng = job.getLatLng();
-                double distance = jobLatLng == null
-                        ? Double.POSITIVE_INFINITY
-                        : LocationConverterManager.calculateDistanceKm(jobLatLng, latLng);
-                jobsDistanceSortKeys.add(new JobDistanceSortKey(job, distance));
-            }
-
-            jobsDistanceSortKeys.sort(Comparator.comparingDouble(o -> o.distance));
-
-            for (int i = 0; i < jobList.size(); i++) {
-                jobList.set(i, jobsDistanceSortKeys.get(i).job);
-            }
+    private void updateJobCountDesc() {
+        int jobCount = jobList.size();
+        String jobCountMessage;
+        if (jobCount == 0) {
+            jobCountMessage = "No jobs matched your search";
+        } else if (jobCount == 1) {
+            jobCountMessage = "1 job matched your search";
+        } else {
+            jobCountMessage = String.format("%d jobs matched your search", jobCount);
         }
-
-        // update the recycler view to reflect this new sorting
-        adapter.notifyDataSetChanged();
+        findJobsCountDesc.setText(jobCountMessage);
     }
 
     /**
@@ -239,7 +262,10 @@ public class FindJobsActivity extends AppCompatActivity {
      */
     private final LocationPermissionManager.Listener getLocationListener = locationData -> {
         this.userLatLng = new LatLng(locationData.getLatitude(), locationData.getLongitude());
-        adapter.setUserLatLng(userLatLng);
-        sortJobList(userLatLng);
+        this.userLocationName = locationData.getName();
+        // only update the job list if the user has already done a search
+        if (hasConductedSearch) {
+            updateJobList(userLatLng);
+        }
     };
 }
