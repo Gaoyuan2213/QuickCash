@@ -42,7 +42,6 @@ public class FindJobsManager {
                     if (job != null) {
                         jobs.add(job);
                     }
-                    Log.d("AA", "" + job.latitude);
                 }
                 callback.resolve(jobs);
             }

@@ -22,6 +22,7 @@ import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
@@ -30,6 +31,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
     private EditText findJobsCategoryText;
     private EditText findJobsLocationText;
+    private EditText findJobsKeywordsText;
     private Button findJobsSubmitBtn;
     private RecyclerView recyclerView;
     private JobAdapter adapter;
@@ -86,6 +88,7 @@ public class FindJobsActivity extends AppCompatActivity {
     private void getViewElements() {
         findJobsCategoryText = findViewById(R.id.findJobsCategoryText);
         findJobsLocationText = findViewById(R.id.findJobsLocationText);
+        findJobsKeywordsText = findViewById(R.id.findJobsKeywordsText);
         findJobsSubmitBtn = findViewById(R.id.findJobsSubmitBtn);
 
         recyclerView = findViewById(R.id.jobRecyclerView);
@@ -108,7 +111,10 @@ public class FindJobsActivity extends AppCompatActivity {
             String location = findJobsLocationText.getText().toString().trim();
             if (location.isBlank()) { location = null; }
 
-            loadJobs(category, location);
+            String keywordsString = findJobsKeywordsText.getText().toString().trim();
+            String[] keywords = keywordsString.split("\\s+");
+
+            loadJobs(category, location, keywords);
         });
     }
 
@@ -116,39 +122,32 @@ public class FindJobsActivity extends AppCompatActivity {
      * method loads jobs from the Firebase
      * @param category the category filter for the jobs, or null for no filtering
      * @param locationName the nearby location filter for the jobs, or null for no filtering
+     * @param keywords a list of the keywords that must be in the job description, or empty for no filtering
      */
-    private void loadJobs(String category, String locationName) {
-        LatLng fetchedLocation = null;
-        if (locationName != null) {
-            fetchedLocation = LocationConverterManager.getLocationLatLngFromName(this, locationName);
-            if (fetchedLocation == null) {
-                Toast.makeText(
-                        FindJobsActivity.this,
-                        String.format("Could not find location '%s'", locationName),
-                        Toast.LENGTH_SHORT
-                ).show();
-                return;
-            }
-        }
-        LatLng location = fetchedLocation;
+    private void loadJobs(String category, String locationName, String[] keywords) {
+        LatLng location = getLocationLatLng(locationName);
 
         FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
             public void resolve(List<JobData> jobs) {
                 jobList.clear();
                 for (JobData job : jobs) {
-                    LatLng jobLatLng = job.latitude == 0.0 && job.longitude == 0.0
-                            ? null
-                            : new LatLng(job.latitude, job.longitude);
+                    LatLng jobLatLng = job.getLatLng();
 
                     // if a category filter is given and this job does not match, do not show
-                    boolean isCategoryOkay = category == null || job.category.equalsIgnoreCase(category);
+                    boolean isCategoryFiltered = category != null && !job.category.equalsIgnoreCase(category);
 
-                    // if a location filter is given and this job is further than the max distance, do not show
-                    boolean isLocationOkay = location == null || (jobLatLng != null &&
-                            LocationConverterManager.calculateDistanceKm(jobLatLng, location) <= LOCATION_FILTER_MAX_DISTANCE);
+                    // if a location filter is given, and this job is further than the max distance or does not have a location, do not show
+                    boolean isLocationFiltered = location != null && (jobLatLng == null ||
+                            LocationConverterManager.calculateDistanceKm(jobLatLng, location) > LOCATION_FILTER_MAX_DISTANCE);
 
-                    if (isCategoryOkay && isLocationOkay) {
+                    // if a keywords filter is given and any keyword is not in the job description, do not show
+                    boolean isKeywordsFiltered = Arrays.stream(keywords).anyMatch(
+                        keyword -> !job.description.toLowerCase().contains(keyword)
+                    );
+
+                    // if none of the above filtered out this job, show the job
+                    if (!isCategoryFiltered && !isLocationFiltered && !isKeywordsFiltered) {
                         jobList.add(job);
                     }
                 }
@@ -170,8 +169,34 @@ public class FindJobsActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * method gets a location's latitude-longitude coordinate from its name, or null if not found
+     * it also informs the user if the location could not be found, via toast message
+     * @param locationName the name of the location
+     * @return the latitude-longitude coordinate, or null if not found
+     */
+    private LatLng getLocationLatLng(String locationName) {
+        if (locationName == null) { return null; }
 
-    private class JobDistanceSortKey {
+        LatLng latLng = LocationConverterManager.getLocationLatLngFromName(this, locationName);
+        if (latLng == null) {
+            Toast.makeText(
+                FindJobsActivity.this,
+                String.format("Could not find location '%s'", locationName),
+                Toast.LENGTH_SHORT
+            ).show();
+            return null;
+        }
+
+        return latLng;
+    }
+
+
+    /**
+     * class defines the key that is used to sort the jobs by distance, caching the expensive
+     *    distance calculation to try improving performance
+     */
+    private static class JobDistanceSortKey {
         public JobData job;
         public double distance;
 
@@ -181,6 +206,10 @@ public class FindJobsActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * method sorts the job list, and sends a signal to the adapter to update the jobs
+     * @param latLng the location to use as the origin, and sort the jobs based on distance to
+     */
     private void sortJobList(LatLng latLng) {
         // if the location is null, no sorting can be done
         if (latLng != null) {
@@ -205,7 +234,10 @@ public class FindJobsActivity extends AppCompatActivity {
         adapter.notifyDataSetChanged();
     }
 
-    private LocationPermissionManager.Listener getLocationListener = locationData -> {
+    /**
+     * the listener for getting the location
+     */
+    private final LocationPermissionManager.Listener getLocationListener = locationData -> {
         this.userLatLng = new LatLng(locationData.getLatitude(), locationData.getLongitude());
         adapter.setUserLatLng(userLatLng);
         sortJobList(userLatLng);
