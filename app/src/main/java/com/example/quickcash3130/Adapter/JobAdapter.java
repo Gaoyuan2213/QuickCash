@@ -2,12 +2,14 @@ package com.example.quickcash3130.Adapter;
 
 import android.content.Context;
 import android.content.Intent;
+import android.text.Layout;
 import android.util.Log; // Import Log
 import android.location.Location;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast; // Import Toast for error handling
 
@@ -72,18 +74,34 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         holder.category.setText("Category: " + job.category);
         holder.duration.setText("Duration: " + job.duration);
 
-        // Show distance if user location is available and job has location
+        // if the job location is not given, hide the location info section
         LatLng jobLatLng = job.getLatLng();
-        if (userLatLng != null && jobLatLng != null) {
-            double distance = LocationConverterManager.calculateDistance(userLatLng, jobLatLng);
-            holder.distance.setText(String.format("Distance: %.1f km", distance));
-            holder.distance.setVisibility(View.VISIBLE);
-            holder.viewOnMap.setVisibility(View.VISIBLE);
+        if (jobLatLng == null) {
+            holder.locationContainer.setVisibility(View.GONE);
+
+        // if the job location is given, populate the location, view on map button, and distance if computable
         } else {
-            holder.distance.setVisibility(View.GONE);
-            holder.viewOnMap.setVisibility(View.GONE);
+            holder.locationContainer.setVisibility(View.VISIBLE);
+
+            // display the name of the location, or the lat-long coords if not given
+            String locationName = job.locationName == null
+                ? String.format("(%.2f, %.2f)", jobLatLng.latitude, jobLatLng.longitude)
+                : job.locationName;
+            holder.location.setText("Location: " + locationName);
+
+            // if the user has not given their location, cannot compute distance so hide
+            if (userLatLng == null) {
+                holder.distance.setVisibility(View.GONE);
+
+            // if the user has given location, compute distance and display
+            } else {
+                holder.distance.setVisibility(View.VISIBLE);
+                double distance = LocationConverterManager.calculateDistance(userLatLng, jobLatLng);
+                holder.distance.setText(String.format("Distance: %.1f km", distance));
+            }
         }
 
+        // set the item to go to the job details page on click
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(context, JobDetailsActivity.class);
 
@@ -109,6 +127,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             context.startActivity(intent);
         });
 
+        // set the view on map button to go to the map page on click
         holder.viewOnMap.setOnClickListener(v -> {
             Intent intent = new Intent(context, ViewOnMapsActivity.class);
             intent.putExtra("latitude", job.latitude);
@@ -127,6 +146,8 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         TextView title;
         TextView category;
         TextView duration;
+        LinearLayout locationContainer;
+        TextView location;
         TextView distance;
         Button viewOnMap;
 
@@ -135,6 +156,8 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             title = itemView.findViewById(R.id.jobTitle);
             category = itemView.findViewById(R.id.jobCategory);
             duration = itemView.findViewById(R.id.jobDuration);
+            locationContainer = itemView.findViewById(R.id.jobLocationContainer);
+            location = itemView.findViewById(R.id.jobLocation);
             distance = itemView.findViewById(R.id.jobDistance);
             viewOnMap = itemView.findViewById(R.id.jobViewOnMapBtn);
         }
