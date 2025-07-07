@@ -17,6 +17,7 @@ testRules = "1.5.0"
 testRunner = "1.5.2"
 monitor = "1.7.2"
 core = "1.6.1"
+playServicesMaps = "19.2.0"
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -34,6 +35,7 @@ test-rules = { group = "androidx.test", name = "rules", version.ref = "testRules
 test-runner = { group = "androidx.test", name = "runner", version.ref = "testRunner" }
 monitor = { group = "androidx.test", name = "monitor", version.ref = "monitor" }
 core = { group = "androidx.test", name = "core", version.ref = "core" }
+play-services-maps = { group = "com.google.android.gms", name = "play-services-maps", version.ref = "playServicesMaps" }
 
 
 [plugins]

@@ -56,7 +56,10 @@ public class EmployeeFindJobsEspressoTest {
                 "Job 1",
                 "lorem",
                 "Babysitter",
-                "duration"
+                "duration",
+                44.721275,
+                -63.707527,
+                "Bedford"
         ));
         jobs.add(new JobData(
                 "2",
@@ -64,7 +67,10 @@ public class EmployeeFindJobsEspressoTest {
                 "Job 2",
                 "lorem",
                 "Pet Walker",
-                "duration"
+                "duration",
+                45.344850,
+                -63.299531,
+                "Truro"
         ));
         jobs.add(new JobData(
                 "3",
@@ -72,7 +78,10 @@ public class EmployeeFindJobsEspressoTest {
                 "Job 3",
                 "lorem",
                 "Grocery Shopper",
-                "duration"
+                "duration",
+                44.636420,
+                -63.591188,
+                "Dalhousie University"
         ));
         jobs.add(new JobData(
                 "4",
@@ -80,7 +89,10 @@ public class EmployeeFindJobsEspressoTest {
                 "Job 4",
                 "lorem",
                 "Babysitter",
-                "duration"
+                "duration",
+                45.346262,
+                -73.421105,
+                "Montreal"
         ));
         jobs.add(new JobData(
                 "5",
@@ -88,7 +100,10 @@ public class EmployeeFindJobsEspressoTest {
                 "Job 5",
                 "lorem",
                 "Pet Walker",
-                "duration"
+                "duration",
+                44.667293,
+                -63.570086,
+                "Dartmouth"
         ));
         jobs.add(new JobData(
                 "6",
@@ -96,7 +111,10 @@ public class EmployeeFindJobsEspressoTest {
                 "Job 6",
                 "lorem",
                 "Grocery Shopper",
-                "duration"
+                "duration",
+                21.174285,
+                -77.370428,
+                "Cuba"
         ));
 
         mockFirebaseManager = Mockito.mock(FirebaseManager.class);
@@ -175,24 +193,53 @@ public class EmployeeFindJobsEspressoTest {
         Espresso.closeSoftKeyboard();
 
         Espresso.onView(withId(R.id.findJobsCategoryText))
-            .perform(typeText("Grocery Shopper"));
+                .perform(typeText("Grocery Shopper"));
 
         Espresso.onView(withText("Search"))
-            .perform(click());
+                .perform(click());
 
         for (int i : new int[] { 3, 6 }) {
             Espresso.onView(withId(R.id.jobRecyclerView))
-                .perform(RecyclerViewActions.scrollTo(
-                    hasDescendant(withText(String.format("Job %d", i)))
-                ));
+                    .perform(RecyclerViewActions.scrollTo(
+                            hasDescendant(withText(String.format("Job %d", i)))
+                    ));
 
             Espresso.onView(withText(String.format("Job %d", i)))
-                .check(matches(isDisplayed()));
+                    .check(matches(isDisplayed()));
         }
 
         for (int i : new int[] { 1, 2, 4, 5 }) {
             Espresso.onView(withText(String.format("Job %d", i)))
-                .check(doesNotExist());
+                    .check(doesNotExist());
+        }
+    }
+
+    /**
+     * test checks that all jobs are shown if the search button is clicked with a location filter
+     */
+    @Test
+    public void employeeFindJobsLocationFilterTest() {
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.findJobsLocationText))
+                .perform(typeText("Dalhousie University"));
+
+        Espresso.onView(withText("Search"))
+                .perform(click());
+
+        for (int i : new int[] { 1, 3, 5 }) {
+            Espresso.onView(withId(R.id.jobRecyclerView))
+                    .perform(RecyclerViewActions.scrollTo(
+                            hasDescendant(withText(String.format("Job %d", i)))
+                    ));
+
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(matches(isDisplayed()));
+        }
+
+        for (int i : new int[] { 2, 4, 6 }) {
+            Espresso.onView(withText(String.format("Job %d", i)))
+                    .check(doesNotExist());
         }
     }
 }

@@ -4,8 +4,6 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.location.Address;
-import android.location.Geocoder;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -18,12 +16,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.quickcash3130.Core.LocationData;
-import com.google.type.LatLng;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * class is a singleton-based class that encapsulates Location logic,
@@ -37,7 +32,7 @@ public class LocationPermissionManager {
     private final LocationListener locationListener; // Listens for location updates
     private boolean isListening; // true if the location listener has been setup in the location manager
     private LocationData locationData; // the most recently fetched location
-    private List<Listener> listeners;
+    private Set<Listener> listeners;
 
     private static final int LOCATION_LISTENER_MIN_TIME = 0;
     private static final int LOCATION_LISTENER_MIN_DISTANCE = 10;
@@ -53,7 +48,7 @@ public class LocationPermissionManager {
         };
         this.locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
         this.isListening = false; // not listening yet when the manager is first constructed
-        this.listeners = new ArrayList<>();
+        this.listeners = new HashSet<>();
     }
 
     /**
@@ -116,7 +111,7 @@ public class LocationPermissionManager {
     private void updateListeners(Context context, Location location) {
         double latitude = location.getLatitude();
         double longitude = location.getLongitude();
-        String locationName = getReadableLocation(context, latitude, longitude);
+        String locationName = LocationConverterManager.getLocationNameFromLatLng(context, latitude, longitude);
         LocationData locationData = new LocationData(latitude, longitude, locationName);
         this.locationData = locationData;
         Log.d(TAG, "new location: " + locationName);
@@ -254,54 +249,4 @@ public class LocationPermissionManager {
             listener.invoke(this.locationData);
         }
     }
-
-
-    /**
-     * methods converts a latitude and longitude into a human-readable location string
-     * @param latitude the latitude of the location
-     * @param longitude the longitude of the location
-     * @return a string representing the location using words
-     */
-    private String getReadableLocation(Context context, double latitude, double longitude) {
-        try {
-            Geocoder geocoder = new Geocoder(context, Locale.getDefault());
-            List<Address> addresses = geocoder.getFromLocation(latitude, longitude, 1);
-
-            if (addresses != null && !addresses.isEmpty()) {
-                Address address = addresses.get(0);
-
-                // Try to get a meaningful location string
-                String locality = address.getLocality(); // City
-                String subLocality = address.getSubLocality(); // Neighborhood
-                String thoroughfare = address.getThoroughfare(); // Street name
-                String adminArea = address.getAdminArea(); // State/Province
-
-                // Build location string with available components
-                if (thoroughfare != null && !thoroughfare.isEmpty()) {
-                    if (locality != null && !locality.isEmpty()) {
-                        return thoroughfare + ", " + locality;
-                    }
-                    return thoroughfare;
-                } else if (subLocality != null && !subLocality.isEmpty()) {
-                    if (locality != null && !locality.isEmpty()) {
-                        return subLocality + ", " + locality;
-                    }
-                    return subLocality;
-                } else if (locality != null && !locality.isEmpty()) {
-                    if (adminArea != null && !adminArea.isEmpty()) {
-                        return locality + ", " + adminArea;
-                    }
-                    return locality;
-                } else if (adminArea != null && !adminArea.isEmpty()) {
-                    return adminArea;
-                }
-            }
-        } catch (IOException e) {
-            Log.d(TAG, "Geocoder error: " + e.getMessage());
-        }
-
-        // Fallback to coordinates if geocoding fails
-        return String.format("Location detected (%.4f, %.4f)", latitude, longitude);
-    }
-
 }

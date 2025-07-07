@@ -3,7 +3,6 @@ package com.example.quickcash3130.Adapter;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log; // Import Log
-import android.location.Location;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,6 +17,8 @@ import com.example.quickcash3130.EmployerJobDetailsActivity;
 import com.example.quickcash3130.JobDetailsActivity;
 import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.R;
+import com.example.quickcash3130.controller.location.LocationConverterManager;
+import com.google.android.gms.maps.model.LatLng;
 
 import java.util.List;
 
@@ -26,24 +27,29 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     private final List<JobData> jobList;
     private final Context context;
     private static final String ADAPTER_TAG = "JobAdapter"; // For logging
-    private final double userLatitude;
-    private final double userLongitude;
+    private LatLng userLatLng;
     private final Role userRole;
 
     public JobAdapter(List<JobData> jobList, Context context, Role userRole) {
         this.jobList = jobList;
         this.context = context;
-        this.userLatitude = 0.0;
-        this.userLongitude = 0.0;
+        this.userLatLng = null;
         this.userRole = userRole;
     }
 
-    public JobAdapter(List<JobData> jobList, Context context, double userLatitude, double userLongitude, Role userRole) {
+    public JobAdapter(List<JobData> jobList, Context context, LatLng userLatLng, Role userRole) {
         this.jobList = jobList;
         this.context = context;
-        this.userLatitude = userLatitude;
-        this.userLongitude = userLongitude;
+        this.userLatLng = userLatLng;
         this.userRole = userRole;
+    }
+
+    /**
+     * setter to update user latitude-longitude coordinate
+     * @param userLatLng the latitude-longitude coordinate of the user
+     */
+    public void setUserLatLng(LatLng userLatLng) {
+        this.userLatLng = userLatLng;
     }
 
     @NonNull
@@ -69,8 +75,9 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         holder.duration.setText("Duration: " + job.duration);
 
         // Show distance if user location is available and job has location
-        if (userLatitude != 0.0 && userLongitude != 0.0 && job.latitude != 0.0 && job.longitude != 0.0) {
-            float distance = calculateDistance(userLatitude, userLongitude, job.latitude, job.longitude);
+        LatLng jobLatLng = job.getLatLng();
+        if (userLatLng != null && jobLatLng != null) {
+            double distance = LocationConverterManager.calculateDistanceKm(userLatLng, jobLatLng);
             holder.distance.setText(String.format("Distance: %.1f km", distance));
             holder.distance.setVisibility(View.VISIBLE);
         } else {
@@ -117,20 +124,11 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         return jobList != null ? jobList.size() : 0;
     }
 
-    private float calculateDistance(double lat1, double lon1, double lat2, double lon2) {
-        Location location1 = new Location("");
-        location1.setLatitude(lat1);
-        location1.setLongitude(lon1);
-
-        Location location2 = new Location("");
-        location2.setLatitude(lat2);
-        location2.setLongitude(lon2);
-
-        return location2.distanceTo(location1) / 1000; // Convert to kilometers
-    }
-
     public static class JobViewHolder extends RecyclerView.ViewHolder {
-        TextView title, category, duration, distance;
+        TextView title;
+        TextView category;
+        TextView duration;
+        TextView distance;
 
         public JobViewHolder(@NonNull View itemView) {
             super(itemView);
