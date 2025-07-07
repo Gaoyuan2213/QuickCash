@@ -145,7 +145,7 @@ public class EmployeeFindJobsEspressoTest {
         mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
         Mockito.doAnswer(invocation -> {
             LocationPermissionManager.Listener listener = invocation.getArgument(0);
-            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            listener.invoke(new LocationData(0.0, 0.0, "Dalhousie University"));
             return null;
         }).when(mockLocationPermissionManager).getLocation(any());
         LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
@@ -441,6 +441,6 @@ public class EmployeeFindJobsEspressoTest {
                 .perform(click());
 
         Espresso.onView(withId(R.id.findJobsLocationText))
-                .check(matches(withText("Test Ave")));
+                .check(matches(withText("Dalhousie University")));
     }
 }
