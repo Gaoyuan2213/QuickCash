@@ -21,7 +21,8 @@
             android:id="@+id/settingsHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/gray"
+            android:background="?attr/colorPrimary"
+            style="@style/Widget.AppCompat.Light.ActionBar"
             android:padding="10dp">
 
             <Button
@@ -34,7 +35,6 @@
                 android:minWidth="48dip"
                 android:nestedScrollingEnabled="false"
                 android:text="X"
-                android:textColor="@color/white"
                 android:textSize="20sp" />
 
             <TextView
