@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.Adapter.JobAdapter;
 import com.example.quickcash3130.Core.LocationData;
+import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
@@ -66,14 +67,6 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        // if the user is not logged in, do not allow them on this page, redirect to login page
-        if (!FirebaseManager.getInstance().isLoggedIn()) {
-            Toast.makeText(DashboardActivity.this, "Not logged in, redirecting", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
-            startActivity(intent);
-            return;
-        }
-
         loadUserInfo(); // reload the user info every time the page is returned to
     }
 
@@ -101,7 +94,8 @@ public class DashboardActivity extends AppCompatActivity {
         suggestedJobsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         nearbyJobList = new ArrayList<>();
-        suggestedJobAdapter = new JobAdapter(nearbyJobList, this);
+        //the suggested jobs are only shown if the user is an employee, so okay to assume here
+        suggestedJobAdapter = new JobAdapter(nearbyJobList, this, Role.EMPLOYEE);
         suggestedJobsRecyclerView.setAdapter(suggestedJobAdapter);
     }
 
@@ -140,8 +134,10 @@ public class DashboardActivity extends AppCompatActivity {
 
             @Override
             public void reject(Exception e) {
-                Toast.makeText(DashboardActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                finish();
+                // if the user is not logged in, do not allow them on this page, redirect to login page
+                Toast.makeText(DashboardActivity.this, "Not logged in, redirecting", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
+                startActivity(intent);
             }
         });
 

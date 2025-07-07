@@ -60,14 +60,17 @@ public class UserManager {
 
                 if (maybeEmail.isError()) {
                     callback.reject(maybeEmail.getError());
+                    FirebaseManager.getInstance().signOut(); // sign out if there is an error
                     return;
                 }
                 if (maybeUsername.isError()) {
                     callback.reject(maybeUsername.getError());
+                    FirebaseManager.getInstance().signOut(); // sign out if there is an error
                     return;
                 }
                 else if (maybeRole.isError()) {
                     callback.reject(maybeRole.getError());
+                    FirebaseManager.getInstance().signOut(); // sign out if there is an error
                     return;
                 }
 
@@ -85,6 +88,7 @@ public class UserManager {
             public void onCancelled(@NonNull DatabaseError error) {
                 Log.e("FIREBASE", "Cancelled DB execution! Error: " + error);
                 callback.reject(new RuntimeException("Failed to get user"));
+                FirebaseManager.getInstance().signOut(); // sign out if there is an error
             }
         });
     }

@@ -25,7 +25,6 @@ import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
 
 
@@ -43,7 +42,7 @@ public class FindJobsActivity extends AppCompatActivity {
     private LatLng userLatLng; // the location of the user most recently detected, used for sorting
     private String userLocationName; // the name of the user's location, used for 'use your location' button
     private boolean hasConductedSearch = false; // when false, no jobs nor job count message should appear
-    private static final double LOCATION_FILTER_MAX_DISTANCE = 20; // max distance is 10 km away
+    private static final double LOCATION_FILTER_MAX_DISTANCE_KM = 20; // max distance is 20 km away
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -71,15 +70,9 @@ public class FindJobsActivity extends AppCompatActivity {
 
             @Override
             public void reject(Exception e) {
-                if (FirebaseManager.getInstance().isLoggedIn()) {
-                    Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(FindJobsActivity.this, DashboardActivity.class);
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(FindJobsActivity.this, "Not logged in", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(FindJobsActivity.this, MainActivity.class);
-                    startActivity(intent);
-                }
+                Toast.makeText(FindJobsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(FindJobsActivity.this, MainActivity.class);
+                startActivity(intent);
             }
         });
 
@@ -111,7 +104,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
         jobList = new ArrayList<>();
 
-        adapter = new JobAdapter(jobList, this, userLatLng);
+        adapter = new JobAdapter(jobList, this, userLatLng, Role.EMPLOYEE);
         recyclerView.setAdapter(adapter);
     }
 
@@ -173,7 +166,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
                     // if a location filter is given, and this job is further than the max distance or does not have a location, do not show
                     boolean isLocationFiltered = location != null && (jobLatLng == null ||
-                            LocationConverterManager.calculateDistance(jobLatLng, location) > LOCATION_FILTER_MAX_DISTANCE);
+                            LocationConverterManager.calculateDistanceKm(jobLatLng, location) > LOCATION_FILTER_MAX_DISTANCE_KM);
 
                     // if a keywords filter is given and any keyword is not in the job description, do not show
                     boolean isKeywordsFiltered = Arrays.stream(keywords).anyMatch(
@@ -217,9 +210,9 @@ public class FindJobsActivity extends AppCompatActivity {
         LatLng latLng = LocationConverterManager.getLocationLatLngFromName(this, locationName);
         if (latLng == null) {
             Toast.makeText(
-                    FindJobsActivity.this,
-                    String.format("Could not find location '%s'", locationName),
-                    Toast.LENGTH_SHORT
+                FindJobsActivity.this,
+                String.format("Could not find location '%s'", locationName),
+                Toast.LENGTH_SHORT
             ).show();
             return null;
         }

@@ -156,8 +156,8 @@ public class EmployeeFindJobsEspressoTest {
 
     @After
     public void tearDown() {
-        FirebaseManager.resetInstance();
-        LocationPermissionManager.resetInstance();
+        FirebaseManager.dropInstance();
+        LocationPermissionManager.dropInstance();
     }
 
     /**

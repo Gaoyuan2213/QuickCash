@@ -70,8 +70,8 @@ public class EmployerPostingsUITest {
 
     @After
     public void tearDown() {
-        FirebaseManager.resetInstance();
-        LocationPermissionManager.resetInstance();
+        FirebaseManager.dropInstance();
+        LocationPermissionManager.dropInstance();
     }
 
     @Test

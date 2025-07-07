@@ -104,7 +104,7 @@ public class LocationConverterManager {
      * @param a the starting latitude-longitude coordinate
      * @param b the ending latitude-longitude coordinate
      */
-    public static double calculateDistance(@NonNull LatLng a, @NonNull LatLng b) {
+    public static double calculateDistanceKm(@NonNull LatLng a, @NonNull LatLng b) {
         return SphericalUtil.computeDistanceBetween(a, b) / 1000; // convert from m to km
     }
 }

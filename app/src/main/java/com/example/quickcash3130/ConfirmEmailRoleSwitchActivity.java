@@ -62,6 +62,7 @@ public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
             @Override
             public void reject(Exception e) {
                 Toast.makeText(ConfirmEmailRoleSwitchActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                finish();
             }
         });
     }

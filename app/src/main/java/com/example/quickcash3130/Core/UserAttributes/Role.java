@@ -21,10 +21,13 @@ public enum Role {
      * @return     Either an enum instance of the role or null (if invalid).
      */
     public static Result<Role> fromString(String role) {
+        if (role == null) {
+            return Result.err(new RuntimeException("Role not given"));
+        }
         if (role.equals(Role.EMPLOYER.toString())) {
             return Result.ok(Role.EMPLOYER);
         }
-        else if (role.equals(Role.EMPLOYEE.toString())) {
+        if (role.equals(Role.EMPLOYEE.toString())) {
             return Result.ok(Role.EMPLOYEE);
         }
         else {

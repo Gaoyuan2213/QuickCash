@@ -39,7 +39,7 @@ public class JobDistanceSortKey {
             LatLng jobLatLng = job.getLatLng();
             double distance = jobLatLng == null
                     ? Double.POSITIVE_INFINITY
-                    : LocationConverterManager.calculateDistance(jobLatLng, latLng);
+                    : LocationConverterManager.calculateDistanceKm(jobLatLng, latLng);
             jobsDistanceSortKeys.add(new JobDistanceSortKey(job, distance));
         }
 

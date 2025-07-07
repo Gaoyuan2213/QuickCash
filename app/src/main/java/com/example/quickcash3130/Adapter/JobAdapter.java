@@ -2,9 +2,7 @@ package com.example.quickcash3130.Adapter;
 
 import android.content.Context;
 import android.content.Intent;
-import android.text.Layout;
 import android.util.Log; // Import Log
-import android.location.Location;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +14,8 @@ import android.widget.Toast; // Import Toast for error handling
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.EmployerJobDetailsActivity;
 import com.example.quickcash3130.JobDetailsActivity;
 import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.R;
@@ -31,17 +31,20 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     private final Context context;
     private static final String ADAPTER_TAG = "JobAdapter"; // For logging
     private LatLng userLatLng;
+    private final Role userRole;
 
-    public JobAdapter(List<JobData> jobList, Context context) {
+    public JobAdapter(List<JobData> jobList, Context context, Role userRole) {
         this.jobList = jobList;
         this.context = context;
         this.userLatLng = null;
+        this.userRole = userRole;
     }
 
-    public JobAdapter(List<JobData> jobList, Context context, LatLng userLatLng) {
+    public JobAdapter(List<JobData> jobList, Context context, LatLng userLatLng, Role userRole) {
         this.jobList = jobList;
         this.context = context;
         this.userLatLng = userLatLng;
+        this.userRole = userRole;
     }
 
     /**
@@ -96,26 +99,35 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             // if the user has given location, compute distance and display
             } else {
                 holder.distance.setVisibility(View.VISIBLE);
-                double distance = LocationConverterManager.calculateDistance(userLatLng, jobLatLng);
+                double distance = LocationConverterManager.calculateDistanceKm(userLatLng, jobLatLng);
                 holder.distance.setText(String.format("Distance: %.1f km", distance));
             }
         }
 
         // set the item to go to the job details page on click
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, JobDetailsActivity.class);
+            Intent intent;
 
             // ***** ADD THIS LINE *****
-            if (job.jobId != null && !job.jobId.isEmpty()) {
-                intent.putExtra("job_id", job.jobId);
-                Log.d(ADAPTER_TAG, "Passing job_id: " + job.jobId + " for title: " + job.title);
-            } else {
+            if (job.jobId == null || job.jobId.isEmpty()) {
+                Log.e(ADAPTER_TAG, "job_id is null");
+                Toast.makeText(context, "job id is null", Toast.LENGTH_LONG).show();
+                return;
+            }
+            else if (userRole == Role.EMPLOYER) {
+                intent = new Intent(context, EmployerJobDetailsActivity.class);
+            }
+            else if (userRole == Role.EMPLOYEE) {
+                intent = new Intent(context, JobDetailsActivity.class);
+            }
+            else {
                 Log.e(ADAPTER_TAG, "job_id is null or empty for job titled: " + job.title);
                 Toast.makeText(context, "Cannot open details: Job ID missing for this item.", Toast.LENGTH_LONG).show();
                 return;
             }
             // ************************
 
+            intent.putExtra("job_id", job.jobId);
             intent.putExtra("job_title", job.title);
             intent.putExtra("job_desc", job.description);
             intent.putExtra("job_category", job.category);
@@ -128,7 +140,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         });
 
         // set the view on map button to go to the map page on click
-        holder.viewOnMap.setOnClickListener(v -> {
+        holder.viewOnMapBtn.setOnClickListener(v -> {
             Intent intent = new Intent(context, ViewOnMapsActivity.class);
             intent.putExtra("latitude", job.latitude);
             intent.putExtra("longitude", job.longitude);
@@ -149,7 +161,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         LinearLayout locationContainer;
         TextView location;
         TextView distance;
-        Button viewOnMap;
+        Button viewOnMapBtn;
 
         public JobViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -159,7 +171,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             locationContainer = itemView.findViewById(R.id.jobLocationContainer);
             location = itemView.findViewById(R.id.jobLocation);
             distance = itemView.findViewById(R.id.jobDistance);
-            viewOnMap = itemView.findViewById(R.id.jobViewOnMapBtn);
+            viewOnMapBtn = itemView.findViewById(R.id.jobViewOnMapBtn);
         }
     }
 }
