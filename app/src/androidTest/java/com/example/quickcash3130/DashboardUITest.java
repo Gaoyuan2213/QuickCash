@@ -7,6 +7,7 @@ import static org.mockito.ArgumentMatchers.any;
 
 import android.content.Context;
 import android.content.Intent;
+import android.location.Location;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.uiautomator.By;
@@ -16,6 +17,7 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Role;
@@ -23,6 +25,7 @@ import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.controller.FirebaseManager;
 import com.example.quickcash3130.controller.SetUserRoleManager;
 import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
 import org.junit.Before;
@@ -33,6 +36,7 @@ public class DashboardUITest {
     final String launcherPackage = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
+    private LocationPermissionManager mockLocationPermissionManager;
     private static final int LAUNCH_TIMEOUT = 5000;
 
     @Before
@@ -62,6 +66,14 @@ public class DashboardUITest {
 
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
 
+        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
+        Mockito.doAnswer(invocation -> {
+            LocationPermissionManager.Listener listener = invocation.getArgument(0);
+            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            return null;
+        }).when(mockLocationPermissionManager).getLocation(any());
+        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
+
         device = UiDevice.getInstance(getInstrumentation());
         Context context = ApplicationProvider.getApplicationContext();
         Intent launchIntent = context.getPackageManager().getLaunchIntentForPackage(launcherPackage);
@@ -73,7 +85,8 @@ public class DashboardUITest {
 
     @After
     public void tearDown() {
-        FirebaseManager.resetInstance();
+        FirebaseManager.dropInstance();
+        LocationPermissionManager.dropInstance();
     }
 
     @Test

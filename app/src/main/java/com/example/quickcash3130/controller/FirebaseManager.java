@@ -25,7 +25,7 @@ public class FirebaseManager {
      */
     public static FirebaseManager getInstance() {
         if (instance == null) {
-            resetInstance();
+            instance = new FirebaseManager();
         }
         return instance;
     }
@@ -40,10 +40,10 @@ public class FirebaseManager {
     }
 
     /**
-     * method resets the instance to a valid instance
+     * method drops the instance to be null, for cleanup
      */
-    public static void resetInstance() {
-        instance = new FirebaseManager();
+    public static void dropInstance() {
+        instance = null;
     }
 
 

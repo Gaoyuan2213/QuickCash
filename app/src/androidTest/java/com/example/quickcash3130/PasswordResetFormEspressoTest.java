@@ -4,22 +4,38 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
+import static org.mockito.ArgumentMatchers.any;
+
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
 
-public class PasswordResetFormUITest {
+public class PasswordResetFormEspressoTest {
+
+    private FirebaseManager mockFirebaseManager;
+    private LocationPermissionManager mockLocationPermissionManager;
+
     @Before
     public void setup() {
-        FirebaseManager mockFirebaseManager = Mockito.mock(FirebaseManager.class);
+        mockFirebaseManager = Mockito.mock(FirebaseManager.class);
         Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
+
+        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
+        Mockito.doAnswer(invocation -> {
+            LocationPermissionManager.Listener listener = invocation.getArgument(0);
+            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            return null;
+        }).when(mockLocationPermissionManager).getLocation(any());
+        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
 
         ActivityScenario<PasswordResetForm> scenario = ActivityScenario.launch(PasswordResetForm.class);
         scenario.onActivity(activity -> { });
@@ -27,7 +43,8 @@ public class PasswordResetFormUITest {
 
     @After
     public void tearDown() {
-        FirebaseManager.resetInstance();
+        FirebaseManager.dropInstance();
+        LocationPermissionManager.dropInstance();
     }
 
     @Test

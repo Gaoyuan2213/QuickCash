@@ -1,4 +1,5 @@
 package com.example.quickcash3130;
+
 import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
