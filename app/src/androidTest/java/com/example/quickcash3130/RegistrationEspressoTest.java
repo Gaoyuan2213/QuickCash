@@ -10,7 +10,9 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
 import org.junit.Before;
@@ -21,6 +23,7 @@ import org.mockito.Mockito;
 public class RegistrationEspressoTest {
 
     private FirebaseManager mockFirebaseManager;
+    private LocationPermissionManager mockLocationPermissionManager;
 
     @Before
     public void setup() {
@@ -28,13 +31,22 @@ public class RegistrationEspressoTest {
         Mockito.doNothing().when(mockFirebaseManager).register(any(), any(), any(), any(), any());
         FirebaseManager.setInstanceToMock(mockFirebaseManager);
 
+        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
+        Mockito.doAnswer(invocation -> {
+            LocationPermissionManager.Listener listener = invocation.getArgument(0);
+            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
+            return null;
+        }).when(mockLocationPermissionManager).getLocation(any());
+        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
+
         ActivityScenario<Registration> scenario = ActivityScenario.launch(Registration.class);
         scenario.onActivity(activity -> { });
     }
 
     @After
     public void tearDown() {
-        FirebaseManager.resetInstance();
+        FirebaseManager.dropInstance();
+        LocationPermissionManager.dropInstance();
     }
 
     @Test
