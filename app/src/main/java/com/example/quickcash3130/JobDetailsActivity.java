@@ -88,7 +88,7 @@ public class JobDetailsActivity extends AppCompatActivity {
             }
         });
 
-        FirebaseManager.getInstance().getEmployeeJobApplications(new GetJobApplicationsManager.EmployeeCallback() {
+        FirebaseManager.getInstance().getEmployeeJobApplications(new GetJobApplicationsManager.Callback() {
             @Override
             public void resolve(List<JobApplication> applications) {
                 // if any applications are for this job, the user has already applied, so do not let them apply again

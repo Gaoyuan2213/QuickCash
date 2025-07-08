@@ -189,7 +189,7 @@ public class FirebaseManager {
      * method gets all job applications that the user has applied for, if they are an employee
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public void getEmployeeJobApplications(GetJobApplicationsManager.EmployeeCallback callback) {
+    public void getEmployeeJobApplications(GetJobApplicationsManager.Callback callback) {
         GetJobApplicationsManager.getEmployeeJobApplications(callback);
     }
 
@@ -199,7 +199,7 @@ public class FirebaseManager {
      * @param jobId the ID of the job to fetch the applications for
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public void getJobJobApplications(String jobId, GetJobApplicationsManager.EmployeeCallback callback) {
+    public void getJobJobApplications(String jobId, GetJobApplicationsManager.Callback callback) {
         GetJobApplicationsManager.getJobJobApplications(jobId, callback);
     }
 }

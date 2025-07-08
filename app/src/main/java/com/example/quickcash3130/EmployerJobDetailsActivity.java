@@ -55,7 +55,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
     private void loadApplications() {
         String jobId = job.getJobId();
 
-        FirebaseManager.getInstance().getJobJobApplications(jobId, new GetJobApplicationsManager.EmployeeCallback() {
+        FirebaseManager.getInstance().getJobJobApplications(jobId, new GetJobApplicationsManager.Callback() {
             @Override
             public void resolve(List<JobApplication> applications) {
                 applicationList.clear();

@@ -18,9 +18,9 @@ import java.util.List;
 
 public class GetJobApplicationsManager {
     /**
-     * interface defines callback used in getEmployeeJobApplications() method below
+     * interface defines callback used in get methods below
      */
-    public interface EmployeeCallback {
+    public interface Callback {
         void resolve(List<JobApplication> applications);
         void reject(Exception e);
     }
@@ -29,7 +29,7 @@ public class GetJobApplicationsManager {
      * method gets all job applications that the user has applied for, if they are an employee
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public static void getEmployeeJobApplications(EmployeeCallback callback) {
+    public static void getEmployeeJobApplications(Callback callback) {
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
             public void resolve(User user) {
@@ -71,21 +71,12 @@ public class GetJobApplicationsManager {
         });
     }
 
-
-    /**
-     * interface defines callback used in getJobJobApplications() method below
-     */
-    public interface JobCallback {
-        void resolve(List<JobApplication> applications);
-        void reject(Exception e);
-    }
-
     /**
      * method gets all job applications for the given job
      * @param jobId the ID of the job to fetch the applications for
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public static void getJobJobApplications(String jobId, EmployeeCallback callback) {
+    public static void getJobJobApplications(String jobId, Callback callback) {
         Query applicationsRef = FirebaseDatabase.getInstance()
                 .getReference("job_applications")
                 .orderByChild("jobId")
