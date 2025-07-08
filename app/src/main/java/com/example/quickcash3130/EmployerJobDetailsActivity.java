@@ -9,11 +9,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.quickcash3130.Adapter.ApplicationAdapter;
-import com.example.quickcash3130.Core.JobApplication;
-import com.example.quickcash3130.Models.JobData;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.JobApplicationsManager;
+import com.example.quickcash3130.adapter.ApplicationAdapter;
+import com.example.quickcash3130.model.JobApplicationData;
+import com.example.quickcash3130.model.JobData;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -24,7 +24,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private ApplicationAdapter adapter;
-    private final List<JobApplication> applicationList = new ArrayList<>();
+    private final List<JobApplicationData> applicationList = new ArrayList<>();
     private JobData job;
 
     @Override
@@ -57,7 +57,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
 
         FirebaseManager.getInstance().getJobJobApplications(jobId, new JobApplicationsManager.GetCallback() {
             @Override
-            public void resolve(List<JobApplication> applications) {
+            public void resolve(List<JobApplicationData> applications) {
                 applicationList.clear();
                 applicationList.addAll(applications);
 

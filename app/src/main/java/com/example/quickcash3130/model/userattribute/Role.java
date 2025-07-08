@@ -1,6 +1,6 @@
-package com.example.quickcash3130.Core.UserAttributes;
+package com.example.quickcash3130.model.userattribute;
 
-import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.util.rusttype.Result;
 
 public enum Role {
 

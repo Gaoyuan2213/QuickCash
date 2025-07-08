@@ -1,4 +1,4 @@
-package com.example.quickcash3130.Core.RustTypes;
+package com.example.quickcash3130.util.rusttype;
 
 
 /*

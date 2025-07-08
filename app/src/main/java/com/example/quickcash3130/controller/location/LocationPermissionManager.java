@@ -15,7 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.example.quickcash3130.Core.LocationData;
+import com.example.quickcash3130.model.LocationData;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -24,7 +24,7 @@ import java.util.Set;
  * class is a singleton-based class that encapsulates Location logic,
  *    and works with mocking so that tests can bypass access to Google Location
  */
-public final class LocationPermissionManager {
+public class LocationPermissionManager {
 
     private static LocationPermissionManager instance; // the instance of the singleton
 
@@ -40,11 +40,8 @@ public final class LocationPermissionManager {
 
 
     private LocationPermissionManager(Context context) {
-         this.locationListener = new LocationListener() {
-            @Override
-            public void onLocationChanged(@NonNull Location location) {
-                LocationPermissionManager.this.updateListeners(context, location);
-            }
+         this.locationListener = location -> {
+            LocationPermissionManager.this.updateListeners(context, location);
         };
         this.locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
         this.isListening = false; // not listening yet when the manager is first constructed
@@ -113,8 +110,7 @@ public final class LocationPermissionManager {
         double latitude = location.getLatitude();
         double longitude = location.getLongitude();
         String locationName = LocationConverterManager.getLocationNameFromLatLng(context, latitude, longitude);
-        LocationData locationData = new LocationData(latitude, longitude, locationName);
-        this.locationData = locationData;
+        this.locationData = new LocationData(latitude, longitude, locationName);
         Log.d(TAG, "new location: " + locationName);
         for (Listener listener : this.listeners) {
             listener.invoke(locationData);

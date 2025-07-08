@@ -12,15 +12,15 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.quickcash3130.Core.JobApplication;
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Models.JobData;
-import com.example.quickcash3130.controller.ApplyForJobManager;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.JobApplicationsManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.model.JobApplicationData;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.JobData;
+import com.example.quickcash3130.controller.firebase.ApplyForJobManager;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 
 import java.io.Serializable;
 import java.util.List;
@@ -64,7 +64,7 @@ public class JobDetailsActivity extends AppCompatActivity {
 
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void resolve(User user) {
+            public void resolve(UserData user) {
                 if (user.getRole() == Role.EMPLOYER) {
                     Toast.makeText(JobDetailsActivity.this, "Employers cannot view this page", Toast.LENGTH_SHORT).show();
                     finish();
@@ -80,7 +80,7 @@ public class JobDetailsActivity extends AppCompatActivity {
 
         FirebaseManager.getInstance().getEmployeeJobApplications(new JobApplicationsManager.GetCallback() {
             @Override
-            public void resolve(List<JobApplication> applications) {
+            public void resolve(List<JobApplicationData> applications) {
                 // if any applications are for this job, the user has already applied, so do not let them apply again
                 if (applications.stream().anyMatch(application -> application.getJobId().equals(job.getJobId()))) {
                     hasApplied = true;

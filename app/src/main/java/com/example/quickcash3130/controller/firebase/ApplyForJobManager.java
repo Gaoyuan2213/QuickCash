@@ -1,8 +1,8 @@
-package com.example.quickcash3130.controller;
+package com.example.quickcash3130.controller.firebase;
 
-import com.example.quickcash3130.Core.JobApplication;
-import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.model.JobApplicationData;
+import com.example.quickcash3130.util.rusttype.Result;
+import com.example.quickcash3130.model.UserData;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -39,14 +39,14 @@ public final class ApplyForJobManager {
 
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void resolve(User user) {
-                Result<JobApplication> maybeApplication =
-                        JobApplication.newJobApplication(applicationId, jobId, user.getId(), user.getUsername(), message);
+            public void resolve(UserData user) {
+                Result<JobApplicationData> maybeApplication =
+                        JobApplicationData.newJobApplication(applicationId, jobId, user.getId(), user.getUsername(), message);
                 if (maybeApplication.isError()) {
                     callback.reject(maybeApplication.getError());
                     return;
                 }
-                JobApplication application = maybeApplication.unwrap();
+                JobApplicationData application = maybeApplication.unwrap();
 
                 applicationsRef.child(applicationId).setValue(application)
                         .addOnSuccessListener(x -> callback.resolve())

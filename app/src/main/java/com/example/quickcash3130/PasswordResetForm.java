@@ -12,10 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.UserAttributes.Password;
-import com.example.quickcash3130.controller.SetPasswordManager;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.util.rusttype.Result;
+import com.example.quickcash3130.model.userattribute.Password;
+import com.example.quickcash3130.controller.firebase.SetPasswordManager;
 
 public class PasswordResetForm extends AppCompatActivity {
     EditText enterNewPassword;
@@ -50,35 +50,32 @@ public class PasswordResetForm extends AppCompatActivity {
      * method initializes the submit new password button to change the user's password on click
      */
     private void initSubmitNewPasswordBtn() {
-        submitNewPasswordBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Result<Password> maybePassword = Password.fromEditText(enterNewPassword);
-                if (maybePassword.isError()) {
-                    Toast.makeText(PasswordResetForm.this, maybePassword.getError().getMessage(),  Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                Password password = maybePassword.unwrap();
-
-                String passwordConfirm = enterNewPasswordConfirm.getText().toString().trim();
-                if (!password.validateOther(passwordConfirm)) {
-                    Toast.makeText(PasswordResetForm.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                FirebaseManager.getInstance().setPassword(password, new SetPasswordManager.Callback() {
-                    @Override
-                    public void resolve() {
-                        Toast.makeText(PasswordResetForm.this, "Password updated successfully", Toast.LENGTH_SHORT).show();
-                        finish();
-                    }
-
-                    @Override
-                    public void reject(Exception e) {
-                        Toast.makeText(PasswordResetForm.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                    }
-                });
+        submitNewPasswordBtn.setOnClickListener(v -> {
+            Result<Password> maybePassword = Password.fromEditText(enterNewPassword);
+            if (maybePassword.isError()) {
+                Toast.makeText(PasswordResetForm.this, maybePassword.getError().getMessage(),  Toast.LENGTH_SHORT).show();
+                return;
             }
+            Password password = maybePassword.unwrap();
+
+            String passwordConfirm = enterNewPasswordConfirm.getText().toString().trim();
+            if (!password.validateOther(passwordConfirm)) {
+                Toast.makeText(PasswordResetForm.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            FirebaseManager.getInstance().setPassword(password, new SetPasswordManager.Callback() {
+                @Override
+                public void resolve() {
+                    Toast.makeText(PasswordResetForm.this, "Password updated successfully", Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+
+                @Override
+                public void reject(Exception e) {
+                    Toast.makeText(PasswordResetForm.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            });
         });
     }
 }

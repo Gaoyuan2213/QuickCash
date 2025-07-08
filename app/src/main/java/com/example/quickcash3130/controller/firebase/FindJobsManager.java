@@ -1,8 +1,8 @@
-package com.example.quickcash3130.controller;
+package com.example.quickcash3130.controller.firebase;
 
 import androidx.annotation.NonNull;
 
-import com.example.quickcash3130.Models.JobData;
+import com.example.quickcash3130.model.JobData;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;

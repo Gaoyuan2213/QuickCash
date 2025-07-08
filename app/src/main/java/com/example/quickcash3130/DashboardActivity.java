@@ -1,9 +1,7 @@
 package com.example.quickcash3130;
 
 import android.content.Intent;
-import android.location.Location;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -15,15 +13,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.quickcash3130.Adapter.JobAdapter;
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Models.JobData;
-import com.example.quickcash3130.controller.FindJobsManager;
+import com.example.quickcash3130.adapter.JobAdapter;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.JobData;
+import com.example.quickcash3130.controller.firebase.FindJobsManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.UserManager;
-import com.example.quickcash3130.Core.User;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
+import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.util.JobDistanceSortKey;
 import com.google.android.gms.maps.model.LatLng;
 
@@ -48,7 +46,6 @@ public class DashboardActivity extends AppCompatActivity {
     private JobAdapter suggestedJobAdapter;
     private List<JobData> nearbyJobList;
 
-    private static final String TAG = "DASHBOARD";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -103,10 +100,9 @@ public class DashboardActivity extends AppCompatActivity {
      * method loads the user role and username from the database to the screen
      */
     private void loadUserInfo() {
-        Log.d("TEST", "I am resuming");
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void resolve(User user) {
+            public void resolve(UserData user) {
                 String username = user.getUsername();
                 Role role = user.getRole();
 

@@ -1,10 +1,6 @@
-package com.example.quickcash3130.controller;
+package com.example.quickcash3130.controller.firebase;
 
-import androidx.annotation.NonNull;
-
-import com.example.quickcash3130.Core.UserAttributes.Password;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import com.example.quickcash3130.model.userattribute.Password;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -36,17 +32,14 @@ public final class SetPasswordManager {
             return;
         }
 
-        user.updatePassword(password.getInner()).addOnCompleteListener(new OnCompleteListener<Void>() {
-            @Override
-            public void onComplete(@NonNull Task<Void> task) {
+        user.updatePassword(password.getInner()).addOnCompleteListener(task -> {
 
-                if (!task.isSuccessful()) {
-                    callback.reject(new Exception("Failed to update password"));
-                    return;
-                }
-
-                callback.resolve();
+            if (!task.isSuccessful()) {
+                callback.reject(new Exception("Failed to update password"));
+                return;
             }
+
+            callback.resolve();
         });
     }
 }

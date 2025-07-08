@@ -1,6 +1,5 @@
 package com.example.quickcash3130;
 
-import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -12,13 +11,13 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
-import com.example.quickcash3130.controller.PostJobManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.controller.firebase.PostJobManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 
 public class PostJobActivity extends AppCompatActivity {
 
@@ -26,7 +25,7 @@ public class PostJobActivity extends AppCompatActivity {
     private EditText inputDescription;
     private EditText inputCategory;
     private EditText inputDuration;
-    private Button btnPostJob;
+    private Button postJobBtn;
     private Button btnAddLocation;
     private TextView locationDisplayText;
     private LocationData jobLocationData;
@@ -42,11 +41,11 @@ public class PostJobActivity extends AppCompatActivity {
         inputDescription = findViewById(R.id.inputDescription);
         inputCategory = findViewById(R.id.inputCategory);
         inputDuration = findViewById(R.id.inputDuration);
-        btnPostJob = findViewById(R.id.btnPostJob);
+        postJobBtn = findViewById(R.id.postJobSubmitBtn);
         btnAddLocation = findViewById(R.id.btnAddLocation);
         locationDisplayText = findViewById(R.id.locationDisplayText);
 
-        btnPostJob.setOnClickListener(v -> postJobToFirebase());
+        postJobBtn.setOnClickListener(v -> postJobToFirebase());
         btnAddLocation.setOnClickListener(v -> addCurrentLocation());
 
         setupPermissionRequestLauncher();
@@ -58,7 +57,7 @@ public class PostJobActivity extends AppCompatActivity {
 
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void resolve(User user) {
+            public void resolve(UserData user) {
                 if (user.getRole() != Role.EMPLOYER) {
                     Toast.makeText(PostJobActivity.this, "Only employers can post jobs.", Toast.LENGTH_SHORT).show();
                     finish();

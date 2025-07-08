@@ -1,10 +1,10 @@
-package com.example.quickcash3130.controller;
+package com.example.quickcash3130.controller.firebase;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Models.JobData;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.util.rusttype.Result;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.JobData;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -44,7 +44,7 @@ public final class PostJobManager {
     ) {
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void resolve(User user) {
+            public void resolve(UserData user) {
                 if (user.getRole() != Role.EMPLOYER) {
                     callback.reject(new Exception("Must be an employer to post a job"));
                     return;
@@ -67,7 +67,7 @@ public final class PostJobManager {
                 JobData job = maybeJob.unwrap();
 
                 jobsRef.child(jobId).setValue(job)
-                    .addOnSuccessListener(_unused -> {
+                    .addOnSuccessListener(unused -> {
                         callback.resolve();
                     })
                     .addOnFailureListener(e -> {

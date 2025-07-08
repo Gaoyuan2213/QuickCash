@@ -39,7 +39,7 @@
             android:layout_marginTop="8dp"
             android:backgroundTint="#2196F3" />
 
-        <Button android:id="@+id/btnPostJob"
+        <Button android:id="@+id/postJobSubmitBtn"
             android:text="Post Job" android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp" />

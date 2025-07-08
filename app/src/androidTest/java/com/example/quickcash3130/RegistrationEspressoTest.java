@@ -8,15 +8,13 @@ import static org.mockito.Mockito.times;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
-import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
 import org.mockito.Mockito;
 

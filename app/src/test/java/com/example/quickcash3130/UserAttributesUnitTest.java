@@ -5,7 +5,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import com.example.quickcash3130.Core.UserAttributes.*;
+import com.example.quickcash3130.model.userattribute.*;
 
 public class UserAttributesUnitTest {
 
@@ -21,16 +21,12 @@ public class UserAttributesUnitTest {
         assertTrue("Email should be valid", Email.fromString("computer@science.fbi").isOk());
         assertTrue("Email should be valid", Email.fromString("woah.some-really_weirdEMAIL@d0ma-n.gov").isOk()); // Should still be valid.
 
-        // // This is just stress testing.
-        // // This shouldn't be expected to work in the future.
-        // String just_barely_an_email = "bru!#!#!$+#$_+h/+*@email123123.comm--";
-        // assertNull(Email.from_string(just_barely_an_email).isOk());
-
-        // InValid Emails
+        // Invalid Emails
         assertFalse("Email should be invalid", Email.fromString("bruh").isOk());
         assertFalse("Email should be invalid", Email.fromString("").isOk());
         assertFalse("Email should be invalid", Email.fromString("@gmail.com").isOk());
-        // assertFalse(Email.from_string("tld@com").isOk()); // Should be fixed (maybe)? (currently is allowed).
+        assertFalse("Email should be invalid", Email.fromString("tld@com").isOk());
+        assertFalse("Email should be invalid", Email.fromString("bru!#!#!$+#$_+h/+*@email123123.comm--").isOk());
     }
 
     /**

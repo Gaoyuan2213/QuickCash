@@ -1,8 +1,8 @@
-package com.example.quickcash3130.Core.UserAttributes;
+package com.example.quickcash3130.model.userattribute;
 
 import android.widget.EditText;
 
-import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.util.rusttype.Result;
 
 public final class Username {
 

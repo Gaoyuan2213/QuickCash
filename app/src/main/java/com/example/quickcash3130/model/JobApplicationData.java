@@ -1,7 +1,7 @@
-package com.example.quickcash3130.Core;
+package com.example.quickcash3130.model;
 
 import androidx.annotation.NonNull;
-import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.util.rusttype.Result;
 import com.google.firebase.database.Exclude;
 import com.google.firebase.database.IgnoreExtraProperties;
 
@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.io.Serializable;
 
 @IgnoreExtraProperties
-public class JobApplication implements Serializable {
+public class JobApplicationData implements Serializable {
     private final @NonNull String id;
     private final @NonNull String jobId;
     private final @NonNull String employeeId;
@@ -23,7 +23,7 @@ public class JobApplication implements Serializable {
      *
      * @see #newJobApplication
      */
-    public JobApplication() {
+    public JobApplicationData() {
         // Required by Firebase. Initialize to non-null defaults if possible,
         // though Firebase will overwrite them.
         this.id = "";
@@ -35,7 +35,7 @@ public class JobApplication implements Serializable {
     }
 
     // Private constructor for factory method
-    private JobApplication(
+    private JobApplicationData(
             @NonNull String id,
             @NonNull String jobId,
             @NonNull String employeeId,
@@ -62,7 +62,7 @@ public class JobApplication implements Serializable {
      */
     // Static factory method
     @Exclude
-    public static Result<JobApplication> newJobApplication(
+    public static Result<JobApplicationData> newJobApplication(
             @NonNull String id,
             @NonNull String jobId,
             @NonNull String employeeId,
@@ -79,7 +79,7 @@ public class JobApplication implements Serializable {
         if (employeeId.isBlank()) {
             return Result.err(new IllegalArgumentException("Employee ID cannot be empty."));
         }
-        return Result.ok(new JobApplication(id, jobId, employeeId, employeeName, message));
+        return Result.ok(new JobApplicationData(id, jobId, employeeId, employeeName, message));
     }
 
     // getters

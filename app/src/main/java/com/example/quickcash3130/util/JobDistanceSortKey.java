@@ -1,10 +1,8 @@
 package com.example.quickcash3130.util;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 
-import com.example.quickcash3130.Models.JobData;
+import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.google.android.gms.maps.model.LatLng;
 

@@ -16,13 +16,13 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.Username;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.userattribute.Username;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
@@ -43,7 +43,7 @@ public class SettingsUITest {
         Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
         Mockito.doAnswer(invocation -> {
             UserManager.Callback callback = invocation.getArgument(0);
-            callback.resolve(new User(
+            callback.resolve(new UserData(
                 "",
                 Username.fromString("Test").unwrap(),
                 Email.fromString("test@test.com").unwrap(),

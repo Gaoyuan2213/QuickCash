@@ -1,4 +1,4 @@
-package com.example.quickcash3130.Adapter;
+package com.example.quickcash3130.adapter;
 
 import android.content.Context;
 import android.content.Intent;
@@ -14,11 +14,11 @@ import android.widget.Toast; // Import Toast for error handling
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.userattribute.Role;
 import com.example.quickcash3130.EmployerJobDetailsActivity;
 import com.example.quickcash3130.JobDetailsActivity;
-import com.example.quickcash3130.Models.JobData;
+import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.R;
 import com.example.quickcash3130.ViewOnMapsActivity;
 import com.example.quickcash3130.controller.location.LocationConverterManager;

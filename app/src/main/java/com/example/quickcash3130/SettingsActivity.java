@@ -17,7 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
-import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
 
 
 public class SettingsActivity extends AppCompatActivity {
@@ -93,24 +93,14 @@ public class SettingsActivity extends AppCompatActivity {
      * method initializes the close settings button to close the settings page on click
      */
     private void initCloseSettingsBtn() {
-        closeSettingsBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
+        closeSettingsBtn.setOnClickListener(v -> finish());
     }
 
     /**
      * method initializes the logout button to show a confirmation popup on click
      */
     private void initLogoutBtn() {
-        logoutBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                logoutConfirmationPopup.setVisibility(View.VISIBLE);
-            }
-        });
+        logoutBtn.setOnClickListener(v -> logoutConfirmationPopup.setVisibility(View.VISIBLE));
 
         initLogoutCancelBtn();
         initLogoutConfirmBtn();
@@ -120,29 +110,21 @@ public class SettingsActivity extends AppCompatActivity {
      * method initializes the logout cancel button to close the confirmation popup on click
      */
     private void initLogoutCancelBtn() {
-        logoutCancelBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                logoutConfirmationPopup.setVisibility(View.GONE);
-            }
-        });
+        logoutCancelBtn.setOnClickListener(v -> logoutConfirmationPopup.setVisibility(View.GONE));
     }
 
     /**
      * method initializes the logout confirm button to log out the user and redirect to the login page on click
      */
     private void initLogoutConfirmBtn() {
-        logoutConfirmBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                FirebaseManager.getInstance().signOut();
-                Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
+        logoutConfirmBtn.setOnClickListener(v -> {
+            FirebaseManager.getInstance().signOut();
+            Toast.makeText(SettingsActivity.this, R.string.logoutSuccessful, Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(SettingsActivity.this, MainActivity.class);
 
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finishAffinity(); // Finishes this activity and all parent activities.
-            }
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finishAffinity(); // Finishes this activity and all parent activities.
         });
     }
 
@@ -150,14 +132,11 @@ public class SettingsActivity extends AppCompatActivity {
      * method initializes the password reset button to redirect to the reset password page on click
      */
     private void initPasswordResetBtn() {
-        resetPasswordBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(SettingsActivity.this, ResetPassword.class);
-                // do not put the reset password form in history
-                intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-                startActivity(intent);
-            }
+        resetPasswordBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(SettingsActivity.this, ResetPassword.class);
+            // do not put the reset password form in history
+            intent.setFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
+            startActivity(intent);
         });
     }
 

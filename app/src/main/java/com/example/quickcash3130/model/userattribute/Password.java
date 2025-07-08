@@ -1,10 +1,10 @@
-package com.example.quickcash3130.Core.UserAttributes;
+package com.example.quickcash3130.model.userattribute;
 
 import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 
-import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.util.rusttype.Result;
 
 import java.util.regex.Pattern;
 
@@ -53,32 +53,32 @@ public final class Password {
 
     /**
      * Function for validating a "verification password".
-     * @param other_password The other password.
+     * @param otherPassword The other password.
      * @return True or false depending of if the passwords match.
      */
-    public boolean validateOther(Password other_password) {
+    public boolean validateOther(Password otherPassword) {
         // Returns if they equal.
-        return (other_password.inner.equals(this.inner));
+        return (otherPassword.inner.equals(this.inner));
     }
 
     /**
      * Function for validating a "verification password".
-     * @param other_password The other un-hashed password.
+     * @param otherPasswordString The other un-hashed password, as a string.
      * @return True or false depending of if the passwords match.
      */
-    public boolean validateOther(@NonNull String other_password) {
+    public boolean validateOther(@NonNull String otherPasswordString) {
         // This function may be changed to allow for the other password to either be hashed or not.
         // This would mean passing the validation with either.
-        Result<Password> other_as_password = Password.fromString(other_password);
-        if (other_as_password.isError()) {
+        Result<Password> maybeOtherPassword = Password.fromString(otherPasswordString);
+        if (maybeOtherPassword.isError()) {
             return false;
         }
-        Password other_as_validated_password = other_as_password.unwrap();
+        Password otherPassword = maybeOtherPassword.unwrap();
 
         // Returns if they equal.
         // I'm not calling the operator over-written method here because I don't want to
         // accidentally do a recursion in the future.
-        return (other_as_validated_password.inner.equals(this.inner));
+        return (otherPassword.inner.equals(this.inner));
     }
 
     /**

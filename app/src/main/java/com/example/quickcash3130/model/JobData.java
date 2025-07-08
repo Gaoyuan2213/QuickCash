@@ -1,9 +1,8 @@
-package com.example.quickcash3130.Models;
+package com.example.quickcash3130.model;
 
 import androidx.annotation.NonNull;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.util.rusttype.Result;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.firebase.database.Exclude;
 import com.google.firebase.database.IgnoreExtraProperties;

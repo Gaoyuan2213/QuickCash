@@ -1,10 +1,10 @@
-package com.example.quickcash3130.controller;
+package com.example.quickcash3130.controller.firebase;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Password;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Password;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.userattribute.Username;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -12,7 +12,7 @@ import com.google.firebase.auth.FirebaseUser;
  * class is a singleton-based class that encapsulates Firebase logic,
  *    and works with mocking so that tests can bypass access to the Firebase
  */
-public final class FirebaseManager {
+public class FirebaseManager {
 
     private static FirebaseManager instance; // the instance of the singleton
 

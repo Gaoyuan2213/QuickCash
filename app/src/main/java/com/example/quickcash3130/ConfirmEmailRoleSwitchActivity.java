@@ -9,11 +9,11 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Role; // Your Role enum
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.SetUserRoleManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Role; // Your Role enum
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.SetUserRoleManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 
 public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
 
@@ -22,7 +22,7 @@ public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
     private TextView instructionTextView;
     private Button confirmSwitchButton;
     private Button cancelSwitchButton;
-    private User currentUser;
+    private UserData currentUser;
     private Role currentRole;
     private Role targetRole;
 
@@ -43,7 +43,7 @@ public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
 
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void resolve(User user) {
+            public void resolve(UserData user) {
                 // Get the current role passed from SettingsActivity
                 currentUser = user;
                 currentRole = user.getRole();
@@ -73,11 +73,6 @@ public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
 
         if (enteredEmail.isEmpty()) {
             Toast.makeText(this, "Please enter your email.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (actualUserEmail == null) {
-            Toast.makeText(this, "Could not retrieve your email. Try again.", Toast.LENGTH_SHORT).show();
             return;
         }
 

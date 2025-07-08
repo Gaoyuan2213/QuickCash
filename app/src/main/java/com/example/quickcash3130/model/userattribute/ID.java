@@ -1,10 +1,10 @@
-package com.example.quickcash3130.Core.UserAttributes;
+package com.example.quickcash3130.model.userattribute;
 
 import androidx.annotation.NonNull;
 
 public class ID {
 
-    private @NonNull final String inner;
+    private final @NonNull String inner;
 
     public ID() {
         this.inner = "";

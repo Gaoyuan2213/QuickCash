@@ -1,8 +1,8 @@
-package com.example.quickcash3130.controller;
+package com.example.quickcash3130.controller.firebase;
 
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Password;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Password;
 import com.google.firebase.auth.FirebaseAuth;
 
 /**
@@ -38,7 +38,7 @@ public final class SignInManager {
                 // check if the user metadata is stored correctly
                 FirebaseManager.getInstance().getUser(new UserManager.Callback() {
                     @Override
-                    public void resolve(User user) {
+                    public void resolve(UserData user) {
                         callback.resolve();
                     }
 

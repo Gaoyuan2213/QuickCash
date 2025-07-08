@@ -15,14 +15,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Password;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.Username;
-import com.example.quickcash3130.controller.RegisterManager;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.util.rusttype.Result;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Password;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.userattribute.Username;
+import com.example.quickcash3130.controller.firebase.RegisterManager;
 
 public class Registration extends AppCompatActivity {
     EditText usernameField;
@@ -59,7 +59,6 @@ public class Registration extends AppCompatActivity {
             Toast.makeText(Registration.this, "Already logged in, redirecting", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(Registration.this, DashboardActivity.class);
             startActivity(intent);
-            return;
         }
     }
 
@@ -80,12 +79,7 @@ public class Registration extends AppCompatActivity {
      * method initializes the sign up button to commence the registration process on click
      */
     private void initSignUpBtn() {
-        signUpButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                attemptSignUp();
-            }
-        });
+        signUpButton.setOnClickListener(v -> attemptSignUp());
     }
 
     /**
@@ -140,7 +134,7 @@ public class Registration extends AppCompatActivity {
 
         FirebaseManager.getInstance().register(email, password, username, role, new RegisterManager.Callback() {
             @Override
-            public void resolve(User user) {
+            public void resolve(UserData user) {
                 Toast.makeText(Registration.this,"Account Created Successfully.", Toast.LENGTH_SHORT).show();
                 // Navigate to Main Activity
                 startActivity(new Intent(Registration.this, MainActivity.class));

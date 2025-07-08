@@ -1,4 +1,4 @@
-package com.example.quickcash3130.Adapter;
+package com.example.quickcash3130.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,18 +13,18 @@ import com.example.quickcash3130.R;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.quickcash3130.Core.JobApplication;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.JobApplicationsManager;
+import com.example.quickcash3130.model.JobApplicationData;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 
 import java.util.List;
 
 public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.ViewHolder> {
 
-    private final List<JobApplication> applications;
+    private final List<JobApplicationData> applications;
     private final Context context;
 
-    public ApplicationAdapter(List<JobApplication> applications, Context context) {
+    public ApplicationAdapter(List<JobApplicationData> applications, Context context) {
         this.applications = applications;
         this.context = context;
     }
@@ -38,7 +38,7 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        JobApplication application = applications.get(position);
+        JobApplicationData application = applications.get(position);
         holder.message.setText(application.getMessage());
         holder.employeeName.setText("Employee: " + application.getEmployeeName());
 

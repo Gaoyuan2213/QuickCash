@@ -1,11 +1,10 @@
-package com.example.quickcash3130.Core.UserAttributes;
+package com.example.quickcash3130.model.userattribute;
 
 import android.widget.EditText;
 
-import androidx.annotation.InspectableProperty;
 import androidx.annotation.NonNull;
 
-import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.util.rusttype.Result;
 
 import java.util.regex.Pattern;
 
@@ -65,12 +64,11 @@ public class Email {
             return Result.err(new RuntimeException("Supplied email is `null`!"));
         }
 
-        String trimmed_email = email.trim();
+        String trimmedEmail = email.trim();
         String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]+$";
         Pattern pattern = Pattern.compile(emailRegex);
-        if (pattern.matcher(trimmed_email).matches()) {
-            Email constructed_email = new Email(trimmed_email);
-            return Result.ok(constructed_email);
+        if (pattern.matcher(trimmedEmail).matches()) {
+            return Result.ok(new Email(trimmedEmail));
         }
         else {
             return Result.err(new RuntimeException("Invalid Email!"));

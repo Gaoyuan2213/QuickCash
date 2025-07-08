@@ -12,11 +12,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Password;
-import com.example.quickcash3130.controller.SignInManager;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.util.rusttype.Result;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Password;
+import com.example.quickcash3130.controller.firebase.SignInManager;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -50,7 +50,6 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(MainActivity.this, "Already logged in, redirecting", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
             startActivity(intent);
-            return;
         }
     }
 

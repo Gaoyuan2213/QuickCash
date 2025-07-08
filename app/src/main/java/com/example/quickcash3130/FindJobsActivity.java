@@ -11,13 +11,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.quickcash3130.Adapter.JobAdapter;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Models.JobData;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.FindJobsManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.adapter.JobAdapter;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.JobData;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.FindJobsManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.example.quickcash3130.util.JobDistanceSortKey;
@@ -60,7 +60,7 @@ public class FindJobsActivity extends AppCompatActivity {
 
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void resolve(User user) {
+            public void resolve(UserData user) {
                 if (user.getRole() == Role.EMPLOYER) {
                     Toast.makeText(FindJobsActivity.this, "Employers cannot search for jobs", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(FindJobsActivity.this, DashboardActivity.class);

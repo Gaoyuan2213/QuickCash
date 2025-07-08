@@ -1,4 +1,4 @@
-package com.example.quickcash3130.Core;
+package com.example.quickcash3130.model;
 
 import androidx.annotation.NonNull;
 

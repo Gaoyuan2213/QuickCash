@@ -1,12 +1,10 @@
-package com.example.quickcash3130.controller;
-
-import android.widget.Toast;
+package com.example.quickcash3130.controller.firebase;
 
 import androidx.annotation.NonNull;
 
-import com.example.quickcash3130.Core.JobApplication;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Role;
+import com.example.quickcash3130.model.JobApplicationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Role;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -22,6 +20,8 @@ import java.util.List;
  */
 public final class JobApplicationsManager {
 
+    private static final String JOB_APPLICATION_REFERENCE_NAME = "job_applications";
+
     // instance cannot be initialized, utility class
     private JobApplicationsManager() { }
 
@@ -30,7 +30,7 @@ public final class JobApplicationsManager {
      * interface defines callback used in get methods below
      */
     public interface GetCallback {
-        void resolve(List<JobApplication> applications);
+        void resolve(List<JobApplicationData> applications);
         void reject(Exception e);
     }
 
@@ -41,14 +41,14 @@ public final class JobApplicationsManager {
     public static void getEmployeeJobApplications(GetCallback callback) {
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void resolve(User user) {
+            public void resolve(UserData user) {
                 if (user.getRole() != Role.EMPLOYEE) {
                     callback.reject(new Exception("Must be employee"));
                     return;
                 }
 
                 Query applicationsRef = FirebaseDatabase.getInstance()
-                        .getReference("job_applications")
+                        .getReference(JOB_APPLICATION_REFERENCE_NAME)
                         .orderByChild("employeeId")
                         .equalTo(user.getId());
 
@@ -56,9 +56,9 @@ public final class JobApplicationsManager {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot snapshot) {
                         // get all non-null applications in the snapshot
-                        List<JobApplication> applications = new ArrayList<>();
+                        List<JobApplicationData> applications = new ArrayList<>();
                         for (DataSnapshot applicationSnap : snapshot.getChildren()) {
-                            JobApplication application = applicationSnap.getValue(JobApplication.class);
+                            JobApplicationData application = applicationSnap.getValue(JobApplicationData.class);
                             if (application != null) {
                                 applications.add(application);
                             }
@@ -87,7 +87,7 @@ public final class JobApplicationsManager {
      */
     public static void getJobJobApplications(String jobId, GetCallback callback) {
         Query applicationsRef = FirebaseDatabase.getInstance()
-                .getReference("job_applications")
+                .getReference(JOB_APPLICATION_REFERENCE_NAME)
                 .orderByChild("jobId")
                 .equalTo(jobId);
 
@@ -95,9 +95,9 @@ public final class JobApplicationsManager {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 // get all non-null applications in the snapshot
-                List<JobApplication> applications = new ArrayList<>();
+                List<JobApplicationData> applications = new ArrayList<>();
                 for (DataSnapshot applicationSnap : snapshot.getChildren()) {
-                    JobApplication application = applicationSnap.getValue(JobApplication.class);
+                    JobApplicationData application = applicationSnap.getValue(JobApplicationData.class);
                     if (application != null) {
                         applications.add(application);
                     }
@@ -129,7 +129,7 @@ public final class JobApplicationsManager {
      */
     public static void setApplicationStatus(String applicationId, String status, SetCallback callback) {
         DatabaseReference ref = FirebaseDatabase.getInstance()
-                .getReference("job_applications")
+                .getReference(JOB_APPLICATION_REFERENCE_NAME)
                 .child(applicationId)
                 .child("status");
 

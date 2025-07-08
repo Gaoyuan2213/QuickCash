@@ -17,17 +17,17 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
-import com.example.quickcash3130.Core.JobApplication;
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.Username;
-import com.example.quickcash3130.Models.JobData;
-import com.example.quickcash3130.controller.FindJobsManager;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.JobApplicationsManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.model.JobApplicationData;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.userattribute.Username;
+import com.example.quickcash3130.model.JobData;
+import com.example.quickcash3130.controller.firebase.FindJobsManager;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
@@ -148,9 +148,9 @@ public class EmployerPostingsUITest {
                 ).unwrap()
         );
 
-        List<JobApplication> applications = new ArrayList<>();
+        List<JobApplicationData> applications = new ArrayList<>();
         applications.add(
-            JobApplication.newJobApplication(
+            JobApplicationData.newJobApplication(
                 "id",
                 "3",
                 "employeeId",
@@ -164,7 +164,7 @@ public class EmployerPostingsUITest {
 
         Mockito.doAnswer(invocation -> {
             UserManager.Callback callback = invocation.getArgument(0);
-            callback.resolve(new User(
+            callback.resolve(new UserData(
                     "3",
                     Username.fromString("Test").unwrap(),
                     Email.fromString("test@test.com").unwrap(),

@@ -1,14 +1,14 @@
-package com.example.quickcash3130.controller;
+package com.example.quickcash3130.controller.firebase;
 
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.example.quickcash3130.Core.RustTypes.Result;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.Username;
+import com.example.quickcash3130.util.rusttype.Result;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.userattribute.Username;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -28,7 +28,7 @@ public final class UserManager {
      * interface defines the callback used in the getUser() method below
      */
     public interface Callback {
-        void resolve(User user);
+        void resolve(UserData user);
         void reject(Exception e);
     }
 
@@ -76,7 +76,7 @@ public final class UserManager {
                     return;
                 }
 
-                User newUser = new User(
+                UserData newUser = new UserData(
                         uid,
                         maybeUsername.unwrap(),
                         maybeEmail.unwrap(),

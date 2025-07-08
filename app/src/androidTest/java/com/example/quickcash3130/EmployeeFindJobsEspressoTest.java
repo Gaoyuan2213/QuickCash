@@ -14,15 +14,15 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.contrib.RecyclerViewActions;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.Username;
-import com.example.quickcash3130.Models.JobData;
-import com.example.quickcash3130.controller.FindJobsManager;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.userattribute.Username;
+import com.example.quickcash3130.model.JobData;
+import com.example.quickcash3130.controller.firebase.FindJobsManager;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
@@ -41,7 +41,7 @@ public class EmployeeFindJobsEspressoTest {
 
     @Before
     public void setup() {
-        User user = new User(
+        UserData user = new UserData(
                 "",
                 Username.fromString("Test").unwrap(),
                 Email.fromString("test@test.com").unwrap(),
