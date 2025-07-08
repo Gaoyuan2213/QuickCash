@@ -20,6 +20,9 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import com.example.quickcash3130.controller.FirebaseManager;
 
 
+/**
+ * This is the "top-level" of the settings page.
+ */
 public class SettingsActivity extends AppCompatActivity {
 
     private Button closeSettingsBtn;

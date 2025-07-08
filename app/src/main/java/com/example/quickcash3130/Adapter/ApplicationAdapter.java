@@ -21,7 +21,7 @@ import java.util.List;
 
 public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.ViewHolder> {
 
-    private final List<JobApplication> applications;
+    private List<JobApplication> applications;
     private final Context context;
 
     public ApplicationAdapter(List<JobApplication> applications, Context context) {
@@ -44,10 +44,14 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
         holder.acceptBtn.setOnClickListener(v -> {
             updateApplicationStatus(application.id, application.jobId, "ACCEPTED");
+            applications.remove(position);
+            notifyItemRemoved(position);
         });
 
         holder.declineBtn.setOnClickListener(v -> {
             updateApplicationStatus(application.id, application.jobId, "DECLINED");
+            applications.remove(position);
+            notifyItemRemoved(position);
         });
     }
 
