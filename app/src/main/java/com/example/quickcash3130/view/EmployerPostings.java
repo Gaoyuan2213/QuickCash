@@ -1,4 +1,4 @@
-package com.example.quickcash3130;
+package com.example.quickcash3130.view;
 
 import android.os.Bundle;
 import android.widget.Toast;
@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quickcash3130.R;
 import com.example.quickcash3130.adapter.JobAdapter;
 import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.userattribute.Role;

@@ -1,4 +1,4 @@
-package com.example.quickcash3130;
+package com.example.quickcash3130.view;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,6 +12,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.quickcash3130.R;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.model.UserData;

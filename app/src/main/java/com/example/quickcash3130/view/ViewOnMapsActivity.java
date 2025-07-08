@@ -1,4 +1,4 @@
-package com.example.quickcash3130;
+package com.example.quickcash3130.view;
 
 import androidx.fragment.app.FragmentActivity;
 
@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
 
+import com.example.quickcash3130.R;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;

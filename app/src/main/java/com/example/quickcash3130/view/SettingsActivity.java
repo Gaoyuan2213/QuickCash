@@ -1,4 +1,4 @@
-package com.example.quickcash3130;
+package com.example.quickcash3130.view;
 
 import android.app.Activity; // Import Activity
 import android.content.Intent;
@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
+import com.example.quickcash3130.R;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 
 

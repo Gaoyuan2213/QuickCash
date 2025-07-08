@@ -12,6 +12,7 @@ import androidx.test.espresso.Espresso;
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.view.PasswordResetForm;
 
 import org.junit.After;
 import org.junit.Before;

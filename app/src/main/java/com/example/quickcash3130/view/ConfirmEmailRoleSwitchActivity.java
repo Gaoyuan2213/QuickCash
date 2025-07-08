@@ -1,4 +1,4 @@
-package com.example.quickcash3130;
+package com.example.quickcash3130.view;
 
 import android.os.Bundle;
 import android.util.Log;
@@ -9,6 +9,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.quickcash3130.R;
 import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.userattribute.Role; // Your Role enum
 import com.example.quickcash3130.controller.firebase.FirebaseManager;

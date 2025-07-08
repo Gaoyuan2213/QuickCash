@@ -1,4 +1,4 @@
-package com.example.quickcash3130;
+package com.example.quickcash3130.view;
 
 import android.os.Bundle;
 import android.util.Log;
@@ -11,6 +11,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.quickcash3130.R;
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.userattribute.Role;

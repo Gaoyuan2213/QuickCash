@@ -16,11 +16,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.model.userattribute.Role;
-import com.example.quickcash3130.EmployerJobDetailsActivity;
-import com.example.quickcash3130.JobDetailsActivity;
+import com.example.quickcash3130.view.EmployerJobDetailsActivity;
+import com.example.quickcash3130.view.JobDetailsActivity;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.R;
-import com.example.quickcash3130.ViewOnMapsActivity;
+import com.example.quickcash3130.view.ViewOnMapsActivity;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.google.android.gms.maps.model.LatLng;
 

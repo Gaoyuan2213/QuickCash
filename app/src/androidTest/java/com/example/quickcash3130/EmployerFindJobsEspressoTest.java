@@ -15,6 +15,7 @@ import com.example.quickcash3130.model.userattribute.Username;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.view.FindJobsActivity;
 
 import org.junit.After;
 import org.junit.Before;
