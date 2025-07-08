@@ -33,7 +33,7 @@ public class Registration extends AppCompatActivity {
     RadioButton employerRadioButton;
     RadioButton employeeRadioButton;
 
-    final String TAG = "REGISTRATION";
+    private static final String TAG = "REGISTRATION";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

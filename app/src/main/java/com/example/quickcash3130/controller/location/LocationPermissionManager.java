@@ -24,7 +24,7 @@ import java.util.Set;
  * class is a singleton-based class that encapsulates Location logic,
  *    and works with mocking so that tests can bypass access to Google Location
  */
-public class LocationPermissionManager {
+public final class LocationPermissionManager {
 
     private static LocationPermissionManager instance; // the instance of the singleton
 
@@ -32,7 +32,7 @@ public class LocationPermissionManager {
     private final LocationListener locationListener; // Listens for location updates
     private boolean isListening; // true if the location listener has been setup in the location manager
     private LocationData locationData; // the most recently fetched location
-    private Set<Listener> listeners;
+    private final Set<Listener> listeners;
 
     private static final int LOCATION_LISTENER_MIN_TIME = 0;
     private static final int LOCATION_LISTENER_MIN_DISTANCE = 10;
@@ -82,6 +82,7 @@ public class LocationPermissionManager {
     /**
      * interface defines the listener that is called every time location is updated
      */
+    @FunctionalInterface
     public interface Listener {
         void invoke(@NonNull LocationData locationData);
     }

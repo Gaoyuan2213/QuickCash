@@ -36,6 +36,7 @@ public class Email {
      * Gets the email as a string.
      * @return The email address as a string.
      */
+    @Override
     public @NonNull String toString() {
         return this.inner;
     }

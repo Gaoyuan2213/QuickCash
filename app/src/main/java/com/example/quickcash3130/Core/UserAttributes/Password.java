@@ -8,7 +8,7 @@ import com.example.quickcash3130.Core.RustTypes.Result;
 
 import java.util.regex.Pattern;
 
-public class Password {
+public final class Password {
 
     private final @NonNull String inner;
 

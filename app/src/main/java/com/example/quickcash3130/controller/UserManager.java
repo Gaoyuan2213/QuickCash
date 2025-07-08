@@ -17,9 +17,13 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 /**
- * class manages backend logic to get user information from the database
+ * utility class manages backend logic to get user information from the database
  */
-public class UserManager {
+public final class UserManager {
+
+    // instance cannot be initialized, utility class
+    private UserManager() { }
+
     /**
      * interface defines the callback used in the getUser() method below
      */

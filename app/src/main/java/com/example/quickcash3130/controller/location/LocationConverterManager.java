@@ -15,14 +15,15 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * class is a static class that has methods to convert between
- *    latitude-longitude coordinates and location names
+ * utility class defines methods to convert between latitude-longitude coordinates and location names
  * it is static since it does not need to be mocked, and so does not need to be a singleton
  */
-public class LocationConverterManager {
-
+public final class LocationConverterManager {
     private static final String TAG = "LocationConverter";
 
+
+    // instance cannot be initialized, utility class
+    private LocationConverterManager() { }
 
 
     /**

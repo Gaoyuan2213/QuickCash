@@ -17,9 +17,13 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 /**
- * class manages backend logic to handle registering a new user account into the database
+ * utility class manages backend logic to handle registering a new user account into the database
  */
-public class RegisterManager {
+public final class RegisterManager {
+
+    // instance cannot be initialized, utility class
+    private RegisterManager() { }
+
     /**
      * interface defines the callback used in the register() method
      */

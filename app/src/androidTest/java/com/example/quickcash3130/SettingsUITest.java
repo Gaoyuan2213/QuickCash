@@ -32,7 +32,7 @@ import org.mockito.Mockito;
 
 public class SettingsUITest {
     private static final int LAUNCH_TIMEOUT = 5000;
-    private final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
+    private static final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
     private LocationPermissionManager mockLocationPermissionManager;

@@ -154,7 +154,7 @@ public class PostJobActivity extends AppCompatActivity {
     /**
      * the listener that is called every time the location is updated after adding it to the post
      */
-    private LocationPermissionManager.Listener getLocationListener = locationData -> {
+    private final LocationPermissionManager.Listener getLocationListener = locationData -> {
         jobLocationData = locationData;
 
         // Update UI

@@ -4,7 +4,7 @@ import android.widget.EditText;
 
 import com.example.quickcash3130.Core.RustTypes.Result;
 
-public class Username {
+public final class Username {
 
     private final String inner;
 
@@ -56,6 +56,7 @@ public class Username {
      * Returns the inner username.
      * @return The username associated with the object.
      */
+    @Override
     public String toString() {
         return this.inner;
     }

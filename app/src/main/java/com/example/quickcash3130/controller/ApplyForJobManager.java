@@ -7,7 +7,14 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 
-public class ApplyForJobManager {
+/**
+ * utility class provides method to apply for job
+ */
+public final class ApplyForJobManager {
+
+    // instance cannot be initialized, utility class
+    private ApplyForJobManager() { }
+
     /**
      * interface defines callback used in applyForJob() method below
      */

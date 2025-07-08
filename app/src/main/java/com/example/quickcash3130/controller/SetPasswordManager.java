@@ -9,9 +9,12 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 /**
- * class manages backend functionality to set a user's password
+ * utility class manages backend functionality to set a user's password
  */
-public class SetPasswordManager {
+public final class SetPasswordManager {
+
+    // instance cannot be initialized, utility class
+    private SetPasswordManager() { }
 
     /**
      * interface defines the callback used in the setPassword() method below

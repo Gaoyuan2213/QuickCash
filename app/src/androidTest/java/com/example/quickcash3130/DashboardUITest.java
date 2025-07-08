@@ -33,7 +33,7 @@ import org.junit.Test;
 import org.mockito.Mockito;
 
 public class DashboardUITest {
-    final String launcherPackage = "com.example.quickcash3130";
+    private static final String launcherPackage = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
     private LocationPermissionManager mockLocationPermissionManager;
@@ -99,14 +99,14 @@ public class DashboardUITest {
         emailValidateText.setText("test@test.com");
         UiObject emailValidateConfirmBtn = device.findObject(new UiSelector().text("Confirm"));
         emailValidateConfirmBtn.click();
-        assertTrue(device.findObject(new UiSelector().textContains("Welcome")).exists());
+        assertTrue("Did not move back to dashboard", device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
 
     @Test
     public void checkIfUsernameShows() throws UiObjectNotFoundException {
         UiObject welTextview = device.findObject(new UiSelector().textContains("Welcome"));
         String actualText = welTextview.getText();
-        assertTrue(actualText.contains("Test"));
+        assertTrue("Username is not shown on dashboard", actualText.contains("Test"));
     }
 
     @Test

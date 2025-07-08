@@ -12,7 +12,7 @@ import com.google.firebase.auth.FirebaseUser;
  * class is a singleton-based class that encapsulates Firebase logic,
  *    and works with mocking so that tests can bypass access to the Firebase
  */
-public class FirebaseManager {
+public final class FirebaseManager {
 
     private static FirebaseManager instance; // the instance of the singleton
 

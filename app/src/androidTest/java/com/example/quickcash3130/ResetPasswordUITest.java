@@ -31,7 +31,7 @@ import org.mockito.Mockito;
 
 public class ResetPasswordUITest {
     private static final int LAUNCH_TIMEOUT = 5000;
-    final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
+    private static final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
     private LocationPermissionManager mockLocationPermissionManager;

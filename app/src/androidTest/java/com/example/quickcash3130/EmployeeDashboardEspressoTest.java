@@ -174,6 +174,7 @@ public class EmployeeDashboardEspressoTest {
     public void tearDown() {
         FirebaseManager.dropInstance();
         LocationPermissionManager.dropInstance();
+
     }
 
     /**

@@ -6,9 +6,12 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 /**
- * class manages backend functionality to set a user's role
+ * utility class manages backend functionality to set a user's role
  */
-public class SetUserRoleManager {
+public final class SetUserRoleManager {
+
+    // instance cannot be initialized, utility class
+    private SetUserRoleManager() { }
 
     /**
      * interface defines the callback for the setUserRole() method below

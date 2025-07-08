@@ -48,7 +48,7 @@ public class DashboardActivity extends AppCompatActivity {
     private JobAdapter suggestedJobAdapter;
     private List<JobData> nearbyJobList;
 
-    final String TAG = "DASHBOARD";
+    private static final String TAG = "DASHBOARD";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -108,22 +108,22 @@ public class DashboardActivity extends AppCompatActivity {
             @Override
             public void resolve(User user) {
                 String username = user.getUsername();
-                String role = user.getRole().toString();
+                Role role = user.getRole();
 
                 welcomeTextView = findViewById(R.id.welcomeTextView);
                 welcomeTextView.setText("Welcome, " + username + "!");
 
                 roleTextView = findViewById(R.id.roleTextView);
-                roleTextView.setText("Your role is: " + role);
+                roleTextView.setText("Your role is: " + role.toString());
 
-                if (role.equals("EMPLOYER")) {
+                if (role == Role.EMPLOYER) {
                     // show employer-specific UI
                     suggestedJobsContainer.setVisibility(View.GONE);
                     jobSearchBtn.setVisibility(View.GONE);
                     jobPostBtn.setVisibility(View.VISIBLE);
                     myJobsBtn.setVisibility(View.VISIBLE);
 
-                } else if (role.equals("EMPLOYEE")) {
+                } else if (role == Role.EMPLOYEE) {
                     // show employee-specific UI
                     suggestedJobsContainer.setVisibility(View.VISIBLE);
                     jobSearchBtn.setVisibility(View.VISIBLE);
@@ -192,15 +192,15 @@ public class DashboardActivity extends AppCompatActivity {
             @Override
             public void resolve(List<JobData> jobs) {
                 // sort the jobs by their distance
-                jobs = jobs.stream()
+                List<JobData> sortedJobs = jobs.stream()
                         .filter(job -> job.getLatLng() != null)
                         .collect(Collectors.toList());
-                JobDistanceSortKey.sort(jobs, latLng);
+                JobDistanceSortKey.sort(sortedJobs, latLng);
 
                 nearbyJobList.clear();
                 // get the nearest 3 elements, or all jobs if there are less, and pass them to the adapter
-                for (int i = 0; i < 3 && i < jobs.size(); i++) {
-                    nearbyJobList.add(jobs.get(i));
+                for (int i = 0; i < 3 && i < sortedJobs.size(); i++) {
+                    nearbyJobList.add(sortedJobs.get(i));
                 }
 
                 // notify the adapter to update the location and list

@@ -81,7 +81,7 @@ public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
             return;
         }
 
-        if (enteredEmail.trim().toLowerCase().equals(actualUserEmail.trim().toLowerCase())) {
+        if (enteredEmail.trim().equalsIgnoreCase(actualUserEmail.trim())) {
             // Email matches, proceed with role switch
             updateRole(targetRole);
         } else {

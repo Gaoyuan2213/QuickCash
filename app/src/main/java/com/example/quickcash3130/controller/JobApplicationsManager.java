@@ -17,7 +17,15 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JobApplicationsManager {
+/**
+ * utility class defines methods to get and update job applications
+ */
+public final class JobApplicationsManager {
+
+    // instance cannot be initialized, utility class
+    private JobApplicationsManager() { }
+
+
     /**
      * interface defines callback used in get methods below
      */

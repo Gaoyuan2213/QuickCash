@@ -40,7 +40,7 @@ import java.util.List;
 
 public class EmployerPostingsUITest {
     private static final int LAUNCH_TIMEOUT = 5000;
-    private final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
+    private static final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
     private LocationPermissionManager mockLocationPermissionManager;
@@ -213,12 +213,12 @@ public class EmployerPostingsUITest {
     public void checkIfEmployerCanViewPostedJobs() throws UiObjectNotFoundException {
         UiObject myJobs = device.findObject(new UiSelector().text("My Jobs"));
         myJobs.click();
-        assertTrue(device.findObject(new UiSelector().textContains("My Postings")).exists());
+        assertTrue("Did not go to postings page", device.findObject(new UiSelector().textContains("My Postings")).exists());
         UiObject postedJob = device.findObject(new UiSelector().text("Job 3"));
         postedJob.click();
         UiObject applicantName = device.findObject(new UiSelector().textContains("Tester"));
-        assertTrue(applicantName.exists());
+        assertTrue("Application name not shown", applicantName.exists());
         UiObject applicantMessage = device.findObject(new UiSelector().textContains("Can you see my application?"));
-        assertTrue(applicantMessage.exists());
+        assertTrue("Application message not shown", applicantMessage.exists());
     }
 }

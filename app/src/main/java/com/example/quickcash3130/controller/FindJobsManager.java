@@ -1,13 +1,10 @@
 package com.example.quickcash3130.controller;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 
 import com.example.quickcash3130.Models.JobData;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
@@ -15,7 +12,14 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FindJobsManager {
+/**
+ * utility class provides methods to find jobs
+ */
+public final class FindJobsManager {
+
+    // instance cannot be initialized, utility class
+    private FindJobsManager() { }
+
 
     /**
      * interface defines callback used in findJobs() method below

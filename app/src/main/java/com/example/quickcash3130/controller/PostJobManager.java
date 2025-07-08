@@ -9,7 +9,14 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
-public class PostJobManager {
+/**
+ * utility class defines method to post job posting
+ */
+public final class PostJobManager {
+
+    // instance cannot be initialized, utility class
+    private PostJobManager() { }
+
     /**
      * interface defines callback used in postJob() method below
      */

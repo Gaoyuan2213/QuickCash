@@ -6,9 +6,13 @@ import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.google.firebase.auth.FirebaseAuth;
 
 /**
- * class manages backend logic for users to sign in to their accounts
+ * utility class manages backend logic for users to sign in to their accounts
  */
-public class SignInManager {
+public final class SignInManager {
+
+    // instance cannot be initialized, utility class
+    private SignInManager() { }
+
     /**
      * interface defines the callback used in the signIn() method
      */

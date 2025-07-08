@@ -16,10 +16,10 @@ import java.util.List;
  * class defines the key that is used to sort the jobs by distance, caching the expensive
  *    distance calculation to try improving performance
  */
-public class JobDistanceSortKey {
+public final class JobDistanceSortKey {
 
-    private JobData job;
-    private double distance;
+    private final JobData job;
+    private final double distance;
 
     private JobDistanceSortKey(JobData job, double distance) {
         this.job = job;
@@ -34,7 +34,7 @@ public class JobDistanceSortKey {
      */
     public static void sort(List<JobData> jobList, @NonNull LatLng latLng) {
         // since calculating distance is expensive, cache these computations
-        ArrayList<JobDistanceSortKey> jobsDistanceSortKeys = new ArrayList<>(jobList.size());
+        List<JobDistanceSortKey> jobsDistanceSortKeys = new ArrayList<>(jobList.size());
         for (JobData job : jobList) {
             LatLng jobLatLng = job.getLatLng();
             double distance = jobLatLng == null

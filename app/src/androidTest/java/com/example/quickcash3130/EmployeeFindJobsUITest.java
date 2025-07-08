@@ -7,10 +7,7 @@ import static org.mockito.ArgumentMatchers.any;
 
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
-import android.widget.LinearLayout;
 
-import androidx.cardview.widget.CardView;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.Direction;
@@ -18,7 +15,6 @@ import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
-import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
@@ -44,7 +40,7 @@ import java.util.List;
 
 public class EmployeeFindJobsUITest {
     private static final int LAUNCH_TIMEOUT = 5000;
-    private final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
+    private static final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
     private LocationPermissionManager mockLocationPermissionManager;
