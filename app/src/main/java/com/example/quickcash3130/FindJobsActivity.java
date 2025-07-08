@@ -159,18 +159,18 @@ public class FindJobsActivity extends AppCompatActivity {
             public void resolve(List<JobData> jobs) {
                 jobList.clear();
                 for (JobData job : jobs) {
-                    LatLng jobLatLng = job.getLatLng();
 
                     // if a category filter is given and this job does not match, do not show
-                    boolean isCategoryFiltered = category != null && !job.category.equalsIgnoreCase(category);
+                    boolean isCategoryFiltered = category != null && !job.getCategory().equalsIgnoreCase(category);
 
                     // if a location filter is given, and this job is further than the max distance or does not have a location, do not show
+                    LatLng jobLatLng = job.getLatLng();
                     boolean isLocationFiltered = location != null && (jobLatLng == null ||
                             LocationConverterManager.calculateDistanceKm(jobLatLng, location) > LOCATION_FILTER_MAX_DISTANCE_KM);
 
                     // if a keywords filter is given and any keyword is not in the job description, do not show
                     boolean isKeywordsFiltered = Arrays.stream(keywords).anyMatch(
-                        keyword -> !job.description.toLowerCase().contains(keyword)
+                        keyword -> !job.getDescription().toLowerCase().contains(keyword)
                     );
 
                     // if none of the above filtered out this job, show the job

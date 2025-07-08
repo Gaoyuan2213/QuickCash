@@ -1,5 +1,7 @@
 package com.example.quickcash3130.controller;
 
+import com.example.quickcash3130.Core.LocationData;
+import com.example.quickcash3130.Core.RustTypes.Result;
 import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Models.JobData;
@@ -22,8 +24,7 @@ public class PostJobManager {
      * @param description a description of the job
      * @param category the category of the job
      * @param duration the duration the job is offered
-     * @param jobLatitude the latitude at which the job is located, or 0.0 if not given
-     * @param jobLongitude the longitude at which the job is located, or 0.0 if not given
+     * @param location the location at which the job is located, or null if not given
      * @param callback the callback that is called when the posting either succeeds or fails
      */
     public static void postJob(
@@ -31,9 +32,7 @@ public class PostJobManager {
         String description,
         String category,
         String duration,
-        double jobLatitude,
-        double jobLongitude,
-        String jobLocationName,
+        LocationData location,
         Callback callback
     ) {
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
@@ -53,14 +52,12 @@ public class PostJobManager {
                 }
 
                 String employerId = user.getId();
-                JobData job;
-                if (jobLatitude != 0.0 && jobLongitude != 0.0 && jobLocationName != null) {
-                    // Create job with location data
-                    job = new JobData(jobId, employerId, title, description, category, duration, jobLatitude, jobLongitude, jobLocationName);
-                } else {
-                    // Create job without location data
-                    job = new JobData(jobId, employerId, title, description, category, duration);
+                Result<JobData> maybeJob = JobData.newJobData(jobId, employerId, title, description, category, duration, location);
+                if (maybeJob.isError()) {
+                    callback.reject(maybeJob.getError());
+                    return;
                 }
+                JobData job = maybeJob.unwrap();
 
                 jobsRef.child(jobId).setValue(job)
                     .addOnSuccessListener(_unused -> {
@@ -81,7 +78,5 @@ public class PostJobManager {
         if (employerId == null) {
             callback.reject(new Exception("User not signed in"));
         }
-
-
     }
 }

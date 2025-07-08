@@ -1,5 +1,6 @@
 package com.example.quickcash3130;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.TextView;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.Adapter.ApplicationAdapter;
 import com.example.quickcash3130.Core.JobApplication;
+import com.example.quickcash3130.Models.JobData;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -19,6 +21,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -28,8 +31,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private ApplicationAdapter adapter;
     private List<JobApplication> applicationList = new ArrayList<>();
-    private FirebaseFirestore database;
-    private String jobId;
+    private JobData job;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,20 +42,19 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerViewApplications);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        jobId = getIntent().getStringExtra("job_id");
-        String jobTitle = getIntent().getStringExtra("job_title");
+        job = getJobFromIntentExtra();
 
-        jobTitleText.setText(Objects.requireNonNullElse(jobTitle, "Job Applications"));
+        jobTitleText.setText(Objects.requireNonNullElse(job.getTitle(), "Job Applications"));
 
         adapter = new ApplicationAdapter(applicationList, this);
         recyclerView.setAdapter(adapter);
 
-        database = FirebaseFirestore.getInstance();
         loadApplications();
     }
 
     private void loadApplications() {
-        if (jobId == null || jobId.isEmpty()) {
+        String jobId = job.getJobId();
+        if (jobId == null) {
             Toast.makeText(this, "Missing job ID", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -83,5 +84,18 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
                 Log.e("EmployerJobDetails", "Database error: " + error.getMessage());
             }
         });
+    }
+
+    /**
+     * method tries to get the job from the intent extra, returning null if fail
+     * @return the job data if successfully get from intent extra, otherwise return null
+     */
+    private JobData getJobFromIntentExtra() {
+        Intent intent = getIntent();
+        if (intent == null) { return null; }
+        if (!intent.hasExtra("job")) { return null; }
+        Serializable jobSerializable = intent.getSerializableExtra("job");
+        if (!(jobSerializable instanceof JobData)) { return null; }
+        return (JobData) jobSerializable;
     }
 }

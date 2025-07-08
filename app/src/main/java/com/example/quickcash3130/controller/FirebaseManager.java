@@ -1,5 +1,6 @@
 package com.example.quickcash3130.controller;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.Core.UserAttributes.Email;
 import com.example.quickcash3130.Core.UserAttributes.Password;
 import com.example.quickcash3130.Core.UserAttributes.Role;
@@ -95,6 +96,15 @@ public class FirebaseManager {
 
 
     /**
+     * method gets the ID of the user currently logged in
+     * @return the ID of the user, as a string
+     */
+    public String getUserId() {
+        return FirebaseAuth.getInstance().getUid();
+    }
+
+
+    /**
      * method gets the email of the user currently logged in
      * @return the email of the user, as a string
      */
@@ -139,8 +149,7 @@ public class FirebaseManager {
      * @param description a description of the job
      * @param category the category of the job
      * @param duration the duration the job is offered
-     * @param jobLatitude the latitude at which the job is located, or 0.0 if not given
-     * @param jobLongitude the longitude at which the job is located, or 0.0 if not given
+     * @param location the location at which the job is located, or null if not given
      * @param callback the callback that is called when the posting either succeeds or fails
      */
     public void postJob(
@@ -148,22 +157,11 @@ public class FirebaseManager {
         String description,
         String category,
         String duration,
-        double jobLatitude,
-        double jobLongitude,
-        String jobLocationName,
+        LocationData location,
         PostJobManager.Callback callback
     ) {
 
-        PostJobManager.postJob(
-            title,
-            description,
-            category,
-            duration,
-            jobLatitude,
-            jobLongitude,
-            jobLocationName,
-            callback
-        );
+        PostJobManager.postJob(title, description, category, duration, location, callback);
     }
 
 
@@ -173,5 +171,25 @@ public class FirebaseManager {
      */
     public void findJobs(FindJobsManager.Callback callback) {
         FindJobsManager.findJobs(callback);
+    }
+
+
+    /**
+     * method adds an application for a job to the Firebase
+     * @param jobId the ID of the job to apply to
+     * @param message the message that is sent to the employer alongside the application
+     * @param callback the callback that is called when application submission either succeeds or fails
+     */
+    public void applyForJob(String jobId, String message, ApplyForJobManager.Callback callback) {
+        ApplyForJobManager.applyForJob(jobId, message, callback);
+    }
+
+
+    /**
+     * method gets all job applications that the user has applied for, if they are an employee
+     * @param callback the callback that is called when the fetch either succeeds or fails
+     */
+    public void getEmployeeJobApplications(GetJobApplicationsManager.EmployeeCallback callback) {
+        GetJobApplicationsManager.getEmployeeJobApplications(callback);
     }
 }

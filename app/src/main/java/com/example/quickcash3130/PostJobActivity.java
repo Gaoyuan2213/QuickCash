@@ -95,9 +95,7 @@ public class PostJobActivity extends AppCompatActivity {
             description,
             category,
             duration,
-            jobLocationData.getLatitude(),
-            jobLocationData.getLongitude(),
-            jobLocationData.getName(),
+            jobLocationData,
             new PostJobManager.Callback() {
                 @Override
                 public void resolve() {

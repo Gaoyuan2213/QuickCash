@@ -14,6 +14,7 @@ import android.widget.Toast; // Import Toast for error handling
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quickcash3130.Core.LocationData;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.EmployerJobDetailsActivity;
 import com.example.quickcash3130.JobDetailsActivity;
@@ -73,9 +74,9 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             return;
         }
 
-        holder.title.setText(job.title);
-        holder.category.setText("Category: " + job.category);
-        holder.duration.setText("Duration: " + job.duration);
+        holder.title.setText(job.getTitle());
+        holder.category.setText("Category: " + job.getCategory());
+        holder.duration.setText("Duration: " + job.getDuration());
 
         // if the job location is not given, hide the location info section
         LatLng jobLatLng = job.getLatLng();
@@ -85,12 +86,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         // if the job location is given, populate the location, view on map button, and distance if computable
         } else {
             holder.locationContainer.setVisibility(View.VISIBLE);
-
-            // display the name of the location, or the lat-long coords if not given
-            String locationName = job.locationName == null
-                ? String.format("(%.2f, %.2f)", jobLatLng.latitude, jobLatLng.longitude)
-                : job.locationName;
-            holder.location.setText("Location: " + locationName);
+            holder.location.setText("Location: " + job.getLocationName());
 
             // if the user has not given their location, cannot compute distance so hide
             if (userLatLng == null) {
@@ -108,9 +104,8 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         holder.itemView.setOnClickListener(v -> {
             Intent intent;
 
-            // ***** ADD THIS LINE *****
-            if (job.jobId == null || job.jobId.isEmpty()) {
-                Log.e(ADAPTER_TAG, "job_id is null");
+            if (job.getJobId() == null) {
+                Log.e(ADAPTER_TAG, "job_id is null for job titled " + job.getTitle());
                 Toast.makeText(context, "job id is null", Toast.LENGTH_LONG).show();
                 return;
             }
@@ -121,30 +116,27 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
                 intent = new Intent(context, JobDetailsActivity.class);
             }
             else {
-                Log.e(ADAPTER_TAG, "job_id is null or empty for job titled: " + job.title);
-                Toast.makeText(context, "Cannot open details: Job ID missing for this item.", Toast.LENGTH_LONG).show();
+                Log.e(ADAPTER_TAG, "User account is invalid, authorization failed");
+                Toast.makeText(context, "Cannot open details: user authorization failed.", Toast.LENGTH_LONG).show();
                 return;
             }
-            // ************************
 
-            intent.putExtra("job_id", job.jobId);
-            intent.putExtra("job_title", job.title);
-            intent.putExtra("job_desc", job.description);
-            intent.putExtra("job_category", job.category);
-            intent.putExtra("job_latitude", job.latitude);
-            intent.putExtra("job_longitude", job.longitude);
-            intent.putExtra("job_location", job.locationName != null ? job.locationName : "Location not specified");
-            intent.putExtra("job_duration", job.duration);
+            intent.putExtra("job", job);
 
             context.startActivity(intent);
         });
 
         // set the view on map button to go to the map page on click
         holder.viewOnMapBtn.setOnClickListener(v -> {
+            LocationData location = job.getLocation();
+
+            // if the job does not have a location, cannot open map
+            if (location == null) { return; }
+
             Intent intent = new Intent(context, ViewOnMapsActivity.class);
-            intent.putExtra("latitude", job.latitude);
-            intent.putExtra("longitude", job.longitude);
-            intent.putExtra("locationName", job.locationName);
+            intent.putExtra("latitude", location.getLatitude());
+            intent.putExtra("longitude", location.getLongitude());
+            intent.putExtra("locationName", location.getName());
             context.startActivity(intent);
         });
     }

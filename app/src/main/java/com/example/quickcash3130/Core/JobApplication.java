@@ -1,66 +1,84 @@
 package com.example.quickcash3130.Core;
 
 import androidx.annotation.NonNull;
-import com.example.quickcash3130.Core.UserAttributes.ID;
-import com.example.quickcash3130.Core.RustTypes.Result; // Assuming this is your Result class
+import com.example.quickcash3130.Core.RustTypes.Result;
+import com.google.firebase.database.Exclude;
+import com.google.firebase.database.IgnoreExtraProperties;
 
-public class JobApplication {
-    public @NonNull String id;
-    public @NonNull String jobId; // <-- ADD THIS FIELD
-    public @NonNull ID employeeId;
-    public @NonNull String message;
-    // public long timestamp; // Optional: Consider adding for sorting
-    public @NonNull String status;
+import java.io.IOException;
+import java.io.Serializable;
+
+@IgnoreExtraProperties
+public class JobApplication implements Serializable {
+    private final @NonNull String id;
+    private final @NonNull String jobId;
+    private final @NonNull String employeeId;
+    private final @NonNull String message;
+    private final @NonNull String status;
 
     /**
      * Constructor method needed by firebase.
      * DO NOT USE!!
+     *
      * @see #newJobApplication
      */
     public JobApplication() {
         // Required by Firebase. Initialize to non-null defaults if possible,
         // though Firebase will overwrite them.
         this.id = "";
-        this.jobId = ""; // <-- Initialize
-        this.employeeId = new ID(""); // Or however your ID class handles default construction
+        this.jobId = "";
+        this.employeeId = "";
         this.message = "";
         this.status = "PENDING";
     }
 
-    // Private constructor for your factory method
-    private JobApplication(@NonNull String id, @NonNull String jobId, @NonNull ID employeeId, @NonNull String message) {
+    // Private constructor for factory method
+    private JobApplication(@NonNull String id, @NonNull String jobId, @NonNull String employeeId, @NonNull String message) {
         this.id = id;
-        this.jobId = jobId; // <-- Initialize
+        this.jobId = jobId;
         this.employeeId = employeeId;
         this.message = message;
+        this.status = "PENDING";
     }
 
     /**
      * Constructs a new `JobApplication` object.
-     * @param id The ID of the job application in Firebase.
-     * @param jobId The ID of the job this application is for.
+     *
+     * @param id         The ID of the job application in Firebase.
+     * @param jobId      The ID of the job this application is for.
      * @param employeeId The ID of the employee user who applied.
-     * @param message The message attached to the job application.
+     * @param message    The message attached to the job application.
      * @return A result representing if the job application was created successfully.
      */
     // Static factory method
-    public static Result<JobApplication> newJobApplication(@NonNull String id, @NonNull String jobId, @NonNull ID employeeId, @NonNull String message) {
-        if (id.isEmpty()) {
+    @Exclude
+    public static Result<JobApplication> newJobApplication(@NonNull String id, @NonNull String jobId, @NonNull String employeeId, @NonNull String message) {
+        if (id.isBlank()) {
             return Result.err(new IllegalArgumentException("Application ID cannot be empty."));
         }
-        if (jobId.isEmpty()) {
+        if (jobId.isBlank()) {
             return Result.err(new IllegalArgumentException("Job ID cannot be empty."));
         }
-        if (employeeId == null) { // Assuming getID_string() or similar
-            return Result.err(new IllegalArgumentException("Employee ID cannot be empty or null."));
+        if (employeeId.isBlank()) {
+            return Result.err(new IllegalArgumentException("Employee ID cannot be empty."));
         }
-        // Message can be empty if it's optional, adjust validation if it's required.
-        // if (message.isEmpty()) {
-        //     return Result.err(new IllegalArgumentException("Message cannot be empty."));
-        // }
         return Result.ok(new JobApplication(id, jobId, employeeId, message));
     }
 
-    // Getters and Setters for Firebase if your fields are not public
-    // (Firebase can access public fields directly)
+    // getters
+    public String getApplicationId() { return id; }
+    public String getJobId() { return jobId; }
+    public String getEmployeeId() { return employeeId; }
+    public String getMessage() { return message; }
+    public String getStatus() { return status; }
+
+
+    // methods implement default serialization behavior
+    private void readObject(java.io.ObjectInputStream stream) throws IOException, ClassNotFoundException {
+        stream.defaultReadObject();
+    }
+
+    private void writeObject(java.io.ObjectOutputStream stream) throws IOException {
+        stream.defaultWriteObject();
+    }
 }

@@ -39,15 +39,15 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         JobApplication application = applications.get(position);
-        holder.message.setText(application.message);
-        holder.employeeId.setText("Employee ID: " + application.employeeId.getId());
+        holder.message.setText(application.getMessage());
+        holder.employeeId.setText("Employee ID: " + application.getEmployeeId());
 
         holder.acceptBtn.setOnClickListener(v -> {
-            updateApplicationStatus(application.id, application.jobId, "ACCEPTED");
+            updateApplicationStatus(application.getApplicationId(), application.getJobId(), "ACCEPTED");
         });
 
         holder.declineBtn.setOnClickListener(v -> {
-            updateApplicationStatus(application.id, application.jobId, "DECLINED");
+            updateApplicationStatus(application.getApplicationId(), application.getJobId(), "DECLINED");
         });
     }
 
@@ -57,8 +57,10 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView message, employeeId;
-        Button acceptBtn, declineBtn;
+        TextView message;
+        TextView employeeId;
+        Button acceptBtn;
+        Button declineBtn;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
