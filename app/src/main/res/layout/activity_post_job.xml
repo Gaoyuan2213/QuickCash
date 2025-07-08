@@ -1,47 +1,104 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent">
+<!-- In res/layout/activity_settings.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SettingsActivity">
+
     <LinearLayout
-        android:orientation="vertical"
-        android:padding="24dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <EditText android:id="@+id/inputTitle"
-            android:hint="Job Title" android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <EditText android:id="@+id/inputDescription"
-            android:hint="Description" android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <EditText android:id="@+id/inputCategory"
-            android:hint="Category" android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <EditText android:id="@+id/inputDuration"
-            android:hint="Duration" android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <TextView android:id="@+id/locationDisplayText"
+        <RelativeLayout
+            android:id="@+id/settingsHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="22dp"
+            style="@style/Widget.AppCompat.Light.ActionBar"
+            >
+
+            <TextView
+                android:id="@+id/settingsTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="0dp"
+                android:paddingVertical="6dp"
+                android:text="Create Listing"
+                android:textAlignment="center"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+        <EditText
+            android:id="@+id/inputTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:hint="Job Title" />
+
+        <EditText
+            android:id="@+id/inputDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:hint="Description" />
+
+        <EditText
+            android:id="@+id/inputCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:hint="Category" />
+
+        <EditText
+            android:id="@+id/inputDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:hint="Duration" />
+
+        <TextView
+            android:id="@+id/locationDisplayText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#f0f0f0"
+            android:padding="12dp"
             android:text="Location: Not set"
             android:textSize="16sp"
-            android:padding="12dp"
-            android:background="#f0f0f0"
-            android:layout_marginTop="8dp"
             android:visibility="gone" />
 
-        <Button android:id="@+id/btnAddLocation"
-            android:text="Add my location"
+        <Button
+            android:id="@+id/btnAddLocation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:backgroundTint="#2196F3" />
+            android:backgroundTint="@color/buttonSecondary"
+            android:text="Add my location 📍"
+            android:textColor="@color/black" />
 
-        <Button android:id="@+id/postJobSubmitBtn"
-            android:text="Post Job" android:layout_width="match_parent"
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            />
+
+
+        <Button
+            android:id="@+id/postJobSubmitBtn"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="48dp"
+            android:textStyle="bold"
+            android:textSize="18dp"
+            android:text="Post Job 📨" />
+
     </LinearLayout>
-</ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

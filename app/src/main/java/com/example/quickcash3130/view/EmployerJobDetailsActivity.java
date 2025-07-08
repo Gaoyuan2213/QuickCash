@@ -21,6 +21,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+
+/**
+ * This activity displays all the jobs posted from an employer account.
+ * This displays the applications from a specific job ID.
+ */
 public class EmployerJobDetailsActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;

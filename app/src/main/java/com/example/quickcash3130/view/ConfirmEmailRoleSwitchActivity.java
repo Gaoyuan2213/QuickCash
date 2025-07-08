@@ -16,6 +16,10 @@ import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.SetUserRoleManager;
 import com.example.quickcash3130.controller.firebase.UserManager;
 
+/**
+ * This is the activity which is used to confirm the role switch for a user.
+ * This is for after a user selects that they wish to change their role.
+ */
 public class ConfirmEmailRoleSwitchActivity extends AppCompatActivity {
 
     private static final String TAG = "ConfirmEmailRoleSwitch";

@@ -19,6 +19,9 @@ import com.example.quickcash3130.controller.firebase.UserManager;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This activity shows the postings of employer.
+ */
 public class EmployerPostings extends AppCompatActivity {
 
     private RecyclerView recyclerView;

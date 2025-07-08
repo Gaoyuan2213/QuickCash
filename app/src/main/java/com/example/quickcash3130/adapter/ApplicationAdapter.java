@@ -44,10 +44,14 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
         holder.acceptBtn.setOnClickListener(v -> {
             updateApplicationStatus(application.getId(), "ACCEPTED");
+            applications.remove(position);
+            notifyItemRemoved(position);
         });
 
         holder.declineBtn.setOnClickListener(v -> {
             updateApplicationStatus(application.getId(), "DECLINED");
+            applications.remove(position);
+            notifyItemRemoved(position);
         });
     }
 

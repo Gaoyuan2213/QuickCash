@@ -22,7 +22,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginTop="48dp"
         android:minWidth="60dip"
-        android:text="X"
+        android:text="\u2715"
         android:textSize="24sp"
         android:textStyle="bold" />
 </RelativeLayout>

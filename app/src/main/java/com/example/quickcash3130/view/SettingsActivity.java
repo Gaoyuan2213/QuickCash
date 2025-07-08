@@ -21,6 +21,9 @@ import com.example.quickcash3130.R;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 
 
+/**
+ * This is the "top-level" of the settings page.
+ */
 public class SettingsActivity extends AppCompatActivity {
 
     private Button closeSettingsBtn;

@@ -24,6 +24,9 @@ import com.example.quickcash3130.model.userattribute.Role;
 import com.example.quickcash3130.model.userattribute.Username;
 import com.example.quickcash3130.controller.firebase.RegisterManager;
 
+/**
+ * This activity is the user registration form.
+ */
 public class Registration extends AppCompatActivity {
     EditText usernameField;
     EditText emailField;
