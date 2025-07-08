@@ -2,51 +2,30 @@ package com.example.quickcash3130;
 
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 
-import com.example.quickcash3130.model.LocationData;
-import com.example.quickcash3130.controller.firebase.FirebaseManager;
-import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.initializer.EspressoTestInitializer;
 import com.example.quickcash3130.view.Registration;
 
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
 
-public class RegistrationEspressoTest {
+public class RegistrationEspressoTest extends EspressoTestInitializer<Registration> {
 
-    private FirebaseManager mockFirebaseManager;
-    private LocationPermissionManager mockLocationPermissionManager;
-
-    @Before
-    public void setup() {
-        mockFirebaseManager = Mockito.mock(FirebaseManager.class);
-        Mockito.doNothing().when(mockFirebaseManager).register(any(), any(), any(), any(), any());
-        FirebaseManager.setInstanceToMock(mockFirebaseManager);
-
-        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
-        Mockito.doAnswer(invocation -> {
-            LocationPermissionManager.Listener listener = invocation.getArgument(0);
-            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
-            return null;
-        }).when(mockLocationPermissionManager).getLocation(any());
-        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
-
-        ActivityScenario<Registration> scenario = ActivityScenario.launch(Registration.class);
-        scenario.onActivity(activity -> { });
+    @Override
+    protected void defineMocks() {
+        defineLoggedOut();
     }
 
-    @After
-    public void tearDown() {
-        FirebaseManager.dropInstance();
-        LocationPermissionManager.dropInstance();
+    @Override
+    protected ActivityScenario<Registration> getScenario() {
+        return ActivityScenario.launch(Registration.class);
     }
+
 
     @Test
     public void testInputsAreFunctioning() {
