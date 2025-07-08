@@ -1,5 +1,7 @@
 package com.example.quickcash3130.controller;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 
 import com.example.quickcash3130.Core.JobApplication;
@@ -96,6 +98,7 @@ public class GetJobApplicationsManager {
                 List<JobApplication> applications = new ArrayList<>();
                 for (DataSnapshot applicationSnap : snapshot.getChildren()) {
                     JobApplication application = applicationSnap.getValue(JobApplication.class);
+                    Log.d("AAA", application.getJobId());
                     if (application != null) {
                         applications.add(application);
                     }

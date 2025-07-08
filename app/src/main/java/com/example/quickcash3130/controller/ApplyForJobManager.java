@@ -2,6 +2,7 @@ package com.example.quickcash3130.controller;
 
 import com.example.quickcash3130.Core.JobApplication;
 import com.example.quickcash3130.Core.RustTypes.Result;
+import com.example.quickcash3130.Core.User;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -29,22 +30,26 @@ public class ApplyForJobManager {
             return;
         }
 
-        String userId = FirebaseManager.getInstance().getUserId();
-        if (userId == null) {
-            callback.reject(new Exception("Could not get user credentials"));
-            return;
-        }
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(User user) {
+                Result<JobApplication> maybeApplication =
+                        JobApplication.newJobApplication(applicationId, jobId, user.getId(), user.getUsername(), message);
+                if (maybeApplication.isError()) {
+                    callback.reject(maybeApplication.getError());
+                    return;
+                }
+                JobApplication application = maybeApplication.unwrap();
 
-        Result<JobApplication> maybeApplication =
-                JobApplication.newJobApplication(applicationId, jobId, userId, message);
-        if (maybeApplication.isError()) {
-            callback.reject(maybeApplication.getError());
-            return;
-        }
-        JobApplication application = maybeApplication.unwrap();
+                applicationsRef.child(applicationId).setValue(application)
+                        .addOnSuccessListener(x -> callback.resolve())
+                        .addOnFailureListener(callback::reject);
+            }
 
-        applicationsRef.child(applicationId).setValue(application)
-                .addOnSuccessListener(x -> callback.resolve())
-                .addOnFailureListener(callback::reject);
+            @Override
+            public void reject(Exception e) {
+                callback.reject(e);
+            }
+        });
     }
 }

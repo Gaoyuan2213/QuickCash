@@ -1,5 +1,6 @@
 package com.example.quickcash3130.Adapter;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,14 +41,14 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         JobApplication application = applications.get(position);
         holder.message.setText(application.getMessage());
-        holder.employeeId.setText("Employee ID: " + application.getEmployeeId());
+        holder.employeeName.setText("Employee: " + application.getEmployeeName());
 
         holder.acceptBtn.setOnClickListener(v -> {
-            updateApplicationStatus(application.getApplicationId(), application.getJobId(), "ACCEPTED");
+            updateApplicationStatus(application.getId(), "ACCEPTED");
         });
 
         holder.declineBtn.setOnClickListener(v -> {
-            updateApplicationStatus(application.getApplicationId(), application.getJobId(), "DECLINED");
+            updateApplicationStatus(application.getId(), "DECLINED");
         });
     }
 
@@ -58,22 +59,25 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView message;
-        TextView employeeId;
+        TextView employeeName;
         Button acceptBtn;
         Button declineBtn;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             message = itemView.findViewById(R.id.application_message);
-            employeeId = itemView.findViewById(R.id.employee_id_text);
+            employeeName = itemView.findViewById(R.id.employee_name_text);
             acceptBtn = itemView.findViewById(R.id.accept_button);
             declineBtn = itemView.findViewById(R.id.decline_button);
         }
     }
 
-    private void updateApplicationStatus(String applicationId, String jobId, String status) {
-        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("job_applications")
-                .child(jobId).child(applicationId).child("status");
+    private void updateApplicationStatus(String applicationId, String status) {
+        Log.d("AA", applicationId);
+        DatabaseReference ref = FirebaseDatabase.getInstance()
+                .getReference("job_applications")
+                .child(applicationId)
+                .child("status");
 
         ref.setValue(status).addOnSuccessListener(unused -> {
             Toast.makeText(context, "Application " + status.toLowerCase(), Toast.LENGTH_SHORT).show();

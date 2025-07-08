@@ -13,6 +13,7 @@ public class JobApplication implements Serializable {
     private final @NonNull String id;
     private final @NonNull String jobId;
     private final @NonNull String employeeId;
+    private final @NonNull String employeeName;
     private final @NonNull String message;
     private final @NonNull String status;
 
@@ -28,15 +29,24 @@ public class JobApplication implements Serializable {
         this.id = "";
         this.jobId = "";
         this.employeeId = "";
+        this.employeeName = "";
         this.message = "";
         this.status = "PENDING";
     }
 
     // Private constructor for factory method
-    private JobApplication(@NonNull String id, @NonNull String jobId, @NonNull String employeeId, @NonNull String message) {
+    private JobApplication(
+            @NonNull String id,
+            @NonNull String jobId,
+            @NonNull String employeeId,
+            @NonNull String employeeName,
+            @NonNull String message
+    ) {
+
         this.id = id;
         this.jobId = jobId;
         this.employeeId = employeeId;
+        this.employeeName = employeeName;
         this.message = message;
         this.status = "PENDING";
     }
@@ -52,7 +62,14 @@ public class JobApplication implements Serializable {
      */
     // Static factory method
     @Exclude
-    public static Result<JobApplication> newJobApplication(@NonNull String id, @NonNull String jobId, @NonNull String employeeId, @NonNull String message) {
+    public static Result<JobApplication> newJobApplication(
+            @NonNull String id,
+            @NonNull String jobId,
+            @NonNull String employeeId,
+            @NonNull String employeeName,
+            @NonNull String message
+    ) {
+
         if (id.isBlank()) {
             return Result.err(new IllegalArgumentException("Application ID cannot be empty."));
         }
@@ -62,15 +79,16 @@ public class JobApplication implements Serializable {
         if (employeeId.isBlank()) {
             return Result.err(new IllegalArgumentException("Employee ID cannot be empty."));
         }
-        return Result.ok(new JobApplication(id, jobId, employeeId, message));
+        return Result.ok(new JobApplication(id, jobId, employeeId, employeeName, message));
     }
 
     // getters
-    public String getApplicationId() { return id; }
-    public String getJobId() { return jobId; }
-    public String getEmployeeId() { return employeeId; }
-    public String getMessage() { return message; }
-    public String getStatus() { return status; }
+    public @NonNull String getId() { return id; }
+    public @NonNull String getJobId() { return jobId; }
+    public @NonNull String getEmployeeId() { return employeeId; }
+    public @NonNull String getEmployeeName() { return employeeName; }
+    public @NonNull String getMessage() { return message; }
+    public @NonNull String getStatus() { return status; }
 
 
     // methods implement default serialization behavior
