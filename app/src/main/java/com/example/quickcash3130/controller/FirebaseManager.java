@@ -192,4 +192,14 @@ public class FirebaseManager {
     public void getEmployeeJobApplications(GetJobApplicationsManager.EmployeeCallback callback) {
         GetJobApplicationsManager.getEmployeeJobApplications(callback);
     }
+
+
+    /**
+     * method gets all job applications for the given job
+     * @param jobId the ID of the job to fetch the applications for
+     * @param callback the callback that is called when the fetch either succeeds or fails
+     */
+    public void getJobJobApplications(String jobId, GetJobApplicationsManager.EmployeeCallback callback) {
+        GetJobApplicationsManager.getJobJobApplications(jobId, callback);
+    }
 }

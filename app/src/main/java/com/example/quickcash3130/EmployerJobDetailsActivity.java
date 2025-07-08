@@ -2,11 +2,9 @@ package com.example.quickcash3130;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -14,12 +12,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash3130.Adapter.ApplicationAdapter;
 import com.example.quickcash3130.Core.JobApplication;
 import com.example.quickcash3130.Models.JobData;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.firestore.FirebaseFirestore;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.GetJobApplicationsManager;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -30,7 +24,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private ApplicationAdapter adapter;
-    private List<JobApplication> applicationList = new ArrayList<>();
+    private final List<JobApplication> applicationList = new ArrayList<>();
     private JobData job;
 
     @Override
@@ -48,29 +42,25 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
 
         adapter = new ApplicationAdapter(applicationList, this);
         recyclerView.setAdapter(adapter);
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // reload applications every time page reloaded
         loadApplications();
     }
 
     private void loadApplications() {
         String jobId = job.getJobId();
-        if (jobId == null) {
-            Toast.makeText(this, "Missing job ID", Toast.LENGTH_SHORT).show();
-            return;
-        }
 
-        DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("job_applications").child(jobId);
-
-        dbRef.addListenerForSingleValueEvent(new ValueEventListener() {
+        FirebaseManager.getInstance().getJobJobApplications(jobId, new GetJobApplicationsManager.EmployeeCallback() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
+            public void resolve(List<JobApplication> applications) {
                 applicationList.clear();
-                for (DataSnapshot appSnap : snapshot.getChildren()) {
-                    JobApplication app = appSnap.getValue(JobApplication.class);
-                    if (app != null) {
-                        applicationList.add(app);
-                    }
-                }
+                applicationList.addAll(applications);
+
                 adapter.notifyDataSetChanged();
 
                 if (applicationList.isEmpty()) {
@@ -79,9 +69,8 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(EmployerJobDetailsActivity.this, "Failed to load applications.", Toast.LENGTH_SHORT).show();
-                Log.e("EmployerJobDetails", "Database error: " + error.getMessage());
+            public void reject(Exception e) {
+                Toast.makeText(EmployerJobDetailsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }

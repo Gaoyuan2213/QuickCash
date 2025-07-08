@@ -3,21 +3,17 @@ package com.example.quickcash3130;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.Adapter.JobAdapter;
+import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Models.JobData;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+import com.example.quickcash3130.controller.FindJobsManager;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.UserManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,9 +22,7 @@ public class EmployerPostings extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private JobAdapter jobAdapter;
-    private List<JobData> jobList = new ArrayList<>();
-    private DatabaseReference jobsRef;
-    private FirebaseUser currentUser;
+    private final List<JobData> jobList = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,35 +34,52 @@ public class EmployerPostings extends AppCompatActivity {
 
         jobAdapter = new JobAdapter(jobList, this, Role.EMPLOYER);
         recyclerView.setAdapter(jobAdapter);
-
-        currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser == null) {
-            Toast.makeText(this, "User not signed in", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-
-        jobsRef = FirebaseDatabase.getInstance().getReference("jobs");
-        fetchEmployerJobs();
     }
 
-    private void fetchEmployerJobs() {
-        String employerId = currentUser.getUid();
+    @Override
+    protected void onResume() {
+        super.onResume();
 
-        jobsRef.orderByChild("employerId").equalTo(employerId).addListenerForSingleValueEvent(new ValueEventListener() {
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
+            public void resolve(User user) {
+                if (user.getRole() != Role.EMPLOYER) {
+                    Toast.makeText(EmployerPostings.this, "Must be employer to see employer postings", Toast.LENGTH_SHORT).show();
+                    finish();
+                    return;
+                }
+
+                fetchEmployerJobs(user.getId());
+            }
+
+            @Override
+            public void reject(Exception e) {
+                Toast.makeText(EmployerPostings.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+    }
+
+    /**
+     * method fetches the jobs that the given employer has posted
+     * @param employerId the ID of the employer currently signed in
+     */
+    private void fetchEmployerJobs(String employerId) {
+        FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
+            @Override
+            public void resolve(List<JobData> jobs) {
                 jobList.clear();
-                for (DataSnapshot jobSnap : snapshot.getChildren()) {
-                    JobData job = jobSnap.getValue(JobData.class);
-                    jobList.add(job);
+                for (JobData job : jobs) {
+                    if (job.getEmployerId().equals(employerId)) {
+                        jobList.add(job);
+                    }
                 }
                 jobAdapter.notifyDataSetChanged();
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(EmployerPostings.this, "Failed to load jobs: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+            public void reject(Exception e) {
+                Toast.makeText(EmployerPostings.this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }
