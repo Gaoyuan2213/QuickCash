@@ -9,7 +9,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -20,20 +19,11 @@ import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.controller.ApplyForJobManager;
 import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.GetJobApplicationsManager;
+import com.example.quickcash3130.controller.JobApplicationsManager;
 import com.example.quickcash3130.controller.UserManager;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
 import java.io.Serializable;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class JobDetailsActivity extends AppCompatActivity {
 
@@ -88,7 +78,7 @@ public class JobDetailsActivity extends AppCompatActivity {
             }
         });
 
-        FirebaseManager.getInstance().getEmployeeJobApplications(new GetJobApplicationsManager.Callback() {
+        FirebaseManager.getInstance().getEmployeeJobApplications(new JobApplicationsManager.GetCallback() {
             @Override
             public void resolve(List<JobApplication> applications) {
                 // if any applications are for this job, the user has already applied, so do not let them apply again

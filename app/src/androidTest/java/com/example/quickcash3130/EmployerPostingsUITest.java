@@ -26,7 +26,7 @@ import com.example.quickcash3130.Core.UserAttributes.Username;
 import com.example.quickcash3130.Models.JobData;
 import com.example.quickcash3130.controller.FindJobsManager;
 import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.GetJobApplicationsManager;
+import com.example.quickcash3130.controller.JobApplicationsManager;
 import com.example.quickcash3130.controller.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
@@ -181,7 +181,7 @@ public class EmployerPostingsUITest {
         }).when(mockFirebaseManager).findJobs(any());
 
         Mockito.doAnswer(invocation -> {
-            GetJobApplicationsManager.Callback callback = invocation.getArgument(1);
+            JobApplicationsManager.GetCallback callback = invocation.getArgument(1);
             callback.resolve(applications);
             return null;
         }).when(mockFirebaseManager).getJobJobApplications(eq("3"), any());

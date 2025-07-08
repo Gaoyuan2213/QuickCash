@@ -189,8 +189,8 @@ public class FirebaseManager {
      * method gets all job applications that the user has applied for, if they are an employee
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public void getEmployeeJobApplications(GetJobApplicationsManager.Callback callback) {
-        GetJobApplicationsManager.getEmployeeJobApplications(callback);
+    public void getEmployeeJobApplications(JobApplicationsManager.GetCallback callback) {
+        JobApplicationsManager.getEmployeeJobApplications(callback);
     }
 
 
@@ -199,7 +199,18 @@ public class FirebaseManager {
      * @param jobId the ID of the job to fetch the applications for
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public void getJobJobApplications(String jobId, GetJobApplicationsManager.Callback callback) {
-        GetJobApplicationsManager.getJobJobApplications(jobId, callback);
+    public void getJobJobApplications(String jobId, JobApplicationsManager.GetCallback callback) {
+        JobApplicationsManager.getJobJobApplications(jobId, callback);
+    }
+
+
+    /**
+     * method sets the status of the given application to the given status
+     * @param applicationId the ID of the application to update
+     * @param status the new status of the application
+     * @param callback the callback that is called when the set either succeeds or fails
+     */
+    public void setApplicationStatus(String applicationId, String status, JobApplicationsManager.SetCallback callback) {
+        JobApplicationsManager.setApplicationStatus(applicationId, status, callback);
     }
 }

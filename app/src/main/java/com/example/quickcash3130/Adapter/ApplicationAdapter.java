@@ -1,6 +1,5 @@
 package com.example.quickcash3130.Adapter;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,8 +14,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.Core.JobApplication;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
+import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.controller.JobApplicationsManager;
 
 import java.util.List;
 
@@ -73,16 +72,16 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
     }
 
     private void updateApplicationStatus(String applicationId, String status) {
-        Log.d("AA", applicationId);
-        DatabaseReference ref = FirebaseDatabase.getInstance()
-                .getReference("job_applications")
-                .child(applicationId)
-                .child("status");
+        FirebaseManager.getInstance().setApplicationStatus(applicationId, status, new JobApplicationsManager.SetCallback() {
+            @Override
+            public void resolve() {
+                Toast.makeText(context, "Application " + status.toLowerCase(), Toast.LENGTH_SHORT).show();
+            }
 
-        ref.setValue(status).addOnSuccessListener(unused -> {
-            Toast.makeText(context, "Application " + status.toLowerCase(), Toast.LENGTH_SHORT).show();
-        }).addOnFailureListener(e -> {
-            Toast.makeText(context, "Failed to update application", Toast.LENGTH_SHORT).show();
+            @Override
+            public void reject(Exception e) {
+                Toast.makeText(context, "Failed to update application", Toast.LENGTH_SHORT).show();
+            }
         });
     }
 }

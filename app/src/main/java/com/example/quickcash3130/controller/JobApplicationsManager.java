@@ -1,6 +1,6 @@
 package com.example.quickcash3130.controller;
 
-import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -9,6 +9,7 @@ import com.example.quickcash3130.Core.User;
 import com.example.quickcash3130.Core.UserAttributes.Role;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
@@ -16,11 +17,11 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GetJobApplicationsManager {
+public class JobApplicationsManager {
     /**
      * interface defines callback used in get methods below
      */
-    public interface Callback {
+    public interface GetCallback {
         void resolve(List<JobApplication> applications);
         void reject(Exception e);
     }
@@ -29,7 +30,7 @@ public class GetJobApplicationsManager {
      * method gets all job applications that the user has applied for, if they are an employee
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public static void getEmployeeJobApplications(Callback callback) {
+    public static void getEmployeeJobApplications(GetCallback callback) {
         FirebaseManager.getInstance().getUser(new UserManager.Callback() {
             @Override
             public void resolve(User user) {
@@ -76,7 +77,7 @@ public class GetJobApplicationsManager {
      * @param jobId the ID of the job to fetch the applications for
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public static void getJobJobApplications(String jobId, Callback callback) {
+    public static void getJobJobApplications(String jobId, GetCallback callback) {
         Query applicationsRef = FirebaseDatabase.getInstance()
                 .getReference("job_applications")
                 .orderByChild("jobId")
@@ -89,7 +90,6 @@ public class GetJobApplicationsManager {
                 List<JobApplication> applications = new ArrayList<>();
                 for (DataSnapshot applicationSnap : snapshot.getChildren()) {
                     JobApplication application = applicationSnap.getValue(JobApplication.class);
-                    Log.d("AAA", application.getJobId());
                     if (application != null) {
                         applications.add(application);
                     }
@@ -102,5 +102,31 @@ public class GetJobApplicationsManager {
                 callback.reject(new Exception("Error getting applications"));
             }
         });
+    }
+
+
+    /**
+     * interface defines callback used in set method below
+     */
+    public interface SetCallback {
+        void resolve();
+        void reject(Exception e);
+    }
+
+    /**
+     * method sets the status of the given application to the given status
+     * @param applicationId the ID of the application to update
+     * @param status the new status of the application
+     * @param callback the callback that is called when the set either succeeds or fails
+     */
+    public static void setApplicationStatus(String applicationId, String status, SetCallback callback) {
+        DatabaseReference ref = FirebaseDatabase.getInstance()
+                .getReference("job_applications")
+                .child(applicationId)
+                .child("status");
+
+        ref.setValue(status)
+            .addOnSuccessListener(unused -> callback.resolve())
+            .addOnFailureListener(callback::reject);
     }
 }
