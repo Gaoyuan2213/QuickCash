@@ -91,7 +91,9 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
     }
 
     /**
-     * Updates the application status to reflect the values from the database.
+     * Updates the database to reflect the values from the application.
+     * @param applicationId  The ID of the application
+     * @param status         The status.
      */
     private void updateApplicationStatus(String applicationId, String status) {
         FirebaseManager.getInstance().setApplicationStatus(applicationId, status, new JobApplicationsManager.SetCallback() {
