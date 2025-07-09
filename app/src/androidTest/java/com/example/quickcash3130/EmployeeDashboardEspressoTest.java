@@ -15,6 +15,9 @@ import com.example.quickcash3130.view.DashboardActivity;
 import org.junit.Test;
 
 
+/**
+ * test class tests the contents on the employee dashboard
+ */
 public class EmployeeDashboardEspressoTest extends EspressoTestInitializer<DashboardActivity> {
 
     @Override

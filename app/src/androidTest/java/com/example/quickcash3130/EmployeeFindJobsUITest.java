@@ -18,6 +18,9 @@ import com.example.quickcash3130.model.JobData;
 import org.junit.Test;
 
 
+/**
+ * test class tests the functionality of searching for a job
+ */
 public class EmployeeFindJobsUITest extends UIAutomatorTestInitializer {
 
     @Override

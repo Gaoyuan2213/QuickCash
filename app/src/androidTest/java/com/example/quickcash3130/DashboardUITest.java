@@ -14,6 +14,9 @@ import com.example.quickcash3130.model.userattribute.Role;
 import org.junit.Test;
 import org.mockito.Mockito;
 
+/**
+ * test class tests dashboard functionality not specific to employees or employers
+ */
 public class DashboardUITest extends UIAutomatorTestInitializer {
 
     @Override
@@ -29,8 +32,12 @@ public class DashboardUITest extends UIAutomatorTestInitializer {
         }).when(mockFirebaseManager).setUserRole(any(), any());
     }
 
+    /**
+     * test checks if switching roles correctly redirects back to the dashboard
+     * @throws UiObjectNotFoundException if the elements are not found
+     */
     @Test
-    public void checkIfMovedBackFromSettingsActivity() throws UiObjectNotFoundException {
+    public void checkIfMovedBackFromSettingsActivityTest() throws UiObjectNotFoundException {
         UiObject setting = device.findObject(new UiSelector().text("Settings"));
         setting.click();
         UiObject switchRoleBtn = device.findObject(new UiSelector().text("Switch Role"));
@@ -42,15 +49,23 @@ public class DashboardUITest extends UIAutomatorTestInitializer {
         assertTrue("Did not move back to dashboard", device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
 
+    /**
+     * test checks if the username is shown on the dashboard
+     * @throws UiObjectNotFoundException if the elements are not found
+     */
     @Test
-    public void checkIfUsernameShows() throws UiObjectNotFoundException {
+    public void usernameShowsTest() throws UiObjectNotFoundException {
         UiObject welTextview = device.findObject(new UiSelector().textContains("Welcome"));
         String actualText = welTextview.getText();
         assertTrue("Username is not shown on dashboard", actualText.contains(FAKE_USER_NAME.getInner()));
     }
 
+    /**
+     * test checks if the role switching correctly changes the role shown on the dashboard
+     * @throws UiObjectNotFoundException if the elements are not found
+     */
     @Test
-    public void checkIfRoleUpdatedFromEmployee() throws UiObjectNotFoundException {
+    public void roleUpdatedFromEmployeeTest() throws UiObjectNotFoundException {
         UiObject setting = device.findObject(new UiSelector().text("Settings"));
         setting.click();
         UiObject switchRoleBtn = device.findObject(new UiSelector().text("Switch Role"));

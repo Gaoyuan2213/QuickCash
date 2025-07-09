@@ -15,6 +15,9 @@ import com.example.quickcash3130.view.PostJobActivity;
 
 import org.junit.Test;
 
+/**
+ * test class tests the contents of the post job form page
+ */
 public class PostJobEspressoTest extends EspressoTestInitializer<PostJobActivity> {
 
     @Override
@@ -27,6 +30,9 @@ public class PostJobEspressoTest extends EspressoTestInitializer<PostJobActivity
         return ActivityScenario.launch(PostJobActivity.class);
     }
 
+    /**
+     * test checks if the 'Add my location' button correctly adds the location
+     */
     @Test
     public void postJobAddLocationTest() {
         onView(withSubstring("Add my location"))

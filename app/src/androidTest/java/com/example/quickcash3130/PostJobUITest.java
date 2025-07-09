@@ -25,6 +25,9 @@ import java.util.Arrays;
 import java.util.List;
 
 
+/**
+ * test class tests the functionality of posting a job
+ */
 public class PostJobUITest extends UIAutomatorTestInitializer {
 
     private List<JobData> jobs; // define list here so that can mutate and add job
@@ -37,6 +40,7 @@ public class PostJobUITest extends UIAutomatorTestInitializer {
         jobs = new ArrayList<>(Arrays.asList(FAKE_JOB_DATA));
         defineJobs(jobs);
 
+        // add the job to the jobs list when a new job is posted
         Mockito.doAnswer(invocation -> {
             JobData fakeJob = JobData.newJobData(
                 "fakeJobId",
@@ -56,6 +60,10 @@ public class PostJobUITest extends UIAutomatorTestInitializer {
         }).when(mockFirebaseManager).postJob(anyString(), anyString(), anyString(), anyString(), any(), any());
     }
 
+    /**
+     * test checks if posting a job makes it viewable on the 'My Jobs' page
+     * @throws UiObjectNotFoundException if the elements are not found
+     */
     @Test
     public void postNewJobTest() throws UiObjectNotFoundException {
         UiObject postJobBtn = device.findObject(new UiSelector().text("Post a job"));

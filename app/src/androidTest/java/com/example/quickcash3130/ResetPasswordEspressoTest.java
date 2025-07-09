@@ -14,6 +14,9 @@ import com.example.quickcash3130.view.ResetPassword;
 import org.junit.Test;
 
 
+/**
+ * test class tests the email verification page that is an intermediary to resetting password
+ */
 public class ResetPasswordEspressoTest extends EspressoTestInitializer<ResetPassword> {
 
     @Override
@@ -27,6 +30,9 @@ public class ResetPasswordEspressoTest extends EspressoTestInitializer<ResetPass
     }
 
 
+    /**
+     * test checks if a valid email is enterable
+     */
     @Test
     public void checkValidEmailTest() {
         Espresso.onView(withId(R.id.resetPasswordEmail)).perform(typeText("garfieldthecat@email.com"));

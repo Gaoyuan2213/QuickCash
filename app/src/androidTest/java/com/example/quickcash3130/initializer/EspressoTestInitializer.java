@@ -7,6 +7,10 @@ import androidx.test.core.app.ActivityScenario;
 import org.junit.After;
 import org.junit.Before;
 
+/**
+ * helper class initializes a basic Espresso test, intended to be inherited
+ * @param <T> the activity to test
+ */
 public abstract class EspressoTestInitializer<T extends Activity> extends ApplicationTestInitializer {
     protected ActivityScenario<T> scenario;
 

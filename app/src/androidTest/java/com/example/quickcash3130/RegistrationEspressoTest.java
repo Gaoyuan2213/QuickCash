@@ -14,6 +14,10 @@ import com.example.quickcash3130.view.Registration;
 import org.junit.Test;
 import org.mockito.Mockito;
 
+
+/**
+ * test class tests if the registration page correctly registers the user account
+ */
 public class RegistrationEspressoTest extends EspressoTestInitializer<Registration> {
 
     @Override
@@ -26,9 +30,12 @@ public class RegistrationEspressoTest extends EspressoTestInitializer<Registrati
         return ActivityScenario.launch(Registration.class);
     }
 
-
+    /**
+     * test checks if filling the registration fields with valid inputs correctly
+     *    initiates the registration process
+     */
     @Test
-    public void testInputsAreFunctioning() {
+    public void registrationTest() {
         Espresso.onView(withId(R.id.resetPasswordEmail)).perform(typeText("email@email.com"));
         Espresso.onView(withId(R.id.registrationUsernameInputField)).perform(typeText("username"));
         Espresso.onView(withId(R.id.registrationPasswordInputField)).perform(typeText("Password1!"));
@@ -37,6 +44,7 @@ public class RegistrationEspressoTest extends EspressoTestInitializer<Registrati
         Espresso.closeSoftKeyboard();
 
         Espresso.onView(withId(R.id.registrationSubmitBtn)).perform(click());
+        // check if clicking the register button correctly asks the Firebase manager to initiate registration
         Mockito.verify(mockFirebaseManager, times(1)).register(any(), any(), any(), any(), any());
     }
 }
