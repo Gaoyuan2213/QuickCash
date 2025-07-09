@@ -31,7 +31,7 @@ public class LocationData implements Serializable {
      * Constructor for LocationData.
      * @param latitude  The Latitude specified.
      * @param longitude The Longitude specified.
-     * @param name      The name of the location.
+     * @param name      The name of the location. If null, defaults to the the location itself.
      */
     public LocationData(double latitude, double longitude, String name) {
         this.latitude = latitude;
