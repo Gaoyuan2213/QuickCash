@@ -262,5 +262,11 @@ public abstract class ApplicationTestInitializer {
             listener.invoke(location);
             return null;
         }).when(mockLocationPermissionManager).getLocation(any());
+
+        Mockito.doAnswer(invocation -> {
+            LocationPermissionManager.Listener listener = invocation.getArgument(2);
+            listener.invoke(location);
+            return null;
+        }).when(mockLocationPermissionManager).getLocationWithPermission(any(), any(), any());
     }
 }
