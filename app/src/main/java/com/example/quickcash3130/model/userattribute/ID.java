@@ -23,6 +23,7 @@ public class ID {
 
     /**
      * Gets the ID as a string.
+     * @return A String representation of the ID.
      */
     public @NonNull String getId() {
         return this.inner;
@@ -30,6 +31,7 @@ public class ID {
 
     /**
      * Returns the inner value.
+     * @return A String representation of the ID.
      */
     public @NonNull String getInner() {
         return this.inner;

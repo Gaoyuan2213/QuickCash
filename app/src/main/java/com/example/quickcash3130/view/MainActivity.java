@@ -20,7 +20,7 @@ import com.example.quickcash3130.model.userattribute.Password;
 import com.example.quickcash3130.controller.firebase.SignInManager;
 
 /**
- * This is the main activity. This activity gets loaded when a user logs-in for the first time.
+ * This is the main activity. This activity gets loaded when a user opens the application for the first time.
  */
 public class MainActivity extends AppCompatActivity {
 

@@ -34,10 +34,6 @@ public class Email {
         this.inner = inner.trim();
     }
 
-    /**
-     * Gets the email as a string.
-     * @return The email address as a string.
-     */
     @Override
     public @NonNull String toString() {
         return this.inner;
@@ -45,6 +41,7 @@ public class Email {
 
     /**
      * Returns the inner value of the class.
+     * @return A string which represents the inner email.
      */
     public @NonNull String getInner() {
         return this.inner;

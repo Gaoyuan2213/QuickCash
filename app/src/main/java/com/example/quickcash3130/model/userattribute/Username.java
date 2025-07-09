@@ -55,10 +55,6 @@ public final class Username {
 
     }
 
-    /**
-     * Returns the inner username.
-     * @return The username associated with the object.
-     */
     @Override
     public String toString() {
         return this.inner;
@@ -66,6 +62,7 @@ public final class Username {
 
     /**
      * Returns the inner value of the class.
+     * @return A String representation of the class.
      */
     public String getInner() {
         return this.inner;

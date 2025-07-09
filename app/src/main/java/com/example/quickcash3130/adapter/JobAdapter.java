@@ -161,6 +161,9 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         return jobList != null ? jobList.size() : 0;
     }
 
+    /**
+     * This class stores the views for each item within the adapter.
+     */
     public static class JobViewHolder extends RecyclerView.ViewHolder {
         TextView title;
         TextView category;
@@ -170,6 +173,10 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         TextView distance;
         Button viewOnMapBtn;
 
+        /**
+         * Constructor for the Job View Holder
+         * @param itemView the View that this holder represents.
+         */
         public JobViewHolder(@NonNull View itemView) {
             super(itemView);
             title = itemView.findViewById(R.id.jobTitle);

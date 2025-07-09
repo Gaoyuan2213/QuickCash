@@ -45,14 +45,17 @@ public class LocationData implements Serializable {
     //getters
     /**
      * Returns the location's latitude
+     * @return A double representing the latitude
      */
     public double getLatitude() { return latitude; }
     /**
      * Returns the location's longitude
+     * @return A double representing the longitude
      */
     public double getLongitude() { return longitude; }
     /**
      * Returns the location's name
+     * @return A String representing the name of the location.
      */
     public @NonNull String getName() { return name; }
 

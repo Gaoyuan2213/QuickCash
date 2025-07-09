@@ -68,12 +68,19 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         return applications.size();
     }
 
+    /**
+     * This class stores the views for each item within the adapter.
+     */
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView message;
         TextView employeeName;
         Button acceptBtn;
         Button declineBtn;
 
+        /**
+         * Constructor for the View Holder
+         * @param itemView the View that this holder represents.
+         */
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             message = itemView.findViewById(R.id.application_message);

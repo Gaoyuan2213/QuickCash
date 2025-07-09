@@ -90,30 +90,37 @@ public class JobData implements Serializable {
     //getters
     /**
      * Returns the instance's job ID.
+     * @return the instance's job ID.
      */
     public @NonNull String getJobId() { return jobId; }
     /**
      * Returns the instance's employer ID
+     * @return the instance's employer ID
      */
     public @NonNull String getEmployerId() { return employerId; }
     /**
      * Returns the instance's title
+     * @return the instance's title
      */
     public @NonNull String getTitle() { return title; }
     /**
      * Returns the instance's description
+     * @return the instance's description
      */
     public @NonNull String getDescription() { return description; }
     /**
      * Returns the instance's category
+     * @return the instance's category
      */
     public @NonNull String getCategory() { return category; }
     /**
      * Returns the instance's duration
+     * @return the instance's duration
      */
     public @NonNull String getDuration() { return duration; }
     /**
      * Returns the instance's location.
+     * @return the instance's location.
      */
     public LocationData getLocation() { return location; }
 

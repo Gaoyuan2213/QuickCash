@@ -52,6 +52,7 @@ public class UserData implements Serializable {
     // Getters
     /**
      * Returns the user's ID.
+     * @return The user's ID.
      */
     public @NonNull String getId() {
         return this.id;
@@ -59,6 +60,7 @@ public class UserData implements Serializable {
 
     /**
      * Returns the user's username.
+     * @return The user's username.
      */
     public @NonNull String getUsername() {
         return this.username.toString();
@@ -66,6 +68,7 @@ public class UserData implements Serializable {
 
     /**
      * Returns the user's email.
+     * @return The user's email.
      */
     public @NonNull String getEmail() {
         return this.email.toString();
@@ -73,6 +76,7 @@ public class UserData implements Serializable {
 
     /**
      * Returns the user's role.
+     * @return The user's role.
      */
     public @NonNull Role getRole() {
         return this.role;
@@ -81,6 +85,7 @@ public class UserData implements Serializable {
     // Setters
     /**
      * sets the user's role.
+     * @param role  The role of the user.
      */
     public void setRole(@NonNull Role role) {
         this.role = role;
