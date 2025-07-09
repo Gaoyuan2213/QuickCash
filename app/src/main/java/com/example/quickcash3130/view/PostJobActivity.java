@@ -1,0 +1,166 @@
+package com.example.quickcash3130.view;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.quickcash3130.R;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.controller.firebase.PostJobManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
+
+public class PostJobActivity extends AppCompatActivity {
+
+    private EditText inputTitle;
+    private EditText inputDescription;
+    private EditText inputCategory;
+    private EditText inputDuration;
+    private Button postJobBtn;
+    private Button btnAddLocation;
+    private TextView locationDisplayText;
+    private LocationData jobLocationData;
+    private ActivityResultLauncher<String[]> permissionRequestLauncher;
+    private static final String TAG = "PostJobActivity";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_post_job);
+
+        inputTitle = findViewById(R.id.inputTitle);
+        inputDescription = findViewById(R.id.inputDescription);
+        inputCategory = findViewById(R.id.inputCategory);
+        inputDuration = findViewById(R.id.inputDuration);
+        postJobBtn = findViewById(R.id.postJobSubmitBtn);
+        btnAddLocation = findViewById(R.id.btnAddLocation);
+        locationDisplayText = findViewById(R.id.locationDisplayText);
+
+        postJobBtn.setOnClickListener(v -> postJobToFirebase());
+        btnAddLocation.setOnClickListener(v -> addCurrentLocation());
+
+        setupPermissionRequestLauncher();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(UserData user) {
+                if (user.getRole() != Role.EMPLOYER) {
+                    Toast.makeText(PostJobActivity.this, "Only employers can post jobs.", Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+            }
+
+            @Override
+            public void reject(Exception e) {
+                Toast.makeText(PostJobActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        LocationPermissionManager.getInstance(this).removeListener(getLocationListener);
+    }
+
+    private void postJobToFirebase() {
+        String title = inputTitle.getText().toString().trim();
+        String description = inputDescription.getText().toString().trim();
+        String category = inputCategory.getText().toString().trim();
+        String duration = inputDuration.getText().toString().trim();
+
+        if (title.isEmpty() || description.isEmpty() || category.isEmpty() || duration.isEmpty()) {
+            Toast.makeText(this, "Please fill all fields.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        FirebaseManager.getInstance().postJob(
+            title,
+            description,
+            category,
+            duration,
+            jobLocationData,
+            new PostJobManager.Callback() {
+                @Override
+                public void resolve() {
+                    Toast.makeText(PostJobActivity.this, "Job posted!", Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+
+                @Override
+                public void reject(Exception e) {
+                    Toast.makeText(PostJobActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            }
+        );
+    }
+
+    /**
+     * method sets up the permission request launcher, handling when the user
+     *    accepts or rejects the permission
+     */
+    private void setupPermissionRequestLauncher() {
+        permissionRequestLauncher = LocationPermissionManager.getInstance(this)
+            .setupPermissionRequestLauncher(this, new LocationPermissionManager.PermissionCallback() {
+                @Override
+                public void resolve() {
+                    addCurrentLocation();
+                }
+
+                @Override
+                public void reject(Exception e) {
+                    onGetLocationReject();
+                    Toast.makeText(PostJobActivity.this, "Location permission not given", Toast.LENGTH_SHORT).show();
+                    Log.e(TAG, "Could not get location", e);
+                }
+            });
+    }
+
+    /**
+     * method adds the employer's location to the job posting if successfully detected
+     */
+    private void addCurrentLocation() {
+        btnAddLocation.setText("Getting location...");
+        btnAddLocation.setEnabled(false);
+
+        LocationPermissionManager.getInstance(this)
+            .getLocationWithPermission(this, permissionRequestLauncher, getLocationListener);
+    }
+
+    /**
+     * method called when the get location fails, and resets the text back to its initial state
+     */
+    private void onGetLocationReject() {
+        btnAddLocation.setText("Add my location");
+        btnAddLocation.setEnabled(true);
+    }
+
+    /**
+     * the listener that is called every time the location is updated after adding it to the post
+     */
+    private final LocationPermissionManager.Listener getLocationListener = locationData -> {
+        jobLocationData = locationData;
+
+        // Update UI
+        locationDisplayText.setText("📍 " + jobLocationData.getName());
+        locationDisplayText.setVisibility(View.VISIBLE);
+        btnAddLocation.setText("Update location");
+        btnAddLocation.setEnabled(true);
+    };
+}

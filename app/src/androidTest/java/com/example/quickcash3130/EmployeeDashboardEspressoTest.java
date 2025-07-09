@@ -9,16 +9,17 @@ import static org.mockito.ArgumentMatchers.any;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.Username;
-import com.example.quickcash3130.Models.JobData;
-import com.example.quickcash3130.controller.FindJobsManager;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.userattribute.Username;
+import com.example.quickcash3130.model.JobData;
+import com.example.quickcash3130.controller.firebase.FindJobsManager;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.view.DashboardActivity;
 
 import org.junit.After;
 import org.junit.Before;
@@ -35,32 +36,41 @@ public class EmployeeDashboardEspressoTest {
     @Before
     public void setup() {
         List<JobData> jobs = new ArrayList<>();
-        jobs.add(new JobData(
+        jobs.add(
+            JobData.newJobData(
                 "1",
                 "1",
                 "Job 1",
                 "I have a 2-year old toddler who needs to be watched from 1pm to 4pm every " +
-                        "Tuesday and Friday. I also have a Pomeranian dog who is very active, so be aware",
+                    "Tuesday and Friday. I also have a Pomeranian dog who is very active, so be aware",
                 "Babysitter",
                 "6 months",
-                44.721275,
-                -63.707527,
-                "Bedford"
-        ));
-        jobs.add(new JobData(
+                new LocationData(
+                    44.721275,
+                    -63.707527,
+                    "Bedford"
+                )
+            ).unwrap()
+        );
+        jobs.add(
+            JobData.newJobData(
                 "2",
                 "2",
                 "Job 2",
                 "I have a pet German Shepherd dog who needs to go out on a walk twice a day. " +
-                        "I am able to do most morning walks, but night walks I am sometimes unable to go " +
-                        "and so would love some help. Any time from 4pm to 8pm would get great, a 1km course.",
+                    "I am able to do most morning walks, but night walks I am sometimes unable to go " +
+                    "and so would love some help. Any time from 4pm to 8pm would get great, a 1km course.",
                 "Pet Walker",
                 "1 year",
-                45.344850,
-                -63.299531,
-                "Truro"
-        ));
-        jobs.add(new JobData(
+                new LocationData(
+                    45.344850,
+                    -63.299531,
+                    "Truro"
+                )
+            ).unwrap()
+        );
+        jobs.add(
+            JobData.newJobData(
                 "3",
                 "3",
                 "Job 3",
@@ -69,11 +79,15 @@ public class EmployeeDashboardEspressoTest {
                         "need that week. Any time would work as long as you are consistent every week.",
                 "Grocery Shopper",
                 "1 month",
-                44.636420,
-                -63.591188,
-                "Dalhousie University"
-        ));
-        jobs.add(new JobData(
+                new LocationData(
+                    44.636420,
+                    -63.591188,
+                    "Dalhousie University"
+                )
+            ).unwrap()
+        );
+        jobs.add(
+            JobData.newJobData(
                 "4",
                 "4",
                 "Job 4",
@@ -81,11 +95,15 @@ public class EmployeeDashboardEspressoTest {
                         "They're normally asleep, so it isn't a difficult task, I just need you to make sure they don't run away.",
                 "Babysitter",
                 "1 month",
-                45.346262,
-                -73.421105,
-                "Montreal"
-        ));
-        jobs.add(new JobData(
+                new LocationData(
+                    45.346262,
+                    -73.421105,
+                    "Montreal"
+                )
+            ).unwrap()
+        );
+        jobs.add(
+            JobData.newJobData(
                 "5",
                 "5",
                 "Job 5",
@@ -93,11 +111,15 @@ public class EmployeeDashboardEspressoTest {
                         "300 meter course so I would like you to follow that. Times are flexible ",
                 "Pet Walker",
                 "2 months",
-                44.667293,
-                -63.570086,
-                "Dartmouth"
-        ));
-        jobs.add(new JobData(
+                new LocationData(
+                    44.667293,
+                    -63.570086,
+                    "Dartmouth"
+                )
+            ).unwrap()
+        );
+        jobs.add(
+            JobData.newJobData(
                 "6",
                 "6",
                 "Job 6",
@@ -106,17 +128,20 @@ public class EmployeeDashboardEspressoTest {
                         "a new harness or leash to talk him on walks.",
                 "Grocery Shopper",
                 "indefinite",
-                21.174285,
-                -77.370428,
-                "Cuba"
-        ));
+                new LocationData(
+                    21.174285,
+                    -77.370428,
+                    "Cuba"
+                )
+            ).unwrap()
+        );
 
         mockFirebaseManager = Mockito.mock(FirebaseManager.class);
         Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
 
         Mockito.doAnswer(invocation -> {
             UserManager.Callback callback = invocation.getArgument(0);
-            callback.resolve(new User(
+            callback.resolve(new UserData(
                     "",
                     Username.fromString("Test").unwrap(),
                     Email.fromString("test@test.com").unwrap(),
@@ -150,6 +175,7 @@ public class EmployeeDashboardEspressoTest {
     public void tearDown() {
         FirebaseManager.dropInstance();
         LocationPermissionManager.dropInstance();
+
     }
 
     /**

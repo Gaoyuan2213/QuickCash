@@ -15,7 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.example.quickcash3130.Core.LocationData;
+import com.example.quickcash3130.model.LocationData;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -32,7 +32,7 @@ public class LocationPermissionManager {
     private final LocationListener locationListener; // Listens for location updates
     private boolean isListening; // true if the location listener has been setup in the location manager
     private LocationData locationData; // the most recently fetched location
-    private Set<Listener> listeners;
+    private final Set<Listener> listeners;
 
     private static final int LOCATION_LISTENER_MIN_TIME = 0;
     private static final int LOCATION_LISTENER_MIN_DISTANCE = 10;
@@ -40,11 +40,8 @@ public class LocationPermissionManager {
 
 
     private LocationPermissionManager(Context context) {
-         this.locationListener = new LocationListener() {
-            @Override
-            public void onLocationChanged(@NonNull Location location) {
-                LocationPermissionManager.this.updateListeners(context, location);
-            }
+         this.locationListener = location -> {
+            LocationPermissionManager.this.updateListeners(context, location);
         };
         this.locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
         this.isListening = false; // not listening yet when the manager is first constructed
@@ -82,6 +79,7 @@ public class LocationPermissionManager {
     /**
      * interface defines the listener that is called every time location is updated
      */
+    @FunctionalInterface
     public interface Listener {
         void invoke(@NonNull LocationData locationData);
     }
@@ -112,8 +110,7 @@ public class LocationPermissionManager {
         double latitude = location.getLatitude();
         double longitude = location.getLongitude();
         String locationName = LocationConverterManager.getLocationNameFromLatLng(context, latitude, longitude);
-        LocationData locationData = new LocationData(latitude, longitude, locationName);
-        this.locationData = locationData;
+        this.locationData = new LocationData(latitude, longitude, locationName);
         Log.d(TAG, "new location: " + locationName);
         for (Listener listener : this.listeners) {
             listener.invoke(locationData);

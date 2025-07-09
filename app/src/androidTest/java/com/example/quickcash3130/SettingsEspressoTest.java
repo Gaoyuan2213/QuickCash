@@ -10,9 +10,10 @@ import static org.mockito.ArgumentMatchers.any;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.controller.FirebaseManager;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.view.SettingsActivity;
 
 import org.junit.After;
 import org.junit.Before;

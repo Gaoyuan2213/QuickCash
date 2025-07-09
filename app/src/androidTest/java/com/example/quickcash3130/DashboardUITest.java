@@ -7,7 +7,6 @@ import static org.mockito.ArgumentMatchers.any;
 
 import android.content.Context;
 import android.content.Intent;
-import android.location.Location;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.uiautomator.By;
@@ -17,14 +16,14 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
-import com.example.quickcash3130.Core.LocationData;
-import com.example.quickcash3130.Core.User;
-import com.example.quickcash3130.Core.UserAttributes.Email;
-import com.example.quickcash3130.Core.UserAttributes.Role;
-import com.example.quickcash3130.Core.UserAttributes.Username;
-import com.example.quickcash3130.controller.FirebaseManager;
-import com.example.quickcash3130.controller.SetUserRoleManager;
-import com.example.quickcash3130.controller.UserManager;
+import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.userattribute.Email;
+import com.example.quickcash3130.model.userattribute.Role;
+import com.example.quickcash3130.model.userattribute.Username;
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+import com.example.quickcash3130.controller.firebase.SetUserRoleManager;
+import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 
 import org.junit.After;
@@ -33,7 +32,7 @@ import org.junit.Test;
 import org.mockito.Mockito;
 
 public class DashboardUITest {
-    final String launcherPackage = "com.example.quickcash3130";
+    private static final String LAUNCHER_PACKAGE = "com.example.quickcash3130";
     private UiDevice device;
     private FirebaseManager mockFirebaseManager;
     private LocationPermissionManager mockLocationPermissionManager;
@@ -41,7 +40,7 @@ public class DashboardUITest {
 
     @Before
     public void setup(){
-        User user = new User(
+        UserData user = new UserData(
             "",
             Username.fromString("Test").unwrap(),
             Email.fromString("test@test.com").unwrap(),
@@ -76,11 +75,11 @@ public class DashboardUITest {
 
         device = UiDevice.getInstance(getInstrumentation());
         Context context = ApplicationProvider.getApplicationContext();
-        Intent launchIntent = context.getPackageManager().getLaunchIntentForPackage(launcherPackage);
+        Intent launchIntent = context.getPackageManager().getLaunchIntentForPackage(LAUNCHER_PACKAGE);
         assert launchIntent != null;
         launchIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(launchIntent);
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.pkg(LAUNCHER_PACKAGE).depth(0)), LAUNCH_TIMEOUT);
     }
 
     @After
@@ -95,18 +94,18 @@ public class DashboardUITest {
         setting.click();
         UiObject switchRoleBtn = device.findObject(new UiSelector().text("Switch Role"));
         switchRoleBtn.click();
-        UiObject emailValidateText = device.findObject(new UiSelector().resourceId(launcherPackage + ":id/emailConfirmEditText"));
+        UiObject emailValidateText = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/emailConfirmEditText"));
         emailValidateText.setText("test@test.com");
         UiObject emailValidateConfirmBtn = device.findObject(new UiSelector().text("Confirm"));
         emailValidateConfirmBtn.click();
-        assertTrue(device.findObject(new UiSelector().textContains("Welcome")).exists());
+        assertTrue("Did not move back to dashboard", device.findObject(new UiSelector().textContains("Welcome")).exists());
     }
 
     @Test
     public void checkIfUsernameShows() throws UiObjectNotFoundException {
         UiObject welTextview = device.findObject(new UiSelector().textContains("Welcome"));
         String actualText = welTextview.getText();
-        assertTrue(actualText.contains("Test"));
+        assertTrue("Username is not shown on dashboard", actualText.contains("Test"));
     }
 
     @Test
@@ -115,7 +114,7 @@ public class DashboardUITest {
         setting.click();
         UiObject switchRoleBtn = device.findObject(new UiSelector().text("Switch Role"));
         switchRoleBtn.click();
-        UiObject emailValidateText = device.findObject(new UiSelector().resourceId(launcherPackage + ":id/emailConfirmEditText"));
+        UiObject emailValidateText = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/emailConfirmEditText"));
         emailValidateText.setText("test@test.com");
         UiObject emailValidateConfirmBtn = device.findObject(new UiSelector().text("Confirm"));
         emailValidateConfirmBtn.click();
