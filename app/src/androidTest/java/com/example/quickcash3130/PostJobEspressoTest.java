@@ -29,7 +29,7 @@ public class PostJobEspressoTest extends EspressoTestInitializer<PostJobActivity
 
     @Test
     public void postJobAddLocationTest() {
-        onView(withText("Add my location"))
+        onView(withSubstring("Add my location"))
                 .perform(click());
 
         onView(withSubstring(FAKE_LOCATION.getName()))

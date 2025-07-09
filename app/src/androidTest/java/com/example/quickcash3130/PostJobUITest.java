@@ -76,7 +76,7 @@ public class PostJobUITest extends UIAutomatorTestInitializer {
         UiObject addLocationBtn = device.findObject(new UiSelector().textContains("Add my location"));
         addLocationBtn.click();
 
-        UiObject submitBtn = device.findObject(new UiSelector().text("Post Job"));
+        UiObject submitBtn = device.findObject(new UiSelector().textContains("Post Job"));
         submitBtn.clickAndWaitForNewWindow();
 
         UiObject myJobsBtn = device.findObject(new UiSelector().text("My Jobs"));
