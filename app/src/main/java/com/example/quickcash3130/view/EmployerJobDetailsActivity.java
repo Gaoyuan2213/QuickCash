@@ -2,6 +2,7 @@ package com.example.quickcash3130.view;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,6 +16,7 @@ import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
+import com.example.quickcash3130.model.LocationData;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -28,6 +30,12 @@ import java.util.Objects;
  */
 public class EmployerJobDetailsActivity extends AppCompatActivity {
 
+    private TextView jobTitleText;
+    private TextView jobCategoryText;
+    private TextView jobLocationText;
+    private TextView jobDurationText;
+    private TextView jobDescriptionText;
+    private Button viewOnMapBtn;
     private RecyclerView recyclerView;
     private ApplicationAdapter adapter;
     private final List<JobApplicationData> applicationList = new ArrayList<>();
@@ -38,16 +46,16 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_employer_job_details);
 
-        TextView jobTitleText = findViewById(R.id.jobTitleText);
-        recyclerView = findViewById(R.id.recyclerViewApplications);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
         job = getJobFromIntentExtra();
+        if (job == null) {
+            Toast.makeText(EmployerJobDetailsActivity.this, "Could not get job details", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
-        jobTitleText.setText(Objects.requireNonNullElse(job.getTitle(), "Job Applications"));
-
-        adapter = new ApplicationAdapter(applicationList, this);
-        recyclerView.setAdapter(adapter);
+        getViewElements();
+        loadJobInfo();
+        initViewOnMapBtn();
     }
 
     @Override
@@ -56,6 +64,57 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
 
         // reload applications every time page reloaded
         loadApplications();
+    }
+
+    /**
+     * method initializes the local fields to the respective views on the activity
+     */
+    private void getViewElements() {
+        jobTitleText = findViewById(R.id.jobTitleText);
+        jobCategoryText = findViewById(R.id.jobCategoryText);
+        jobLocationText = findViewById(R.id.jobLocationText);
+        jobDurationText = findViewById(R.id.jobDurationText);
+        jobDescriptionText = findViewById(R.id.jobDescriptionText);
+        viewOnMapBtn = findViewById(R.id.viewOnMapBtn);
+
+        recyclerView = findViewById(R.id.recyclerViewApplications);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        adapter = new ApplicationAdapter(applicationList, this);
+        recyclerView.setAdapter(adapter);
+    }
+
+    /**
+     * method loads the job info from the job data, and displays it on the screen
+     */
+    private void loadJobInfo() {
+        jobTitleText.setText(job.getTitle());
+        jobCategoryText.setText("Category: " + job.getCategory());
+        jobLocationText.setText("Location:" + Objects.requireNonNullElse(job.getLocationName(), "not given"));
+        jobDurationText.setText("Duration: " + job.getDuration());
+        jobDescriptionText.setText("Job Description:\n" + job.getDescription());
+    }
+
+    /**
+     * method initializes the view on map button to show the location on a map on click
+     */
+    private void initViewOnMapBtn() {
+        // if the location is not given, disable the view on map button
+        LocationData jobLocation = job.getLocation();
+        if (jobLocation == null) {
+            viewOnMapBtn.setEnabled(false);
+
+            // if the location is given, go to the maps page on click
+        } else {
+            viewOnMapBtn.setEnabled(true);
+            viewOnMapBtn.setOnClickListener(v -> {
+                Intent mapIntent = new Intent(EmployerJobDetailsActivity.this, ViewOnMapsActivity.class);
+                mapIntent.putExtra("latitude", jobLocation.getLatitude());
+                mapIntent.putExtra("longitude", jobLocation.getLongitude());
+                mapIntent.putExtra("locationName", jobLocation.getName());
+                startActivity(mapIntent);
+            });
+        }
     }
 
     private void loadApplications() {
