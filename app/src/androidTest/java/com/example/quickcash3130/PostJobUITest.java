@@ -1,19 +1,9 @@
 package com.example.quickcash3130;
 
-
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.scrollTo;
-import static androidx.test.espresso.action.ViewActions.typeText;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.ArgumentMatchers.anyString;
 
-import androidx.test.core.app.ActivityScenario;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.Direction;
 import androidx.test.uiautomator.UiObject;
@@ -22,26 +12,18 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
-import com.example.quickcash3130.initializer.EspressoTestInitializer;
 import com.example.quickcash3130.initializer.UIAutomatorTestInitializer;
-import com.example.quickcash3130.model.LocationData;
-import com.example.quickcash3130.model.userattribute.Email;
 import com.example.quickcash3130.model.userattribute.Role;
-import com.example.quickcash3130.model.userattribute.Username;
 import com.example.quickcash3130.model.JobData;
-import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.PostJobManager;
-import com.example.quickcash3130.controller.firebase.UserManager;
-import com.example.quickcash3130.view.PostJobActivity;
-import com.google.firebase.firestore.auth.User;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
 
 public class PostJobUITest extends UIAutomatorTestInitializer {
 
