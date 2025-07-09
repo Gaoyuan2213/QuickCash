@@ -39,6 +39,8 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     /**
      * This method is the constructor for the JobAdapter.
+     * @param jobList   A list of the jobs for use in this adapter.
+     * @param userRole  The role of the user associated with this adapter.
      */
     public JobAdapter(List<JobData> jobList, Context context, Role userRole) {
         this.jobList = jobList;
@@ -49,6 +51,10 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     /**
      * This method is a constructor for the JobAdapter including the location.
+     * @param jobList    A list of the jobs for use in this adapter.
+     * @param context    The android context to be passed to the adapter.
+     * @param userRole   The role of the user associated with this adapter.
+     * @param userLatLng The location of the user assocaited with this adapter.
      */
     public JobAdapter(List<JobData> jobList, Context context, LatLng userLatLng, Role userRole) {
         this.jobList = jobList;
@@ -67,18 +73,12 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     @NonNull
     @Override
-    /**
-     * Over-written method for inflating this into the layout.
-     */
     public JobViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(context).inflate(R.layout.job_item, parent, false);
         return new JobViewHolder(view);
     }
 
     @Override
-    /**
-     * Over-written method for binding this to the display.
-     */
     public void onBindViewHolder(@NonNull JobViewHolder holder, int position) {
         // It's safer to use holder.getAdapterPosition() if you're modifying the list
         // but for a simple click, 'position' is usually fine if list modifications are handled correctly.
@@ -157,9 +157,6 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     }
 
     @Override
-    /**
-     * Returns the inner item count for the view.
-     */
     public int getItemCount() {
         return jobList != null ? jobList.size() : 0;
     }

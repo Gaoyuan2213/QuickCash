@@ -15,6 +15,7 @@ public class ID {
 
     /**
      * Constructor for creating an ID.
+     * @param id  The ID to construct the object out of.
      */
     public ID(@NonNull String id) {
         this.inner = id;

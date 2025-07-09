@@ -52,8 +52,11 @@ public class Email {
 
     /**
      * Tries to set the inner value of the class.
+     * If the passed string is invalid, no change takes place.
+     * @param inner  The string try to update the inner state to.
      */
     public void setInner(String inner) {
+        // Maybe this method should be refactored in the future to return some boolean or such?
         Result<Email> e = Email.fromString(inner);
         if (e.isOk()) {
             this.inner = e.unwrap().getInner();

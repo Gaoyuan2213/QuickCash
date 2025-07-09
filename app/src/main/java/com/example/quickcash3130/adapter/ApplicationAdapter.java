@@ -29,6 +29,8 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
     /**
      * Constructor for the application adapter.
+     * @param applications  A list of the applicatons to be added to this adapter.
+     * @param context       The android context to be passed to the adapter.
      */
     public ApplicationAdapter(List<JobApplicationData> applications, Context context) {
         this.applications = applications;
@@ -37,18 +39,12 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
     @NonNull
     @Override
-    /**
-     * Over-written method for inflating this into the layout.
-     */
     public ApplicationAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(context).inflate(R.layout.application_item, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
-    /**
-     * Over-written method for binding this to the display.
-     */
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         JobApplicationData application = applications.get(position);
         holder.message.setText(application.getMessage());
@@ -68,9 +64,6 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
     }
 
     @Override
-    /**
-     * Returns the inner item count for the view.
-     */
     public int getItemCount() {
         return applications.size();
     }
