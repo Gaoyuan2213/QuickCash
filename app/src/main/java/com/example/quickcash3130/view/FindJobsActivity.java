@@ -29,6 +29,9 @@ import java.util.Arrays;
 import java.util.List;
 
 
+/**
+ * This activity is for finding a job near the employer.
+ */
 public class FindJobsActivity extends AppCompatActivity {
 
     private EditText findJobsCategoryText;

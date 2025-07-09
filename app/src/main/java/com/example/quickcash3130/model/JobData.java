@@ -11,6 +11,9 @@ import java.io.IOException;
 import java.io.Serializable;
 
 @IgnoreExtraProperties
+/**
+ * This class represents a job that has been posted by an employer.
+ */
 public class JobData implements Serializable {
     private final @NonNull String jobId;
     private final @NonNull String employerId;
@@ -85,12 +88,33 @@ public class JobData implements Serializable {
 
 
     //getters
+    /**
+     * Returns the instance's job ID.
+     */
     public @NonNull String getJobId() { return jobId; }
+    /**
+     * Returns the instance's employer ID
+     */
     public @NonNull String getEmployerId() { return employerId; }
+    /**
+     * Returns the instance's title
+     */
     public @NonNull String getTitle() { return title; }
+    /**
+     * Returns the instance's description
+     */
     public @NonNull String getDescription() { return description; }
+    /**
+     * Returns the instance's category
+     */
     public @NonNull String getCategory() { return category; }
+    /**
+     * Returns the instance's duration
+     */
     public @NonNull String getDuration() { return duration; }
+    /**
+     * Returns the instance's location.
+     */
     public LocationData getLocation() { return location; }
 
     /**

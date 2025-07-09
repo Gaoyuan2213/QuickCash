@@ -8,6 +8,9 @@ import com.example.quickcash3130.util.rusttype.Result;
 
 import java.util.regex.Pattern;
 
+/**
+ * This class represents an email that has already been checked for being valid.
+ */
 public class Email {
     /**
      * This is the string representation of the email address.
@@ -40,10 +43,16 @@ public class Email {
         return this.inner;
     }
 
+    /**
+     * Returns the inner value of the class.
+     */
     public @NonNull String getInner() {
         return this.inner;
     }
 
+    /**
+     * Tries to set the inner value of the class.
+     */
     public void setInner(String inner) {
         Result<Email> e = Email.fromString(inner);
         if (e.isOk()) {

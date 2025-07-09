@@ -19,11 +19,17 @@ import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 
 import java.util.List;
 
+/**
+ * This is the adapter for viewing applications from the perspective of an employer.
+ */
 public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.ViewHolder> {
 
     private final List<JobApplicationData> applications;
     private final Context context;
 
+    /**
+     * Constructor for the application adapter.
+     */
     public ApplicationAdapter(List<JobApplicationData> applications, Context context) {
         this.applications = applications;
         this.context = context;
@@ -31,12 +37,18 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
     @NonNull
     @Override
+    /**
+     * Over-written method for inflating this into the layout.
+     */
     public ApplicationAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(context).inflate(R.layout.application_item, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
+    /**
+     * Over-written method for binding this to the display.
+     */
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         JobApplicationData application = applications.get(position);
         holder.message.setText(application.getMessage());
@@ -56,6 +68,9 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
     }
 
     @Override
+    /**
+     * Returns the inner item count for the view.
+     */
     public int getItemCount() {
         return applications.size();
     }
@@ -75,6 +90,9 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         }
     }
 
+    /**
+     * Updates the application status to reflect the values from the database.
+     */
     private void updateApplicationStatus(String applicationId, String status) {
         FirebaseManager.getInstance().setApplicationStatus(applicationId, status, new JobApplicationsManager.SetCallback() {
             @Override

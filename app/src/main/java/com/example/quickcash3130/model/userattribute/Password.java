@@ -8,6 +8,9 @@ import com.example.quickcash3130.util.rusttype.Result;
 
 import java.util.regex.Pattern;
 
+/**
+ * This class represents a password.
+ */
 public final class Password {
 
     private final @NonNull String inner;

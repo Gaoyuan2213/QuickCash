@@ -17,6 +17,9 @@ import com.example.quickcash3130.util.rusttype.Result;
 import com.example.quickcash3130.model.userattribute.Password;
 import com.example.quickcash3130.controller.firebase.SetPasswordManager;
 
+/**
+ * This activity is for allowing users to reset their passwords.
+ */
 public class PasswordResetForm extends AppCompatActivity {
     EditText enterNewPassword;
     EditText enterNewPasswordConfirm;

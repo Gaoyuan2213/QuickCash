@@ -26,6 +26,9 @@ import com.google.android.gms.maps.model.LatLng;
 
 import java.util.List;
 
+/**
+ * This adapter is responsible for displaying job data for a user.
+ */
 public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     private final List<JobData> jobList;
@@ -34,6 +37,9 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     private LatLng userLatLng;
     private final Role userRole;
 
+    /**
+     * This method is the constructor for the JobAdapter.
+     */
     public JobAdapter(List<JobData> jobList, Context context, Role userRole) {
         this.jobList = jobList;
         this.context = context;
@@ -41,6 +47,9 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         this.userRole = userRole;
     }
 
+    /**
+     * This method is a constructor for the JobAdapter including the location.
+     */
     public JobAdapter(List<JobData> jobList, Context context, LatLng userLatLng, Role userRole) {
         this.jobList = jobList;
         this.context = context;
@@ -58,12 +67,18 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     @NonNull
     @Override
+    /**
+     * Over-written method for inflating this into the layout.
+     */
     public JobViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(context).inflate(R.layout.job_item, parent, false);
         return new JobViewHolder(view);
     }
 
     @Override
+    /**
+     * Over-written method for binding this to the display.
+     */
     public void onBindViewHolder(@NonNull JobViewHolder holder, int position) {
         // It's safer to use holder.getAdapterPosition() if you're modifying the list
         // but for a simple click, 'position' is usually fine if list modifications are handled correctly.
@@ -142,6 +157,9 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     }
 
     @Override
+    /**
+     * Returns the inner item count for the view.
+     */
     public int getItemCount() {
         return jobList != null ? jobList.size() : 0;
     }

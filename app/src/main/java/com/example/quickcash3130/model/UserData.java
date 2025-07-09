@@ -10,6 +10,10 @@ import com.google.firebase.database.IgnoreExtraProperties;
 import java.io.IOException;
 import java.io.Serializable;
 
+/**
+ * This class represents a user.
+ * This class should be solely responsible for all the attributes associated with a user.
+ */
 @IgnoreExtraProperties
 public class UserData implements Serializable {
 
@@ -46,23 +50,38 @@ public class UserData implements Serializable {
     }
 
     // Getters
+    /**
+     * Returns the user's ID.
+     */
     public @NonNull String getId() {
         return this.id;
     }
 
+    /**
+     * Returns the user's username.
+     */
     public @NonNull String getUsername() {
         return this.username.toString();
     }
 
+    /**
+     * Returns the user's email.
+     */
     public @NonNull String getEmail() {
         return this.email.toString();
     }
 
+    /**
+     * Returns the user's role.
+     */
     public @NonNull Role getRole() {
         return this.role;
     }
 
     // Setters
+    /**
+     * sets the user's role.
+     */
     public void setRole(@NonNull Role role) {
         this.role = role;
     }
