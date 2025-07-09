@@ -4,49 +4,28 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
-import static org.mockito.ArgumentMatchers.any;
-
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
 
-import com.example.quickcash3130.model.LocationData;
-import com.example.quickcash3130.controller.firebase.FirebaseManager;
-import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.initializer.EspressoTestInitializer;
+import com.example.quickcash3130.model.userattribute.Role;
 import com.example.quickcash3130.view.PasswordResetForm;
 
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
-import org.mockito.Mockito;
 
-public class PasswordResetFormEspressoTest {
 
-    private FirebaseManager mockFirebaseManager;
-    private LocationPermissionManager mockLocationPermissionManager;
+public class PasswordResetFormEspressoTest extends EspressoTestInitializer<PasswordResetForm> {
 
-    @Before
-    public void setup() {
-        mockFirebaseManager = Mockito.mock(FirebaseManager.class);
-        Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
-        FirebaseManager.setInstanceToMock(mockFirebaseManager);
-
-        mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
-        Mockito.doAnswer(invocation -> {
-            LocationPermissionManager.Listener listener = invocation.getArgument(0);
-            listener.invoke(new LocationData(0.0, 0.0, "Test Ave"));
-            return null;
-        }).when(mockLocationPermissionManager).getLocation(any());
-        LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
-
-        ActivityScenario<PasswordResetForm> scenario = ActivityScenario.launch(PasswordResetForm.class);
-        scenario.onActivity(activity -> { });
+    @Override
+    protected void defineMocks() {
+        defineLoggedIn(Role.EMPLOYEE);
     }
 
-    @After
-    public void tearDown() {
-        FirebaseManager.dropInstance();
-        LocationPermissionManager.dropInstance();
+    @Override
+    protected ActivityScenario<PasswordResetForm> getScenario() {
+        return ActivityScenario.launch(PasswordResetForm.class);
     }
+
 
     @Test
     public void validNewPasswordTest() {
