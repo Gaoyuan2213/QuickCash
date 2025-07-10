@@ -10,6 +10,11 @@ import java.io.IOException;
 import java.io.Serializable;
 
 @IgnoreExtraProperties
+/**
+ * This class represents location data.
+ * This class not only includes the location itself (lat + long)
+ * but also contains a name for the specified location.
+ */
 public class LocationData implements Serializable {
     private final double latitude;
     private final double longitude;
@@ -22,6 +27,12 @@ public class LocationData implements Serializable {
         name = "";
     }
 
+    /**
+     * Constructor for LocationData.
+     * @param latitude  The Latitude specified.
+     * @param longitude The Longitude specified.
+     * @param name      The name of the location. If null, defaults to the the location itself.
+     */
     public LocationData(double latitude, double longitude, String name) {
         this.latitude = latitude;
         this.longitude = longitude;
@@ -32,8 +43,20 @@ public class LocationData implements Serializable {
     }
 
     //getters
+    /**
+     * Returns the location's latitude
+     * @return A double representing the latitude
+     */
     public double getLatitude() { return latitude; }
+    /**
+     * Returns the location's longitude
+     * @return A double representing the longitude
+     */
     public double getLongitude() { return longitude; }
+    /**
+     * Returns the location's name
+     * @return A String representing the name of the location.
+     */
     public @NonNull String getName() { return name; }
 
     /**

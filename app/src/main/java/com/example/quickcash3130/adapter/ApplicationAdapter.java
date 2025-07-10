@@ -19,11 +19,19 @@ import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 
 import java.util.List;
 
+/**
+ * This is the adapter for viewing applications from the perspective of an employer.
+ */
 public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.ViewHolder> {
 
     private final List<JobApplicationData> applications;
     private final Context context;
 
+    /**
+     * Constructor for the application adapter.
+     * @param applications  A list of the applicatons to be added to this adapter.
+     * @param context       The android context to be passed to the adapter.
+     */
     public ApplicationAdapter(List<JobApplicationData> applications, Context context) {
         this.applications = applications;
         this.context = context;
@@ -60,12 +68,19 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         return applications.size();
     }
 
+    /**
+     * This class stores the views for each item within the adapter.
+     */
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView message;
         TextView employeeName;
         Button acceptBtn;
         Button declineBtn;
 
+        /**
+         * Constructor for the View Holder
+         * @param itemView the View that this holder represents.
+         */
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             message = itemView.findViewById(R.id.application_message);
@@ -75,6 +90,11 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         }
     }
 
+    /**
+     * Updates the database to reflect the values from the application.
+     * @param applicationId  The ID of the application
+     * @param status         The status.
+     */
     private void updateApplicationStatus(String applicationId, String status) {
         FirebaseManager.getInstance().setApplicationStatus(applicationId, status, new JobApplicationsManager.SetCallback() {
             @Override

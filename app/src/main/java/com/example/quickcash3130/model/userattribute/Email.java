@@ -8,6 +8,9 @@ import com.example.quickcash3130.util.rusttype.Result;
 
 import java.util.regex.Pattern;
 
+/**
+ * This class represents an email that has already been checked for being valid.
+ */
 public class Email {
     /**
      * This is the string representation of the email address.
@@ -31,20 +34,26 @@ public class Email {
         this.inner = inner.trim();
     }
 
-    /**
-     * Gets the email as a string.
-     * @return The email address as a string.
-     */
     @Override
     public @NonNull String toString() {
         return this.inner;
     }
 
+    /**
+     * Returns the inner value of the class.
+     * @return A string which represents the inner email.
+     */
     public @NonNull String getInner() {
         return this.inner;
     }
 
+    /**
+     * Tries to set the inner value of the class.
+     * If the passed string is invalid, no change takes place.
+     * @param inner  The string try to update the inner state to.
+     */
     public void setInner(String inner) {
+        // Maybe this method should be refactored in the future to return some boolean or such?
         Result<Email> e = Email.fromString(inner);
         if (e.isOk()) {
             this.inner = e.unwrap().getInner();

@@ -9,6 +9,10 @@ import java.io.IOException;
 import java.io.Serializable;
 
 @IgnoreExtraProperties
+/**
+ * This class represents a job application (when an employee applies for a job).
+ * This holds all the information applicable to the application itself.
+ */
 public class JobApplicationData implements Serializable {
     private final @NonNull String id;
     private final @NonNull String jobId;

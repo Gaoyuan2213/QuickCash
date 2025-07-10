@@ -2,6 +2,9 @@ package com.example.quickcash3130.model.userattribute;
 
 import com.example.quickcash3130.util.rusttype.Result;
 
+/**
+ * This enum represents the possible roles a user could have.
+ */
 public enum Role {
 
     /**

@@ -18,6 +18,9 @@ import com.example.quickcash3130.databinding.ActivityViewOnMapsBinding;
 
 import java.util.Locale;
 
+/**
+ * This activity is for showing the map for viewing job options for a user.
+ */
 public class ViewOnMapsActivity extends FragmentActivity implements OnMapReadyCallback {
 
     private GoogleMap mMap;

@@ -4,6 +4,9 @@ import android.widget.EditText;
 
 import com.example.quickcash3130.util.rusttype.Result;
 
+/**
+ * This class represents a checked username generally refers to the username of a user.
+ */
 public final class Username {
 
     private final String inner;
@@ -52,15 +55,15 @@ public final class Username {
 
     }
 
-    /**
-     * Returns the inner username.
-     * @return The username associated with the object.
-     */
     @Override
     public String toString() {
         return this.inner;
     }
 
+    /**
+     * Returns the inner value of the class.
+     * @return A String representation of the class.
+     */
     public String getInner() {
         return this.inner;
     }

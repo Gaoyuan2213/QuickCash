@@ -26,6 +26,9 @@ import com.google.android.gms.maps.model.LatLng;
 
 import java.util.List;
 
+/**
+ * This adapter is responsible for displaying job data for a user.
+ */
 public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     private final List<JobData> jobList;
@@ -34,6 +37,11 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     private LatLng userLatLng;
     private final Role userRole;
 
+    /**
+     * This method is the constructor for the JobAdapter.
+     * @param jobList   A list of the jobs for use in this adapter.
+     * @param userRole  The role of the user associated with this adapter.
+     */
     public JobAdapter(List<JobData> jobList, Context context, Role userRole) {
         this.jobList = jobList;
         this.context = context;
@@ -41,6 +49,13 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         this.userRole = userRole;
     }
 
+    /**
+     * This method is a constructor for the JobAdapter including the location.
+     * @param jobList    A list of the jobs for use in this adapter.
+     * @param context    The android context to be passed to the adapter.
+     * @param userRole   The role of the user associated with this adapter.
+     * @param userLatLng The location of the user assocaited with this adapter.
+     */
     public JobAdapter(List<JobData> jobList, Context context, LatLng userLatLng, Role userRole) {
         this.jobList = jobList;
         this.context = context;
@@ -146,6 +161,9 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         return jobList != null ? jobList.size() : 0;
     }
 
+    /**
+     * This class stores the views for each item within the adapter.
+     */
     public static class JobViewHolder extends RecyclerView.ViewHolder {
         TextView title;
         TextView category;
@@ -155,6 +173,10 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         TextView distance;
         Button viewOnMapBtn;
 
+        /**
+         * Constructor for the Job View Holder
+         * @param itemView the View that this holder represents.
+         */
         public JobViewHolder(@NonNull View itemView) {
             super(itemView);
             title = itemView.findViewById(R.id.jobTitle);
