@@ -11,6 +11,9 @@ import com.example.quickcash3130.model.userattribute.Role;
 
 import org.junit.Test;
 
+/**
+ * test class tests the setting page functionality
+ */
 public class SettingsUITest extends UIAutomatorTestInitializer {
 
     @Override
@@ -26,6 +29,10 @@ public class SettingsUITest extends UIAutomatorTestInitializer {
         assertTrue("Failed to navigate to settings page", settingsPage.exists());
     }
 
+    /**
+     * test checks if logging out redirects to the dashboard
+     * @throws UiObjectNotFoundException if the elements are not found
+     */
     @Test
     public void logoutRedirectTest() throws UiObjectNotFoundException {
         UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));
@@ -39,6 +46,10 @@ public class SettingsUITest extends UIAutomatorTestInitializer {
         assertTrue("Failed to redirect to login page after logout", loginPage.exists());
     }
 
+    /**
+     * test checks if clicking on the reset password button redirects to the reset password page
+     * @throws UiObjectNotFoundException if the elements are not found
+     */
     @Test
     public void navigateResetPasswordTest() throws UiObjectNotFoundException {
         UiObject settingsBtn = device.findObject(new UiSelector().text("Settings"));

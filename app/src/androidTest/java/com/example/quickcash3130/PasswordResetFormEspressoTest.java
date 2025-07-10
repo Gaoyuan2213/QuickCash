@@ -14,6 +14,9 @@ import com.example.quickcash3130.view.PasswordResetForm;
 import org.junit.Test;
 
 
+/**
+ * test class tests the contents of the password reset form page
+ */
 public class PasswordResetFormEspressoTest extends EspressoTestInitializer<PasswordResetForm> {
 
     @Override
@@ -27,6 +30,9 @@ public class PasswordResetFormEspressoTest extends EspressoTestInitializer<Passw
     }
 
 
+    /**
+     * test checks if all the interactable elements of the page are correctly accessible
+     */
     @Test
     public void validNewPasswordTest() {
         Espresso.onView(withId(R.id.editTextTextPassword)).perform(typeText("Password123!"));
@@ -35,8 +41,11 @@ public class PasswordResetFormEspressoTest extends EspressoTestInitializer<Passw
         Espresso.onView(withId(R.id.passwordConfirmButton)).perform(click());
     }
 
+    /**
+     * test checks if the password confirm button exists
+     */
     @Test
-    public void testClickSubmitButton() {
+    public void clickSubmitButtonTest() {
         Espresso.onView(withId(R.id.passwordConfirmButton)).perform(click());
     }
 }

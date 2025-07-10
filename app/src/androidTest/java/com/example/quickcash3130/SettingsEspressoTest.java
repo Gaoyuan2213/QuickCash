@@ -15,6 +15,9 @@ import com.example.quickcash3130.view.SettingsActivity;
 import org.junit.Test;
 
 
+/**
+ * test class tests the contents of the settings page
+ */
 public class SettingsEspressoTest extends EspressoTestInitializer<SettingsActivity> {
 
     @Override
@@ -28,6 +31,9 @@ public class SettingsEspressoTest extends EspressoTestInitializer<SettingsActivi
     }
 
 
+    /**
+     * test checks if clicking on the log out button correctly displays a confirmation popup
+     */
     @Test
     public void logoutConfirmationTest() {
         Espresso.closeSoftKeyboard();
@@ -36,6 +42,9 @@ public class SettingsEspressoTest extends EspressoTestInitializer<SettingsActivi
             .check(matches(isDisplayed()));
     }
 
+    /**
+     * test checks if the reset password button is correctly interactable
+     */
     @Test
     public void resetPasswordTest() {
         Espresso.closeSoftKeyboard();

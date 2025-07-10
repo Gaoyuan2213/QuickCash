@@ -20,6 +20,9 @@ import org.junit.Test;
 import org.mockito.Mockito;
 
 
+/**
+ * test class tests the functionality of an employer viewing their job postings
+ */
 public class EmployerPostingsUITest extends UIAutomatorTestInitializer {
 
     @Override
@@ -41,8 +44,12 @@ public class EmployerPostingsUITest extends UIAutomatorTestInitializer {
         }).when(mockFirebaseManager).getUser(any());
     }
 
+    /**
+     * test checks if the employer can view the jobs they have posted
+     * @throws UiObjectNotFoundException if the elements are not found
+     */
     @Test
-    public void checkIfEmployerCanViewPostedJobs() throws UiObjectNotFoundException {
+    public void employerCanViewPostedJobsTest() throws UiObjectNotFoundException {
         UiObject myJobs = device.findObject(new UiSelector().text("My Jobs"));
         myJobs.click();
 

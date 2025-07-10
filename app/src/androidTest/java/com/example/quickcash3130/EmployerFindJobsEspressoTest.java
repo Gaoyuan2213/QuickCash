@@ -13,6 +13,10 @@ import com.example.quickcash3130.view.FindJobsActivity;
 import org.junit.Test;
 
 
+/**
+ * test class tests the contents of the find jobs page for the employer,
+ *    namely that they cannot access it
+ */
 public class EmployerFindJobsEspressoTest extends EspressoTestInitializer<FindJobsActivity> {
 
     @Override
@@ -26,6 +30,9 @@ public class EmployerFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     }
 
 
+    /**
+     * test checks if the find jobs page cannot be accessed by an employer
+     */
     @Test
     public void employerCannotViewFindJobsPageTest() {
         Espresso.closeSoftKeyboard();

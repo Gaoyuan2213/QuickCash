@@ -20,6 +20,9 @@ import com.example.quickcash3130.view.FindJobsActivity;
 import org.junit.Test;
 
 
+/**
+ * test class tests the contents of the find jobs page
+ */
 public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJobsActivity> {
 
     @Override

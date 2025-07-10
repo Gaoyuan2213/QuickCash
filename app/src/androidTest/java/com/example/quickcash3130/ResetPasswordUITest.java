@@ -11,6 +11,9 @@ import com.example.quickcash3130.model.userattribute.Role;
 
 import org.junit.Test;
 
+/**
+ * test class tests the functionality of resetting password
+ */
 public class ResetPasswordUITest extends UIAutomatorTestInitializer {
 
     @Override
@@ -19,8 +22,11 @@ public class ResetPasswordUITest extends UIAutomatorTestInitializer {
 
     }
 
+    /**
+     * test checks if the password reset page can be successfully navigated to
+     */
     @Test
-    public void testNavigateToPasswordResetForm() {
+    public void navigateToPasswordResetFormTest() {
         UiObject2 settingsBtn = device.wait(Until.findObject(By.text("Settings")), LAUNCH_TIMEOUT);
         assertNotNull("Settings button not found on login screen", settingsBtn);
         settingsBtn.click();
