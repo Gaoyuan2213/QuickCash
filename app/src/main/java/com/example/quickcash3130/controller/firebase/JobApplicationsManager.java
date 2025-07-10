@@ -59,7 +59,7 @@ public final class JobApplicationsManager {
                         List<JobApplicationData> applications = new ArrayList<>();
                         for (DataSnapshot applicationSnap : snapshot.getChildren()) {
                             JobApplicationData application = applicationSnap.getValue(JobApplicationData.class);
-                            if (application != null && application.getStatus().equals("PENDING")) {
+                            if (application != null) {
                                 applications.add(application);
                             }
                         }
@@ -98,7 +98,7 @@ public final class JobApplicationsManager {
                 List<JobApplicationData> applications = new ArrayList<>();
                 for (DataSnapshot applicationSnap : snapshot.getChildren()) {
                     JobApplicationData application = applicationSnap.getValue(JobApplicationData.class);
-                    if (application != null) {
+                    if (application != null && application.getStatus().equals("PENDING")) {
                         applications.add(application);
                     }
                 }
