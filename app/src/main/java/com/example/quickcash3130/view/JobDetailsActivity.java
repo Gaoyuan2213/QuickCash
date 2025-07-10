@@ -85,14 +85,12 @@ public class JobDetailsActivity extends AppCompatActivity {
                 // if any applications are for this job, the user has already applied, so do not let them apply again
                 if (applications.stream().anyMatch(application -> application.getJobId().equals(job.getJobId()))) {
                     hasApplied = true;
-                    applyNowBtn.setText("Applied");
-                    applyNowBtn.setEnabled(false);
+                    updateApplyBtn();
 
-                // if not yet applied for job, enable apply button
+                    // if not yet applied for job, enable apply button
                 } else {
                     hasApplied = false;
-                    applyNowBtn.setText("Apply Now");
-                    applyNowBtn.setEnabled(true);
+                    updateApplyBtn();
                 }
             }
 
@@ -101,8 +99,7 @@ public class JobDetailsActivity extends AppCompatActivity {
                 // if something went wrong, do not let user apply for job and inform them of error
                 Toast.makeText(JobDetailsActivity.this, "Cannot apply: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 hasApplied = true;
-                applyNowBtn.setText("Applied");
-                applyNowBtn.setEnabled(false);
+                updateApplyBtn();
             }
         });
     }
@@ -168,6 +165,21 @@ public class JobDetailsActivity extends AppCompatActivity {
 
 
     /**
+     * method updates the status of the apply button, being either clickable or informing
+     *    that the user already applied, based on the applications stored in Firebase
+     */
+    private void updateApplyBtn() {
+        if (hasApplied) {
+            applyNowBtn.setText("Applied");
+            applyNowBtn.setEnabled(false);
+        } else {
+            applyNowBtn.setText("Apply Now");
+            applyNowBtn.setEnabled(true);
+        }
+    }
+
+
+    /**
      * method shows the application dialog which prompts the user to enter a message and send the application
      * assumes that the user ID, job ID, and application permissions are all valid
      */
@@ -190,6 +202,8 @@ public class JobDetailsActivity extends AppCompatActivity {
                 public void resolve() {
                     Log.d(TAG, "Application submitted successfully for job '" + job.getTitle() + "'");
                     Toast.makeText(JobDetailsActivity.this, "Application submitted!", Toast.LENGTH_SHORT).show();
+                    hasApplied = true;
+                    updateApplyBtn();
                 }
 
                 @Override
