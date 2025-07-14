@@ -68,6 +68,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:text="My Applications"
+        android:id="@+id/paypalPaymentBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Process Payment (PayPal)"
         android:visibility="gone" />
 
     <LinearLayout
