@@ -51,6 +51,7 @@ public class DashboardActivity extends AppCompatActivity {
     private Button jobPostBtn;
     private Button myJobsBtn;
     private Button viewApplicationsBtn;
+    private Button paypalPaymentBtn;
 
     private JobAdapter suggestedJobAdapter;
     private List<JobData> nearbyJobList;
@@ -68,6 +69,7 @@ public class DashboardActivity extends AppCompatActivity {
         initJobPostBtn();
         initMyJobsBtn();
         initViewApplicationsBtn();
+        initPaypalPaymentBtn();
 
         requestLocationPermission();
         requestNotificationPermission();
@@ -100,6 +102,7 @@ public class DashboardActivity extends AppCompatActivity {
         jobPostBtn = findViewById(R.id.postJobBtn);
         myJobsBtn = findViewById(R.id.myJobs);
         viewApplicationsBtn = findViewById(R.id.viewApplicationsBtn);
+        paypalPaymentBtn = findViewById(R.id.paypalPaymentBtn);
 
         suggestedJobsRecyclerView = findViewById(R.id.suggestedJobsRecyclerView);
         suggestedJobsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -136,6 +139,7 @@ public class DashboardActivity extends AppCompatActivity {
 
                     // if this is an employer, do not receive notifications for nearby jobs
                     AppNotificationManager.getInstance(DashboardActivity.this).unsubscribeFromNearbyJobs();
+                    paypalPaymentBtn.setVisibility(View.VISIBLE);
 
                 } else if (role == Role.EMPLOYEE) {
                     // show employee-specific UI
@@ -147,6 +151,7 @@ public class DashboardActivity extends AppCompatActivity {
 
                     // if this is an employee, receive notifications for nearby jobs
                     AppNotificationManager.getInstance(DashboardActivity.this).subscribeToNearbyJobs();
+                    paypalPaymentBtn.setVisibility(View.GONE);
                 }
             }
 
@@ -208,6 +213,11 @@ public class DashboardActivity extends AppCompatActivity {
     private void initViewApplicationsBtn() {
         viewApplicationsBtn.setOnClickListener(v -> {
             Intent intent = new Intent(DashboardActivity.this, EmployeeViewApplicationsActivity.class);
+     * method initializes the PayPal payment button to redirect to the PayPal payment page on click
+     */
+    private void initPaypalPaymentBtn() {
+        paypalPaymentBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, PayPalPaymentActivity.class);
             startActivity(intent);
         });
     }
