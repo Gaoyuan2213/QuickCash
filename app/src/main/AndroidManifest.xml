@@ -73,6 +73,9 @@
             android:name=".view.EmployerJobDetailsActivity"
             android:exported="false" />
 
+        <activity android:name=".view.EditJobActivity"
+            android:label="Edit Job Posting"/>
+
 
     </application>
 
