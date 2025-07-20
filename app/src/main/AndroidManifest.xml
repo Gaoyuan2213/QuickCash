@@ -73,6 +73,10 @@
             android:name=".view.EmployerJobDetailsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".view.EmployeeViewApplicationsActivity"
+            android:exported="false" />
+
 
     </application>
 
