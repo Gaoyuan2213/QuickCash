@@ -21,7 +21,7 @@ public final class PostJobManager {
      * interface defines callback used in postJob() method below
      */
     public interface Callback {
-        void resolve();
+        void resolve(JobData job);
         void reject(Exception e);
     }
 
@@ -68,7 +68,7 @@ public final class PostJobManager {
 
                 jobsRef.child(jobId).setValue(job)
                     .addOnSuccessListener(unused -> {
-                        callback.resolve();
+                        callback.resolve(job);
                     })
                     .addOnFailureListener(e -> {
                         callback.reject(new Exception("Failed to post job: " + e.getMessage()));

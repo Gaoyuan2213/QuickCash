@@ -12,6 +12,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.quickcash3130.R;
+import com.example.quickcash3130.controller.notification.AppNotificationManager;
+import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.userattribute.Role;
@@ -98,8 +100,29 @@ public class PostJobActivity extends AppCompatActivity {
             jobLocationData,
             new PostJobManager.Callback() {
                 @Override
-                public void resolve() {
+                public void resolve(JobData job) {
                     Toast.makeText(PostJobActivity.this, "Job posted!", Toast.LENGTH_SHORT).show();
+                    AppNotificationManager.getInstance(PostJobActivity.this)
+                        .sendNotification(PostJobActivity.this, job, new AppNotificationManager.SendCallback() {
+                            @Override
+                            public void resolve() {
+                                Toast.makeText(
+                                    PostJobActivity.this,
+                                    "Notification sent to nearby employees",
+                                    Toast.LENGTH_SHORT
+                                ).show();
+                            }
+
+                            @Override
+                            public void reject(Exception e) {
+                                Log.e(TAG, "Failed to send notification: " + e.getMessage());
+                                Toast.makeText(
+                                    PostJobActivity.this,
+                                    "Failed to send notification: " + e.getMessage(),
+                                    Toast.LENGTH_SHORT
+                                ).show();
+                            }
+                        });
                     finish();
                 }
 

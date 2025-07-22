@@ -54,7 +54,7 @@ public class PostJobUITest extends UIAutomatorTestInitializer {
             PostJobManager.Callback callback = invocation.getArgument(5);
 
             jobs.add(fakeJob);
-            callback.resolve();
+            callback.resolve(fakeJob);
 
             return null;
         }).when(mockFirebaseManager).postJob(anyString(), anyString(), anyString(), anyString(), any(), any());

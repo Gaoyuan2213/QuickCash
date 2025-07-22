@@ -11,7 +11,7 @@ import org.junit.Test;
 
 public class EmployeeNewJobNotificationTest extends ApplicationTestInitializer {
     @Override
-    protected void defineMocks() { }
+    protected void defineMocks() { /* no extra mock initiation necessary */ }
 
     @Test
     public void employeeNewJobNotificationReceiveWhenNearbyTest() {
@@ -20,7 +20,7 @@ public class EmployeeNewJobNotificationTest extends ApplicationTestInitializer {
 
         assertTrue(
             "Job should be considered nearby",
-            AppNotificationManager.getInstance().isNearby(null, nearbyJobLocation)
+            AppNotificationManager.getInstance(null).isNearby(null, nearbyJobLocation)
         );
     }
 
@@ -31,7 +31,7 @@ public class EmployeeNewJobNotificationTest extends ApplicationTestInitializer {
 
         assertFalse(
             "Job should not be considered nearby",
-            AppNotificationManager.getInstance().isNearby(null, nearbyJobLocation)
+            AppNotificationManager.getInstance(null).isNearby(null, nearbyJobLocation)
         );
     }
 }

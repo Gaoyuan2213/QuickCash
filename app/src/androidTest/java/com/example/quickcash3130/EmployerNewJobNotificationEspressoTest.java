@@ -6,11 +6,16 @@ import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withSubstring;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.times;
 
 import androidx.test.core.app.ActivityScenario;
 
+import com.example.quickcash3130.controller.firebase.PostJobManager;
 import com.example.quickcash3130.initializer.EspressoTestInitializer;
+import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.userattribute.Role;
 import com.example.quickcash3130.view.PostJobActivity;
 
@@ -25,6 +30,23 @@ public class EmployerNewJobNotificationEspressoTest extends EspressoTestInitiali
     @Override
     protected void defineMocks() {
         defineLoggedIn(Role.EMPLOYER);
+
+        // call the callback with the constructed job when posted
+        Mockito.doAnswer(invocation -> {
+            JobData fakeJob = JobData.newJobData(
+                "fakeJobId",
+                FAKE_USER_ID,
+                invocation.getArgument(0),
+                invocation.getArgument(1),
+                invocation.getArgument(2),
+                invocation.getArgument(3),
+                invocation.getArgument(4)
+            ).unwrap();
+            PostJobManager.Callback callback = invocation.getArgument(5);
+            callback.resolve(fakeJob);
+
+            return null;
+        }).when(mockFirebaseManager).postJob(anyString(), anyString(), anyString(), anyString(), any(), any());
     }
 
     @Override
@@ -52,6 +74,19 @@ public class EmployerNewJobNotificationEspressoTest extends EspressoTestInitiali
         onView(withSubstring("Add my location"))
             .perform(click());
 
-        Mockito.verify(mockAppNotificationManager, times(1)).sendNotification();
+        onView(withSubstring("Post Job"))
+            .perform(click());
+
+        Mockito.verify(mockAppNotificationManager, times(1)).sendNotification(
+            any(),
+            argThat(job ->
+                job.getTitle().equals("Software Developer") &&
+                job.getDescription().equals("You will be developing") &&
+                job.getCategory().equals("IT") &&
+                job.getDuration().equals("4 months") &&
+                job.getLocationName().equals(FAKE_LOCATION.getName())
+            ),
+            any()
+        );
     }
 }
