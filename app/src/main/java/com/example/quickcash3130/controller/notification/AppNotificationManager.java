@@ -71,6 +71,13 @@ public class AppNotificationManager {
      * @return true if the job is considered nearby to the user
      */
     public boolean isNearby(Context context, LocationData jobLocation) {
-        return false;
+        // get the user's current location, returning if none if found
+        LocationData currLocation = LocationPermissionManager.getInstance(context).getLocationLastFound();
+        if (currLocation == null) { return false; }
+
+        // calculate if the distance is below the maximum threshold of being considered nearby
+        double distanceKm = LocationConverterManager
+                .calculateDistanceKm(currLocation.getLatLng(), jobLocation.getLatLng());
+        return distanceKm <= LOCATION_NEARBY_MAX_DISTANCE_KM;
     }
 }
