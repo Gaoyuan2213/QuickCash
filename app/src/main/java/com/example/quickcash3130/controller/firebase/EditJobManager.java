@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.LocationData;
-import com.example.quickcash3130.util.rusttype.Result;
+import com.example.quickcash3130.util.rusttype.Result; // Ensure this import is correct
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -22,8 +22,18 @@ import java.util.Map;
 public final class EditJobManager {
 
     private EditJobManager() {
-
+        // Private constructor to prevent instantiation, as it's a utility class
     }
+
+    // Callbacks might be defined here OR in FirebaseManager.
+    // If they are only used by FirebaseManager's new instance methods,
+    // they could solely reside in FirebaseManager.
+    // If other classes might hypothetically use EditJobManager statically AND need these,
+    // then keeping them here and also in FirebaseManager (or having FirebaseManager refer to them as EditJobManager.FetchJobsCallback) is fine.
+    // For the current approach, if FirebaseManager defines them, these can potentially be removed from here
+    // IF AND ONLY IF no other class directly calls EditJobManager.getJobsForCurrentEmployer and needs this specific interface definition.
+    // To be safe and less coupled, it's often better if the component providing the async operation also defines its callback.
+    // So, keeping them here is a robust choice. FirebaseManager can then choose to redefine them for its own API contract if preferred.
 
     public interface FetchJobsCallback {
         void onSuccess(List<JobData> jobs);
@@ -64,7 +74,6 @@ public final class EditJobManager {
                             @Nullable LocationData location = jobSnapshot.child("location").getValue(LocationData.class);
 
                             if (firebaseKey != null && jobEmployerId != null) {
-                                // JobData.newJobData returns Result<JobData> as per your JobData class
                                 Result<JobData> maybeJob = JobData.newJobData(
                                         firebaseKey,
                                         jobEmployerId,
@@ -75,8 +84,8 @@ public final class EditJobManager {
                                         location
                                 );
 
-                                if (maybeJob.isOk()) { // Using isOk() from your Result class
-                                    jobsList.add(maybeJob.unwrap()); // Using unwrap() from your Result class
+                                if (maybeJob.isOk()) {
+                                    jobsList.add(maybeJob.unwrap());
                                 } else {
                                     System.err.println("Skipping job due to creation error: " + firebaseKey + " - " + (maybeJob.getError() != null ? maybeJob.getError().getMessage() : "Unknown error"));
                                 }
@@ -123,10 +132,9 @@ public final class EditJobManager {
                                 location
                         );
 
-                        if (maybeJob.isOk()) { // Using isOk()
-                            callback.onSuccess(maybeJob.unwrap()); // Using unwrap()
+                        if (maybeJob.isOk()) {
+                            callback.onSuccess(maybeJob.unwrap());
                         } else {
-                            // Using getError() from your Result class
                             callback.onFailure(maybeJob.getError() != null ? maybeJob.getError() : new Exception("Failed to create JobData for job ID: " + jobIdToFetch));
                         }
                     } else {
@@ -144,7 +152,6 @@ public final class EditJobManager {
         });
     }
 
-    // updateJob method remains the same as it does not directly use JobData.newJobData()
     public static void updateJob(String jobIdToUpdate, Map<String, Object> updatedJobDataMap, String originalEmployerId, UpdateJobCallback callback) {
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
         if (currentUser == null) {

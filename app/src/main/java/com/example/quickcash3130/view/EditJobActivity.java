@@ -12,6 +12,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.quickcash3130.R;
+// Import FirebaseManager
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
+// EditJobManager import is still needed for its Callbacks
 import com.example.quickcash3130.controller.firebase.EditJobManager;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.example.quickcash3130.model.JobData;
@@ -40,10 +43,16 @@ public class EditJobActivity extends AppCompatActivity {
     private String originalEmployerId; // To authorize the update
     private JobData currentJobData; // To hold the fetched job data
 
+    // Add an instance of FirebaseManager
+    private FirebaseManager firebaseManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edit_job);
+
+        // Initialize FirebaseManager
+        firebaseManager = FirebaseManager.getInstance();
 
         titleEditText = findViewById(R.id.editJobTitleEditText);
         descriptionEditText = findViewById(R.id.editJobDescriptionEditText);
@@ -75,7 +84,9 @@ public class EditJobActivity extends AppCompatActivity {
 
     private void fetchJobDetails() {
         showLoading(true);
-        EditJobManager.getJobDetails(currentJobId, new EditJobManager.FetchJobDetailsCallback() {
+        // Use FirebaseManager instance to call getJobDetails
+        // The callback type is now EditJobManager.FetchJobDetailsCallback
+        firebaseManager.getJobDetails(currentJobId, new EditJobManager.FetchJobDetailsCallback() {
             @Override
             public void onSuccess(JobData job) {
                 currentJobData = job; // Store for comparison and access to original data
@@ -133,14 +144,8 @@ public class EditJobActivity extends AppCompatActivity {
         updatedJobDataMap.put("category", category);
         updatedJobDataMap.put("duration", duration);
 
-        // Handle location update
-        // If location name is cleared, we might want to remove location data.
-        // If it's changed, we geocode it.
-        // If it's the same as currentJobData.getLocation().getName(), we might not need to update it unless coordinates are missing.
-
         LocationData newLocationData = null;
         if (!TextUtils.isEmpty(locationName)) {
-            // Check if location name actually changed from the original to avoid unnecessary geocoding
             boolean locationNameChanged = currentJobData == null || currentJobData.getLocation() == null ||
                     !locationName.equals(currentJobData.getLocation().getName());
 
@@ -153,14 +158,12 @@ public class EditJobActivity extends AppCompatActivity {
                     Toast.makeText(this, "Could not find coordinates for location: " + locationName + ". Please check the name or leave it blank.", Toast.LENGTH_LONG).show();
                     locationNameEditText.setError("Invalid location name");
                     locationNameEditText.requestFocus();
-                    return; // Stop update if location is invalid and was entered
+                    return;
                 }
             } else if (currentJobData != null && currentJobData.getLocation() != null) {
-                // Location name didn't change, use existing location data
                 newLocationData = currentJobData.getLocation();
             }
         }
-        // If locationName is empty, newLocationData will be null, and "location" will be set to null in Firebase.
         updatedJobDataMap.put("location", newLocationData);
 
 
@@ -171,8 +174,9 @@ public class EditJobActivity extends AppCompatActivity {
             return;
         }
 
-
-        EditJobManager.updateJob(currentJobId, updatedJobDataMap, originalEmployerId, new EditJobManager.UpdateJobCallback() {
+        // Use FirebaseManager instance to call updateJob
+        // The callback type is now EditJobManager.UpdateJobCallback
+        firebaseManager.updateJob(currentJobId, updatedJobDataMap, originalEmployerId, new EditJobManager.UpdateJobCallback() {
             @Override
             public void onSuccess() {
                 showLoading(false);
