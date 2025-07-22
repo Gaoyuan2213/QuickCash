@@ -66,7 +66,7 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
         FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
             public void resolve(List<JobData> jobs) {
-                JobApplicationsManager.getEmployeeJobApplications(new JobApplicationsManager.GetCallback() {
+                FirebaseManager.getInstance().getEmployeeJobApplications(new JobApplicationsManager.GetCallback() {
                     @Override
                     public void resolve(List<JobApplicationData> applications) {
                         jobList.clear();
