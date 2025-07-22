@@ -10,6 +10,7 @@ import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.controller.notification.AppNotificationManager;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.LocationData;
@@ -31,6 +32,7 @@ import java.util.List;
 public abstract class ApplicationTestInitializer {
     protected FirebaseManager mockFirebaseManager;
     protected LocationPermissionManager mockLocationPermissionManager;
+    protected AppNotificationManager mockAppNotificationManager;
 
 
     // fake user data
@@ -157,6 +159,9 @@ public abstract class ApplicationTestInitializer {
         mockLocationPermissionManager = Mockito.mock(LocationPermissionManager.class);
         LocationPermissionManager.setInstanceToMock(mockLocationPermissionManager);
 
+        mockAppNotificationManager = Mockito.mock(AppNotificationManager.class);
+        AppNotificationManager.setInstanceToMock(mockAppNotificationManager);
+
         // define the user to be logged out at default
         defineLoggedOut();
 
@@ -171,6 +176,7 @@ public abstract class ApplicationTestInitializer {
     public final void tearDownMocks() {
         FirebaseManager.dropInstance();
         LocationPermissionManager.dropInstance();
+        AppNotificationManager.dropInstance();
     }
 
     /**
