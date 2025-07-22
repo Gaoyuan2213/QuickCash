@@ -20,7 +20,7 @@ import org.mockito.Mockito;
 /**
  * test class tests if the notification feature for newly posted nearby jobs is functioning
  */
-public class NewJobNotificationEspressoTest extends EspressoTestInitializer<PostJobActivity> {
+public class EmployerNewJobNotificationEspressoTest extends EspressoTestInitializer<PostJobActivity> {
 
     @Override
     protected void defineMocks() {
@@ -36,7 +36,7 @@ public class NewJobNotificationEspressoTest extends EspressoTestInitializer<Post
      * test checks if posting a job correctly sends a notification to nearby employees
      */
     @Test
-    public void newJobNotificationTest() {
+    public void newJobNotificationSendTest() {
         onView(withId(R.id.inputTitle))
             .perform(typeText("Software Developer"));
 

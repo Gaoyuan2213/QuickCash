@@ -1,5 +1,11 @@
 package com.example.quickcash3130.controller.notification;
 
+import android.content.Context;
+
+import com.example.quickcash3130.controller.location.LocationConverterManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
+import com.example.quickcash3130.model.LocationData;
+
 /**
  * manager class handles logic to send and listen to notifications
  * it uses a singleton system, in order to work with mocking for tests
@@ -7,6 +13,7 @@ package com.example.quickcash3130.controller.notification;
 public class AppNotificationManager {
     private static AppNotificationManager instance;
 
+    private static final double LOCATION_NEARBY_MAX_DISTANCE_KM = 20; // max 'nearby' distance is 20 km away
 
     private AppNotificationManager() {
         // private constructor
@@ -16,7 +23,7 @@ public class AppNotificationManager {
      * method gets the singleton instance, creating a new one if not already instantiated
      * @return the instance of the singleton
      */
-    public AppNotificationManager getInstance() {
+    public static AppNotificationManager getInstance() {
         if (instance == null) {
             instance = new AppNotificationManager();
         }
@@ -53,5 +60,17 @@ public class AppNotificationManager {
      */
     public void listenForNotification() {
 
+    }
+
+
+    /**
+     * method determines if a job is nearby to the user, by calculating the distance between the two
+     * @param context the context from which the calculation is being conducted
+     *                this is needed to determine the location of the user
+     * @param jobLocation the location of the job
+     * @return true if the job is considered nearby to the user
+     */
+    public boolean isNearby(Context context, LocationData jobLocation) {
+        return false;
     }
 }
