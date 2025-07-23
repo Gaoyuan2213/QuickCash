@@ -1,5 +1,6 @@
 package com.example.quickcash3130;
 
+import static androidx.test.espresso.Espresso.closeSoftKeyboard;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
@@ -70,6 +71,8 @@ public class EmployerNewJobNotificationEspressoTest extends EspressoTestInitiali
 
         onView(withId(R.id.inputDuration))
             .perform(typeText("4 months"));
+
+        closeSoftKeyboard();
 
         onView(withSubstring("Add my location"))
             .perform(click());
