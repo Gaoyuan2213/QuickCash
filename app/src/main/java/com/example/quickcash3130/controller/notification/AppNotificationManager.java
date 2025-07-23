@@ -254,6 +254,8 @@ public class AppNotificationManager {
      * @return true if the job is considered nearby to the user
      */
     public boolean isNearby(Context context, LocationData jobLocation) {
+        if (jobLocation == null) { return false; }
+
         // get the user's current location, returning if none if found
         LocationData currLocation = LocationPermissionManager.getInstance(context).getLocationLastFound();
         if (currLocation == null) { return false; }

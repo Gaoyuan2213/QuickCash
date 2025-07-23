@@ -1,7 +1,5 @@
 package com.example.quickcash3130.view;
 
-import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
-
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -62,6 +60,11 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             jobOis.close();
         } catch (Exception e) {
             Log.e("NotificationReceived", "Failed to parse job data");
+            return;
+        }
+
+        if (!AppNotificationManager.getInstance(this).isNearby(this, job.getLocation())) {
+            Log.d("NotificationReceived", "Notification for job that is not nearby");
             return;
         }
 
