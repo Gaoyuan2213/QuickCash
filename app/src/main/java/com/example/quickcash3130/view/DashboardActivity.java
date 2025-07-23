@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.R;
 import com.example.quickcash3130.adapter.JobAdapter;
+import com.example.quickcash3130.controller.notification.AppNotificationManager;
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.model.userattribute.Role;
 import com.example.quickcash3130.model.JobData;
@@ -62,6 +63,7 @@ public class DashboardActivity extends AppCompatActivity {
         initMyJobsBtn();
 
         requestLocationPermission();
+        requestNotificationPermission();
     }
 
     @Override
@@ -123,12 +125,18 @@ public class DashboardActivity extends AppCompatActivity {
                     jobPostBtn.setVisibility(View.VISIBLE);
                     myJobsBtn.setVisibility(View.VISIBLE);
 
+                    // if this is an employer, do not receive notifications for nearby jobs
+                    AppNotificationManager.getInstance(DashboardActivity.this).unsubscribeFromNearbyJobs();
+
                 } else if (role == Role.EMPLOYEE) {
                     // show employee-specific UI
                     suggestedJobsContainer.setVisibility(View.VISIBLE);
                     jobSearchBtn.setVisibility(View.VISIBLE);
                     jobPostBtn.setVisibility(View.GONE);
                     myJobsBtn.setVisibility(View.GONE);
+
+                    // if this is an employee, receive notifications for nearby jobs
+                    AppNotificationManager.getInstance(DashboardActivity.this).subscribeToNearbyJobs();
                 }
             }
 
@@ -252,6 +260,16 @@ public class DashboardActivity extends AppCompatActivity {
                 suggestedJobsStatus.setText("Location permission is needed to see nearby job suggestions");
             }
         });
+    }
+
+    /**
+     * method sets up the permission request to receive notifications
+     * the dashboard is the entrypoint activity, so get permission and begin listening for notifications here
+     * while ideally this should only be shown for employees since employers do not receive notifications,
+     *    this has to be called in onCreate(), and so this is the best compromise
+     */
+    private void requestNotificationPermission() {
+        AppNotificationManager.getInstance(this).requestPermission(this);
     }
 
     /**

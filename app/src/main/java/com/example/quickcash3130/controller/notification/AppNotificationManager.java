@@ -1,7 +1,14 @@
 package com.example.quickcash3130.controller.notification;
 
+import android.Manifest;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.util.Log;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -18,8 +25,10 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.io.ObjectOutputStream;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -33,14 +42,15 @@ import java.util.concurrent.Executors;
 public class AppNotificationManager {
     private static AppNotificationManager instance;
 
-    private RequestQueue requestQueue; //provided by volley library to make a network request
+    private final RequestQueue requestQueue; //provided by volley library to make a network request
 
     private static final String CREDENTIALS_FILE_PATH = "key.json";
     //provided by google for sending the notification
     private static final String PUSH_NOTIFICATION_ENDPOINT = "https://fcm.googleapis.com/v1/projects/quick-cash-3130/messages:send";
     // the unique topic where nearby job notifications are sent
-    private static final String NEARBY_JOB_NOTIFICATION_TOPIC = "nearby-jobs";
     private static final double LOCATION_NEARBY_MAX_DISTANCE_KM = 20; // max 'nearby' distance is 20 km away
+
+    public static final String NEARBY_JOB_NOTIFICATION_TOPIC = "nearby-jobs";
 
 
     // private constructor
@@ -76,6 +86,19 @@ public class AppNotificationManager {
         instance = null;
     }
 
+
+    /**
+     * method requests the user for permission to enable notifications if not yet granted
+     * MUST be called in onCreate, otherwise will crash
+     * @param activity a reference to the calling activity
+     */
+    public void requestPermission(AppCompatActivity activity) {
+        if (ContextCompat.checkSelfPermission(activity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+
+            ActivityResultLauncher<String> permissionRequestLauncher = activity.registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> { });
+            permissionRequestLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+    }
 
     /**
      * interface defines listener that is used in getAccessToken() method below
@@ -123,8 +146,18 @@ public class AppNotificationManager {
         notificationJSONBody.put("body", "A new job is created in your area.");
 
         JSONObject dataJSONBody = new JSONObject();
-        dataJSONBody.put("jobLocation", job.getLocationName());
-        dataJSONBody.put("job_id", job.getJobId());
+        try {
+            // encode the serializable job data into a string
+            ByteArrayOutputStream jobBaos = new ByteArrayOutputStream();
+            ObjectOutputStream jobOos = new ObjectOutputStream(jobBaos);
+            jobOos.writeObject(job);
+            String jobString = Base64.getEncoder().encodeToString(jobBaos.toByteArray());
+            dataJSONBody.put("job", jobString);
+            jobBaos.close();
+            jobOos.close();
+        } catch (Exception e) {
+            throw new JSONException("Unable to serialize job data");
+        }
 
         JSONObject messageJSONBody = new JSONObject();
         messageJSONBody.put("topic", NEARBY_JOB_NOTIFICATION_TOPIC);
@@ -155,36 +188,37 @@ public class AppNotificationManager {
      * @param job the job that has been newly posted
      */
     public void sendNotification(Context context, JobData job, SendCallback callback) {
+        JSONObject newJobNotificationBody;
+        try {
+            newJobNotificationBody = createNewJobNotificationBody(job);
+        } catch (JSONException e) {
+            callback.reject(e);
+            return;
+        }
+
         getAccessToken(context, new AccessTokenListener() {
             @Override
             public void onAccessTokenReceived(String authToken) {
-                try {
-                    JSONObject newJobNotificationBody = createNewJobNotificationBody(job);
+                // Create the request
+                JsonObjectRequest request = new JsonObjectRequest(
+                        Request.Method.POST,
+                        PUSH_NOTIFICATION_ENDPOINT,
+                        newJobNotificationBody,
+                        response -> callback.resolve(),
+                        callback::reject
+                ) {
+                    @Override
+                    public Map<String, String> getHeaders() throws AuthFailureError {
+                        Map<String, String> headers = new HashMap<>();
+                        headers.put("Content-Type", "application/json; charset=UTF-8");
+                        headers.put("Authorization", "Bearer " + authToken);
+                        Log.d("NotificationHeaders", "Headers: " + headers.toString());
+                        return headers;
+                    }
+                };
 
-                    // Create the request
-                    JsonObjectRequest request = new JsonObjectRequest(
-                            Request.Method.POST,
-                            PUSH_NOTIFICATION_ENDPOINT,
-                            newJobNotificationBody,
-                            response -> callback.resolve(),
-                            callback::reject
-                    ) {
-                        @Override
-                        public Map<String, String> getHeaders() throws AuthFailureError {
-                            Map<String, String> headers = new HashMap<>();
-                            headers.put("Content-Type", "application/json; charset=UTF-8");
-                            headers.put("Authorization", "Bearer " + authToken);
-                            Log.d("NotificationHeaders", "Headers: " + headers.toString());
-                            return headers;
-                        }
-                    };
-
-                    // Add the request to the queue
-                    requestQueue.add(request);
-
-                } catch (JSONException e) {
-                    callback.reject(e);
-                }
+                // Add the request to the queue
+                requestQueue.add(request);
             }
 
             @Override
@@ -198,8 +232,17 @@ public class AppNotificationManager {
     /**
      * method listens for any notifications, informing the user if it is for a nearby job
      */
-    public void listenForNotification() {
+    public void subscribeToNearbyJobs() {
+        Log.d("AA", "Listening");
         FirebaseMessaging.getInstance().subscribeToTopic(NEARBY_JOB_NOTIFICATION_TOPIC);
+    }
+
+    /**
+     * method stops listening for any notifications
+     */
+    public void unsubscribeFromNearbyJobs() {
+        Log.d("AA", "Not Listening!");
+        FirebaseMessaging.getInstance().unsubscribeFromTopic(NEARBY_JOB_NOTIFICATION_TOPIC);
     }
 
 
