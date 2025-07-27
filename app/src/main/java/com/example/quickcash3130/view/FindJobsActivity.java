@@ -2,8 +2,10 @@ package com.example.quickcash3130.view;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,6 +24,7 @@ import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.example.quickcash3130.util.JobDistanceSortKey;
+import com.google.android.gms.common.util.ArrayUtils;
 import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
@@ -34,7 +37,7 @@ import java.util.List;
  */
 public class FindJobsActivity extends AppCompatActivity {
 
-    private EditText findJobsCategoryText;
+    private Spinner findJobsCategorySelect;
     private EditText findJobsLocationText;
     private EditText findJobsKeywordsText;
     private Button findJobsSubmitBtn;
@@ -46,6 +49,8 @@ public class FindJobsActivity extends AppCompatActivity {
     private LatLng userLatLng; // the location of the user most recently detected, used for sorting
     private String userLocationName; // the name of the user's location, used for 'use your location' button
     private boolean hasConductedSearch = false; // when false, no jobs nor job count message should appear
+
+    private static final String CATEGORY_NO_FILTER_TEXT = "Any";
     private static final double LOCATION_FILTER_MAX_DISTANCE_KM = 20; // max distance is 20 km away
 
     @Override
@@ -96,12 +101,19 @@ public class FindJobsActivity extends AppCompatActivity {
      * method initializes the local fields to the respective views on the activity
      */
     private void getViewElements() {
-        findJobsCategoryText = findViewById(R.id.findJobsCategoryText);
+        findJobsCategorySelect = findViewById(R.id.findJobsCategorySelect);
         findJobsLocationText = findViewById(R.id.findJobsLocationText);
         findJobsKeywordsText = findViewById(R.id.findJobsKeywordsText);
         findJobsSubmitBtn = findViewById(R.id.findJobsSubmitBtn);
         findJobsUseYourLocationBtn = findViewById(R.id.findJobsUseYourLocationBtn);
         findJobsCountDesc = findViewById(R.id.findJobsCountDesc);
+
+        CharSequence[] categories = getResources().getStringArray(R.array.categories);
+        categories = ArrayUtils.concat(new String[] { CATEGORY_NO_FILTER_TEXT }, categories);
+        ArrayAdapter<CharSequence> categoriesAdapter =
+            new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
+        categoriesAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        findJobsCategorySelect.setAdapter(categoriesAdapter);
 
         recyclerView = findViewById(R.id.jobRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -117,8 +129,8 @@ public class FindJobsActivity extends AppCompatActivity {
      */
     private void initFindJobsSubmitBtn() {
         findJobsSubmitBtn.setOnClickListener(v -> {
-            String category = findJobsCategoryText.getText().toString().trim();
-            if (category.isBlank()) { category = null; }
+            String category = findJobsCategorySelect.getSelectedItem().toString().trim();
+            if (category.equals(CATEGORY_NO_FILTER_TEXT)) { category = null; }
 
             String location = findJobsLocationText.getText().toString().trim();
             if (location.isBlank()) { location = null; }
