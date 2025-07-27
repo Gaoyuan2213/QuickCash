@@ -22,6 +22,7 @@ public class JobData implements Serializable {
     private final @NonNull String category;
     private final @NonNull String duration;
     private final LocationData location;
+    private final long timestamp;
 
     public JobData() {
         // Required by Firebase
@@ -32,6 +33,7 @@ public class JobData implements Serializable {
         this.category = "";
         this.duration = "";
         this.location = null;
+        this.timestamp = 0;
     }
 
     // private constructor for use in factory method
@@ -52,6 +54,7 @@ public class JobData implements Serializable {
         this.category = category;
         this.duration = duration;
         this.location = location;
+        this.timestamp = System.currentTimeMillis();
     }
 
     /**
@@ -123,6 +126,12 @@ public class JobData implements Serializable {
      * @return the instance's location.
      */
     public LocationData getLocation() { return location; }
+
+    /**
+     * Returns the instance's timestamp.
+     * @return the instance's timestamp.
+     */
+    public long getTimestamp() { return timestamp; }
 
     /**
      * method returns the latitude-longitude coordinate of the job as a LatLng object
