@@ -1,5 +1,10 @@
 package com.example.quickcash3130.controller.firebase;
 
+// Add these imports if they are not already there
+import com.example.quickcash3130.model.JobData;
+import java.util.List;
+import java.util.Map;
+
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.model.userattribute.Email;
 import com.example.quickcash3130.model.userattribute.Password;
@@ -56,11 +61,11 @@ public class FirebaseManager {
      * @param callback the callback that is called after the registration either succeeds or fails
      */
     public void register(
-        Email email,
-        Password password,
-        Username username,
-        Role role,
-        RegisterManager.Callback callback
+            Email email,
+            Password password,
+            Username username,
+            Role role,
+            RegisterManager.Callback callback // Assuming this callback is correctly defined in RegisterManager
     ) {
 
         RegisterManager.register(email, password, username, role, callback);
@@ -73,7 +78,7 @@ public class FirebaseManager {
      * @param password the password of the user
      * @param callback the callback which is called after the sign in either succeeds or fails
      */
-    public void signIn(Email email, Password password, SignInManager.Callback callback) {
+    public void signIn(Email email, Password password, SignInManager.Callback callback) { // Assuming this callback is correctly defined in SignInManager
         SignInManager.signIn(email, password, callback);
     }
 
@@ -119,7 +124,7 @@ public class FirebaseManager {
      * Gets specified user and executes passed callback on the data.
      * @param callback The callback which is the function that will run on the supplied user data.
      */
-    public void getUser(UserManager.Callback callback) {
+    public void getUser(UserManager.Callback callback) { // Assuming this callback is correctly defined in UserManager
         UserManager.getUser(callback);
     }
 
@@ -129,7 +134,7 @@ public class FirebaseManager {
      * @param role the role to set the user to
      * @param callback the callback that is called when either the set succeeds or fails
      */
-    public void setUserRole(Role role, SetUserRoleManager.Callback callback) {
+    public void setUserRole(Role role, SetUserRoleManager.Callback callback) { // Assuming this callback is correctly defined in SetUserRoleManager
         SetUserRoleManager.setUserRole(role, callback);
     }
 
@@ -139,7 +144,7 @@ public class FirebaseManager {
      * @param password the new password to change the user's password to
      * @param callback the callback that is called when the set either succeeds or fails
      */
-    public void setPassword(Password password, SetPasswordManager.Callback callback) {
+    public void setPassword(Password password, SetPasswordManager.Callback callback) { // Assuming this callback is correctly defined in SetPasswordManager
         SetPasswordManager.setPassword(password, callback);
     }
 
@@ -153,12 +158,12 @@ public class FirebaseManager {
      * @param callback the callback that is called when the posting either succeeds or fails
      */
     public void postJob(
-        String title,
-        String description,
-        String category,
-        String duration,
-        LocationData location,
-        PostJobManager.Callback callback
+            String title,
+            String description,
+            String category,
+            String duration,
+            LocationData location,
+            PostJobManager.Callback callback
     ) {
 
         PostJobManager.postJob(title, description, category, duration, location, callback);
@@ -169,7 +174,7 @@ public class FirebaseManager {
      * method finds all jobs from Firebase
      * @param callback the callback that is called after the jobs are successfully fetched, or fails
      */
-    public void findJobs(FindJobsManager.Callback callback) {
+    public void findJobs(FindJobsManager.Callback callback) { // Assuming this callback is correctly defined in FindJobsManager
         FindJobsManager.findJobs(callback);
     }
 
@@ -180,7 +185,7 @@ public class FirebaseManager {
      * @param message the message that is sent to the employer alongside the application
      * @param callback the callback that is called when application submission either succeeds or fails
      */
-    public void applyForJob(String jobId, String message, ApplyForJobManager.Callback callback) {
+    public void applyForJob(String jobId, String message, ApplyForJobManager.Callback callback) { // Assuming this callback is correctly defined in ApplyForJobManager
         ApplyForJobManager.applyForJob(jobId, message, callback);
     }
 
@@ -189,7 +194,7 @@ public class FirebaseManager {
      * method gets all job applications that the user has applied for, if they are an employee
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public void getEmployeeJobApplications(JobApplicationsManager.GetCallback callback) {
+    public void getEmployeeJobApplications(JobApplicationsManager.GetCallback callback) { // Assuming this callback is correctly defined in JobApplicationsManager
         JobApplicationsManager.getEmployeeJobApplications(callback);
     }
 
@@ -199,7 +204,7 @@ public class FirebaseManager {
      * @param jobId the ID of the job to fetch the applications for
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public void getJobJobApplications(String jobId, JobApplicationsManager.GetCallback callback) {
+    public void getJobJobApplications(String jobId, JobApplicationsManager.GetCallback callback) { // Assuming this callback is correctly defined in JobApplicationsManager
         JobApplicationsManager.getJobJobApplications(jobId, callback);
     }
 
@@ -210,7 +215,50 @@ public class FirebaseManager {
      * @param status the new status of the application
      * @param callback the callback that is called when the set either succeeds or fails
      */
-    public void setApplicationStatus(String applicationId, String status, JobApplicationsManager.SetCallback callback) {
+    public void setApplicationStatus(String applicationId, String status, JobApplicationsManager.SetCallback callback) { // Assuming this callback is correctly defined in JobApplicationsManager
         JobApplicationsManager.setApplicationStatus(applicationId, status, callback);
     }
+
+
+
+    /**
+     * Fetches jobs for the current employer.
+     * This method is an instance method in FirebaseManager that delegates
+     * to the static method in EditJobManager.
+     *
+     * @param callback The callback to be invoked with the result.
+     *                 This should be of type EditJobManager.FetchJobsCallback.
+     */
+    public void getJobsForCurrentEmployer(EditJobManager.FetchJobsCallback callback) {
+        EditJobManager.getJobsForCurrentEmployer(callback);
+    }
+
+    /**
+     * Fetches details for a specific job.
+     * This method is an instance method in FirebaseManager that delegates
+     * to the static method in EditJobManager.
+     *
+     * @param jobIdToFetch The ID of the job to fetch.
+     * @param callback     The callback to be invoked with the result.
+     *                     This should be of type EditJobManager.FetchJobDetailsCallback.
+     */
+    public void getJobDetails(String jobIdToFetch, EditJobManager.FetchJobDetailsCallback callback) {
+        EditJobManager.getJobDetails(jobIdToFetch, callback);
+    }
+
+    /**
+     * Updates an existing job.
+     * This method is an instance method in FirebaseManager that delegates
+     * to the static method in EditJobManager.
+     *
+     * @param jobIdToUpdate        The ID of the job to update.
+     * @param updatedJobDataMap    A map containing the fields to update and their new values.
+     * @param originalEmployerId   The ID of the employer who originally posted the job (for authorization).
+     * @param callback             The callback to be invoked upon completion.
+     *                             This should be of type EditJobManager.UpdateJobCallback.
+     */
+    public void updateJob(String jobIdToUpdate, Map<String, Object> updatedJobDataMap, String originalEmployerId, EditJobManager.UpdateJobCallback callback) {
+        EditJobManager.updateJob(jobIdToUpdate, updatedJobDataMap, originalEmployerId, callback);
+    }
+
 }
