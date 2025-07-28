@@ -41,8 +41,8 @@ public class PostJobActivity extends AppCompatActivity {
     private ActivityResultLauncher<String[]> permissionRequestLauncher;
 
     private static final String TAG = "PostJobActivity";
-    ActivityResultLauncher<Intent> launcher;
     private static final String CATEGORY_EMPTY_TEXT = "Select a Category";
+    ActivityResultLauncher<Intent> launcher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +65,7 @@ public class PostJobActivity extends AppCompatActivity {
         categoriesAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         inputCategory.setAdapter(categoriesAdapter);
 
+        search = findViewById(R.id.SearchLocation);
         postJobBtn.setOnClickListener(v -> postJobToFirebase());
         btnAddLocation.setOnClickListener(v -> addCurrentLocation());
         setSearchingMaps();
