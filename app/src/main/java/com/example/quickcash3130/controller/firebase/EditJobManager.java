@@ -24,17 +24,6 @@ public final class EditJobManager {
     private EditJobManager() {
         // Private constructor to prevent instantiation, as it's a utility class
     }
-
-    // Callbacks might be defined here OR in FirebaseManager.
-    // If they are only used by FirebaseManager's new instance methods,
-    // they could solely reside in FirebaseManager.
-    // If other classes might hypothetically use EditJobManager statically AND need these,
-    // then keeping them here and also in FirebaseManager (or having FirebaseManager refer to them as EditJobManager.FetchJobsCallback) is fine.
-    // For the current approach, if FirebaseManager defines them, these can potentially be removed from here
-    // IF AND ONLY IF no other class directly calls EditJobManager.getJobsForCurrentEmployer and needs this specific interface definition.
-    // To be safe and less coupled, it's often better if the component providing the async operation also defines its callback.
-    // So, keeping them here is a robust choice. FirebaseManager can then choose to redefine them for its own API contract if preferred.
-
     public interface FetchJobsCallback {
         void onSuccess(List<JobData> jobs);
         void onFailure(Exception e);

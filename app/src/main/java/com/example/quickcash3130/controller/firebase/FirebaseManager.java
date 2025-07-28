@@ -13,10 +13,6 @@ import com.example.quickcash3130.model.userattribute.Username;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-// Make sure EditJobManager is imported if it's in the same package,
-// or use the fully qualified name for its callbacks.
-// import com.example.quickcash3130.controller.firebase.EditJobManager; // Assuming same package
-
 /**
  * class is a singleton-based class that encapsulates Firebase logic,
  *    and works with mocking so that tests can bypass access to the Firebase
@@ -24,12 +20,6 @@ import com.google.firebase.auth.FirebaseUser;
 public class FirebaseManager {
 
     private static FirebaseManager instance; // the instance of the singleton
-
-    // --- REMOVED: Callback definitions are now taken from EditJobManager ---
-    // public interface FetchJobsCallback { ... }
-    // public interface FetchJobDetailsCallback { ... }
-    // public interface UpdateJobCallback { ... }
-    // ---
 
     private FirebaseManager() {
         // private constructor
@@ -173,7 +163,7 @@ public class FirebaseManager {
             String category,
             String duration,
             LocationData location,
-            PostJobManager.Callback callback // Assuming this callback is correctly defined in PostJobManager
+            PostJobManager.Callback callback
     ) {
 
         PostJobManager.postJob(title, description, category, duration, location, callback);

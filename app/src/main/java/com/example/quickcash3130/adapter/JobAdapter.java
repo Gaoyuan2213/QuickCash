@@ -61,6 +61,11 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     }
 
     /**
+     * * This method is a constructor for the JobAdapter including the location.
+     *      * @param jobList    A list of the jobs for use in this adapter.
+     *      * @param context    The android context to be passed to the adapter.
+     *      * @param userRole   The role of the user associated with this adapter.
+     *      * @param userLatLng The location of the user assocaited with this adapter.
      * Constructor for display with user location.
      */
     public JobAdapter(List<JobData> jobList, Context context, LatLng userLatLng, Role userRole) {
@@ -104,7 +109,7 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull JobViewHolder holder, int position) {
-        final JobData job = jobList.get(position);
+        final JobData job = jobList.get(position); // Use final for use in lambda
 
         if (job == null) {
             Log.e(ADAPTER_TAG, "Job object is null at position: " + position);
