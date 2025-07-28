@@ -1,5 +1,6 @@
 package com.example.quickcash3130.view;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -9,6 +10,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.quickcash3130.R;
@@ -32,8 +34,10 @@ public class PostJobActivity extends AppCompatActivity {
     private Button btnAddLocation;
     private TextView locationDisplayText;
     private LocationData jobLocationData;
+    private  Button search;
     private ActivityResultLauncher<String[]> permissionRequestLauncher;
     private static final String TAG = "PostJobActivity";
+    ActivityResultLauncher<Intent> launcher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,11 +51,12 @@ public class PostJobActivity extends AppCompatActivity {
         postJobBtn = findViewById(R.id.postJobSubmitBtn);
         btnAddLocation = findViewById(R.id.btnAddLocation);
         locationDisplayText = findViewById(R.id.locationDisplayText);
-
+        search = findViewById(R.id.SearchLocation);
         postJobBtn.setOnClickListener(v -> postJobToFirebase());
         btnAddLocation.setOnClickListener(v -> addCurrentLocation());
-
+        setSearchingMaps();
         setupPermissionRequestLauncher();
+        setupSearchBtn();
     }
 
     @Override
@@ -186,4 +191,25 @@ public class PostJobActivity extends AppCompatActivity {
         btnAddLocation.setText("Update location");
         btnAddLocation.setEnabled(true);
     };
+    private void setupSearchBtn(){
+        search.setOnClickListener(view->{
+            Intent intent = new Intent(this,SearchingMaps.class);
+            launcher.launch(intent);
+        });
+    }
+    private void setSearchingMaps(){
+        launcher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                         double latitude = result.getData().getDoubleExtra("la",0);
+                         double longtitude = result.getData().getDoubleExtra("lo",0);
+                         String name = result.getData().getStringExtra("name");
+                         jobLocationData = new LocationData(latitude,longtitude,name);
+                         String loaction =name + ":" +  latitude + longtitude;
+                         search.setText(loaction);
+
+                    }
+                });
+
+    }
 }

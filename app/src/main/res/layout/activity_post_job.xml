@@ -82,6 +82,12 @@
             android:text="Add my location 📍"
             android:textColor="@color/black" />
 
+        <Button
+            android:id="@+id/SearchLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Search for location" />
+
         <Space
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -95,9 +101,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="48dp"
-            android:textStyle="bold"
+            android:text="Post Job 📨"
             android:textSize="18dp"
-            android:text="Post Job 📨" />
+            android:textStyle="bold" />
 
     </LinearLayout>
 
