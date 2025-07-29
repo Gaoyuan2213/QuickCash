@@ -1,8 +1,14 @@
 package com.example.quickcash3130.view;
 
+import static androidx.core.content.ContentProviderCompat.requireContext;
+
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -12,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.R;
 import com.example.quickcash3130.adapter.ApplicationAdapter;
+import com.example.quickcash3130.model.ApplicationStatus;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
@@ -35,6 +42,11 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
     private TextView jobLocationText;
     private TextView jobDurationText;
     private TextView jobDescriptionText;
+    private Spinner filterSelectionSpinner;
+    /**
+     * This is the value  that is currently filtering the job applications.
+     */
+    private ApplicationStatus filter = ApplicationStatus.PENDING;
     private Button viewOnMapBtn;
     private RecyclerView recyclerView;
     private ApplicationAdapter adapter;
@@ -56,6 +68,8 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
         getViewElements();
         loadJobInfo();
         initViewOnMapBtn();
+        setupJobFilterSpinner();
+
     }
 
     @Override
@@ -123,8 +137,18 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
         FirebaseManager.getInstance().getJobJobApplications(jobId, new JobApplicationsManager.GetCallback() {
             @Override
             public void resolve(List<JobApplicationData> applications) {
+
+                // Filters the job applications
+                ArrayList<JobApplicationData> filteredApplications = new ArrayList<>();
+                for (JobApplicationData data : applications) {
+                    if (data.getStatus().equals(filter.toString())) {
+                        filteredApplications.add(data);
+                    }
+                }
+
                 applicationList.clear();
-                applicationList.addAll(applications);
+                // applicationList.addAll(applications);
+                applicationList.addAll(filteredApplications);
 
                 adapter.notifyDataSetChanged();
 
@@ -138,6 +162,55 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
                 Toast.makeText(EmployerJobDetailsActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    /**
+     * Loads the applications with the specified filter.
+     * Under the hood, this sets the internal filter value and calls the regular
+     * `loadApplications()` method.
+     * @see EmployerJobDetailsActivity#loadApplications()
+     */
+    private void loadApplicationsWithFilter(ApplicationStatus filter) {
+        this.filter = filter;
+        loadApplications();
+    }
+
+    private void setupJobFilterSpinner() {
+
+        filterSelectionSpinner = findViewById(R.id.filter_selection_spinner);
+
+        // These are the values that can be selected in the dropdown.
+        final ApplicationStatus[] filterOptions = {
+                ApplicationStatus.PENDING,
+                ApplicationStatus.ACCEPTED,
+                ApplicationStatus.DECLINED,
+        };
+
+        ArrayAdapter<ApplicationStatus> adapter = new ArrayAdapter<>(
+                getApplicationContext(),
+                android.R.layout.simple_spinner_item,
+                filterOptions
+        );
+
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        filterSelectionSpinner.setAdapter(adapter);
+
+        filterSelectionSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                ApplicationStatus statusFilter = filterOptions[position];
+                loadApplicationsWithFilter(statusFilter);
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                loadApplications();
+            }
+
+        });
+
     }
 
     /**

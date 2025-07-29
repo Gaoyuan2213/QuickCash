@@ -81,6 +81,12 @@
             app:layout_constraintTop_toBottomOf="@id/jobDescriptionText" />
 
 
+        <Spinner
+            android:id="@+id/filter_selection_spinner"
+            android:layout_marginTop="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewApplications"
             android:layout_width="match_parent"
@@ -89,6 +95,7 @@
             android:layout_weight="1"
             android:fadeScrollbars="false"
             android:scrollbars="vertical" />
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -99,7 +99,8 @@ public final class JobApplicationsManager {
                 List<JobApplicationData> applications = new ArrayList<>();
                 for (DataSnapshot applicationSnap : snapshot.getChildren()) {
                     JobApplicationData application = applicationSnap.getValue(JobApplicationData.class);
-                    if (application != null && application.getStatus().equals("PENDING")) {
+                    // if (application != null && application.getStatus().equals("PENDING")) {
+                    if (application != null) { // we want all the applications and will handle if they're not pending elsewhere.
                         applications.add(application);
                     }
                 }
