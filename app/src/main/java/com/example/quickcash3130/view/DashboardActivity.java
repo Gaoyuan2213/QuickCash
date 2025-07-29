@@ -125,6 +125,7 @@ public class DashboardActivity extends AppCompatActivity {
                     jobSearchBtn.setVisibility(View.GONE);
                     jobPostBtn.setVisibility(View.VISIBLE);
                     myJobsBtn.setVisibility(View.VISIBLE);
+                    viewApplicationsBtn.setVisibility(View.GONE);
 
                 } else if (role == Role.EMPLOYEE) {
                     // show employee-specific UI

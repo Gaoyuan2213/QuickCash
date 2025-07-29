@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.R;
-import com.example.quickcash3130.adapter.JobAdapter;
+import com.example.quickcash3130.adapter.JobWithApplicationAdapter;
 import com.example.quickcash3130.controller.firebase.FindJobsManager;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
@@ -16,6 +16,7 @@ import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.UserData;
+import com.example.quickcash3130.model.JobWithAppData;
 import com.example.quickcash3130.model.userattribute.Role;
 
 import java.util.ArrayList;
@@ -23,8 +24,8 @@ import java.util.List;
 
 public class EmployeeViewApplicationsActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
-    private JobAdapter jobAdapter;
-    private final List<JobData> jobList = new ArrayList<>();
+    private JobWithApplicationAdapter adapter;
+    private final List<JobWithAppData> appliedJobs = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,8 +35,8 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerViewJobs);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        jobAdapter = new JobAdapter(jobList, this, Role.EMPLOYEE);
-        recyclerView.setAdapter(jobAdapter);
+        adapter = new JobWithApplicationAdapter(appliedJobs, this);
+        recyclerView.setAdapter(adapter);
     }
 
     @Override
@@ -69,15 +70,16 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
                 FirebaseManager.getInstance().getEmployeeJobApplications(new JobApplicationsManager.GetCallback() {
                     @Override
                     public void resolve(List<JobApplicationData> applications) {
-                        jobList.clear();
-                        for (JobData job : jobs) {
-                            for (JobApplicationData application : applications) {
-                                if (application.getJobId().equals(job.getJobId())) {
-                                    jobList.add(job);
+                        appliedJobs.clear();
+                        for (JobApplicationData app : applications) {
+                            for (JobData job : jobs) {
+                                if (app.getJobId().equals(job.getJobId())) {
+                                    appliedJobs.add(new JobWithAppData(job, app));
+                                    break;
                                 }
                             }
                         }
-                        jobAdapter.notifyDataSetChanged();
+                        adapter.notifyDataSetChanged();
                     }
 
                     @Override
