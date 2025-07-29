@@ -3,8 +3,10 @@ package com.example.quickcash3130.view;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -19,19 +21,22 @@ import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.example.quickcash3130.controller.firebase.PostJobManager;
 import com.example.quickcash3130.controller.firebase.UserManager;
+import com.google.android.gms.common.util.ArrayUtils;
 
 public class PostJobActivity extends AppCompatActivity {
 
     private EditText inputTitle;
     private EditText inputDescription;
-    private EditText inputCategory;
     private EditText inputDuration;
+    private Spinner inputCategory;
     private Button postJobBtn;
     private Button btnAddLocation;
     private TextView locationDisplayText;
     private LocationData jobLocationData;
     private ActivityResultLauncher<String[]> permissionRequestLauncher;
+
     private static final String TAG = "PostJobActivity";
+    private static final String CATEGORY_EMPTY_TEXT = "Select a Category";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,11 +45,18 @@ public class PostJobActivity extends AppCompatActivity {
 
         inputTitle = findViewById(R.id.inputTitle);
         inputDescription = findViewById(R.id.inputDescription);
-        inputCategory = findViewById(R.id.inputCategory);
         inputDuration = findViewById(R.id.inputDuration);
+        inputCategory = findViewById(R.id.inputCategory);
         postJobBtn = findViewById(R.id.postJobSubmitBtn);
         btnAddLocation = findViewById(R.id.btnAddLocation);
         locationDisplayText = findViewById(R.id.locationDisplayText);
+
+        CharSequence[] categories = getResources().getStringArray(R.array.categories);
+        categories = ArrayUtils.concat(new String[] { CATEGORY_EMPTY_TEXT }, categories);
+        ArrayAdapter<CharSequence> categoriesAdapter =
+                new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
+        categoriesAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        inputCategory.setAdapter(categoriesAdapter);
 
         postJobBtn.setOnClickListener(v -> postJobToFirebase());
         btnAddLocation.setOnClickListener(v -> addCurrentLocation());
@@ -82,10 +94,10 @@ public class PostJobActivity extends AppCompatActivity {
     private void postJobToFirebase() {
         String title = inputTitle.getText().toString().trim();
         String description = inputDescription.getText().toString().trim();
-        String category = inputCategory.getText().toString().trim();
         String duration = inputDuration.getText().toString().trim();
+        String category = inputCategory.getSelectedItem().toString().trim();
 
-        if (title.isEmpty() || description.isEmpty() || category.isEmpty() || duration.isEmpty()) {
+        if (title.isEmpty() || description.isEmpty() || duration.isEmpty() || category.equals(CATEGORY_EMPTY_TEXT)) {
             Toast.makeText(this, "Please fill all fields.", Toast.LENGTH_SHORT).show();
             return;
         }
