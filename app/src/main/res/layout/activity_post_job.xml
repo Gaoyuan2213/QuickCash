@@ -49,18 +49,24 @@
             android:hint="Description" />
 
         <EditText
-            android:id="@+id/inputCategory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:hint="Category" />
-
-        <EditText
             android:id="@+id/inputDuration"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:hint="Duration" />
+
+        <TextView
+            android:id="@+id/CategoryTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Category"
+            android:textSize="16sp" />
+
+        <Spinner
+            android:id="@+id/inputCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" />
 
         <TextView
             android:id="@+id/locationDisplayText"

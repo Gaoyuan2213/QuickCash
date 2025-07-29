@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash3130.R;
 import com.example.quickcash3130.adapter.JobAdapter;
 import com.example.quickcash3130.controller.notification.AppNotificationManager;
+import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.model.userattribute.Role;
 import com.example.quickcash3130.model.JobData;
@@ -28,7 +29,9 @@ import com.example.quickcash3130.util.JobDistanceSortKey;
 import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 
@@ -51,6 +54,8 @@ public class DashboardActivity extends AppCompatActivity {
 
     private JobAdapter suggestedJobAdapter;
     private List<JobData> nearbyJobList;
+
+    private static final double LOCATION_FILTER_MAX_DISTANCE_KM = 20; // max distance is 20 km away
 
 
     @Override
@@ -209,21 +214,27 @@ public class DashboardActivity extends AppCompatActivity {
 
     /**
      * method updates the suggested jobs based on closest distance to a given location
+     * @param latLng the latitude-longitude coordinate of the user, to determine nearby-ness
      */
     private void updateSuggestedJobs(LatLng latLng) {
         FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
             public void resolve(List<JobData> jobs) {
                 // sort the jobs by their distance
-                List<JobData> sortedJobs = jobs.stream()
-                        .filter(job -> job.getLatLng() != null)
-                        .collect(Collectors.toList());
-                JobDistanceSortKey.sort(sortedJobs, latLng);
+                List<JobData> nearbyJobs = jobs.stream()
+                    .filter(job ->
+                        job.getLatLng() != null &&
+                        LocationConverterManager.calculateDistanceKm(job.getLatLng(), latLng) < LOCATION_FILTER_MAX_DISTANCE_KM
+                    )
+                    .collect(Collectors.toList());
 
                 nearbyJobList.clear();
                 // get the nearest 3 elements, or all jobs if there are less, and pass them to the adapter
-                for (int i = 0; i < 3 && i < sortedJobs.size(); i++) {
-                    nearbyJobList.add(sortedJobs.get(i));
+                for (int i = 0; i < 3 && i < nearbyJobs.size(); i++) {
+                    // this is never empty, since the size of the nearbyJobs list is guaranteed to be at least 1
+                    JobData mostRecentJob = nearbyJobs.stream().max(Comparator.comparingLong(JobData::getTimestamp)).get();
+                    nearbyJobList.add(mostRecentJob);
+                    nearbyJobs.remove(mostRecentJob);
                 }
 
                 // notify the adapter to update the location and list
