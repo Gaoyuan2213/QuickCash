@@ -70,6 +70,11 @@
         <activity
             android:name=".view.EmployerJobDetailsActivity"
             android:exported="false" />
+        <activity
+            android:name=".view.EmployeeViewApplicationsActivity"
+            android:exported="false" />
+        <activity android:name=".view.EditJobActivity"
+            android:label="Edit Job Posting"/>
 
         <!--registering the service, adding intent filter to it, helps in running it in the background-->
         <service
@@ -79,6 +84,7 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
+
     </application>
 
 </manifest>

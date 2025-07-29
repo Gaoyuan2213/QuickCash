@@ -145,6 +145,18 @@ public abstract class ApplicationTestInitializer {
             ).unwrap()
     };
 
+    // fake application data 2
+    protected static final int FAKE_APPLICATION_JOB_INDEX_2 = 3;
+    protected static final JobApplicationData[] FAKE_APPLICATION_DATA_2 = {
+            JobApplicationData.newJobApplication(
+                    "id",
+                    FAKE_JOB_DATA[FAKE_APPLICATION_JOB_INDEX_2].getJobId(),
+                    "employeeId",
+                    "Tester",
+                    "Can you see this application?"
+            ).unwrap()
+    };
+
 
     // fake location data
     protected static final LocationData FAKE_LOCATION =

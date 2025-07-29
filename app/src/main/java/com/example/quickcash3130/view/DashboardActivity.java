@@ -47,6 +47,7 @@ public class DashboardActivity extends AppCompatActivity {
     private Button jobSearchBtn;
     private Button jobPostBtn;
     private Button myJobsBtn;
+    private Button viewApplicationsBtn;
 
     private JobAdapter suggestedJobAdapter;
     private List<JobData> nearbyJobList;
@@ -61,6 +62,7 @@ public class DashboardActivity extends AppCompatActivity {
         initJobSearchBtn();
         initJobPostBtn();
         initMyJobsBtn();
+        initViewApplicationsBtn();
 
         requestLocationPermission();
         requestNotificationPermission();
@@ -92,6 +94,7 @@ public class DashboardActivity extends AppCompatActivity {
         jobSearchBtn = findViewById(R.id.findJobBtn);
         jobPostBtn = findViewById(R.id.postJobBtn);
         myJobsBtn = findViewById(R.id.myJobs);
+        viewApplicationsBtn = findViewById(R.id.viewApplicationsBtn);
 
         suggestedJobsRecyclerView = findViewById(R.id.suggestedJobsRecyclerView);
         suggestedJobsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -124,6 +127,7 @@ public class DashboardActivity extends AppCompatActivity {
                     jobSearchBtn.setVisibility(View.GONE);
                     jobPostBtn.setVisibility(View.VISIBLE);
                     myJobsBtn.setVisibility(View.VISIBLE);
+                    viewApplicationsBtn.setVisibility(View.GONE);
 
                     // if this is an employer, do not receive notifications for nearby jobs
                     AppNotificationManager.getInstance(DashboardActivity.this).unsubscribeFromNearbyJobs();
@@ -134,6 +138,7 @@ public class DashboardActivity extends AppCompatActivity {
                     jobSearchBtn.setVisibility(View.VISIBLE);
                     jobPostBtn.setVisibility(View.GONE);
                     myJobsBtn.setVisibility(View.GONE);
+                    viewApplicationsBtn.setVisibility(View.VISIBLE);
 
                     // if this is an employee, receive notifications for nearby jobs
                     AppNotificationManager.getInstance(DashboardActivity.this).subscribeToNearbyJobs();
@@ -188,6 +193,16 @@ public class DashboardActivity extends AppCompatActivity {
     private void initMyJobsBtn() {
         myJobsBtn.setOnClickListener(v -> {
             Intent intent = new Intent(DashboardActivity.this, EmployerPostings.class);
+            startActivity(intent);
+        });
+    }
+
+    /**
+     * method initializes the view applications button to redirect to the employees applications page on click
+     */
+    private void initViewApplicationsBtn() {
+        viewApplicationsBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, EmployeeViewApplicationsActivity.class);
             startActivity(intent);
         });
     }
