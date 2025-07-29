@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,11 +16,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
+import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.JobWithAppData;
 import com.example.quickcash3130.R;
 import com.example.quickcash3130.view.JobDetailsActivity;
+import com.google.android.gms.maps.model.LatLng;
 
 import java.util.List;
 
@@ -27,10 +30,17 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
     private final List<JobWithAppData> jobList;
     private final Context context;
     private static final String ADAPTER_TAG = "JobWithAppAdapter";
+    private LatLng userLatLng;
 
     public JobWithApplicationAdapter(List<JobWithAppData> jobList, Context context) {
         this.jobList = jobList;
         this.context = context;
+    }
+
+    public void setUserLatLng(LatLng userLatLng) {
+        this.userLatLng = userLatLng;
+        // Consider calling notifyDataSetChanged() here if the distance display needs immediate update
+        // However, it's generally better to let the Activity/Fragment manage when to refresh the whole list.
     }
 
     @NonNull
@@ -49,6 +59,20 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
         holder.title.setText(job.getTitle());
         holder.category.setText("Category: " + job.getCategory());
         holder.duration.setText("Duration: " + job.getDuration());
+        LatLng jobLatLng = job.getLatLng();
+        if (jobLatLng == null) {
+            holder.locationContainer.setVisibility(View.GONE);
+        } else {
+            holder.locationContainer.setVisibility(View.VISIBLE);
+            holder.location.setText("Location: " + job.getLocationName());
+            if (userLatLng == null) {
+                holder.distance.setVisibility(View.GONE);
+            } else {
+                holder.distance.setVisibility(View.VISIBLE);
+                double distance = LocationConverterManager.calculateDistanceKm(userLatLng, jobLatLng);
+                holder.distance.setText(String.format("Distance: %.1f km", distance));
+            }
+        }
 
         if (application == null) {
             holder.status.setVisibility(View.GONE);
@@ -117,6 +141,9 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
         TextView duration;
         TextView status;
         Button markAsCompleteBtn;
+        LinearLayout locationContainer;
+        TextView location;
+        TextView distance;
 
         public JobViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -125,6 +152,9 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
             duration = itemView.findViewById(R.id.jobDuration);
             status = itemView.findViewById(R.id.jobStatus);
             markAsCompleteBtn = itemView.findViewById(R.id.jobMarkCompleteBtn);
+            locationContainer = itemView.findViewById(R.id.jobLocationContainer);
+            location = itemView.findViewById(R.id.jobLocation);
+            distance = itemView.findViewById(R.id.jobDistance);
         }
     }
 }

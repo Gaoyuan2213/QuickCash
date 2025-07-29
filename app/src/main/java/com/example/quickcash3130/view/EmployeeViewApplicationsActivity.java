@@ -13,11 +13,13 @@ import com.example.quickcash3130.controller.firebase.FindJobsManager;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 import com.example.quickcash3130.controller.firebase.UserManager;
+import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.JobWithAppData;
 import com.example.quickcash3130.model.userattribute.Role;
+import com.google.android.gms.maps.model.LatLng;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +28,7 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private JobWithApplicationAdapter adapter;
     private final List<JobWithAppData> appliedJobs = new ArrayList<>();
+    private LatLng userLatLng;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +39,7 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         adapter = new JobWithApplicationAdapter(appliedJobs, this);
+        adapter.setUserLatLng(userLatLng);
         recyclerView.setAdapter(adapter);
     }
 
@@ -61,6 +65,17 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
                 finish();
             }
         });
+
+        // detect the user's location
+        LocationPermissionManager.getInstance(this).getLocation(getLocationListener);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        // remove the listener for detecting the user's location, clean up
+        LocationPermissionManager.getInstance(this).removeListener(getLocationListener);
     }
 
     private void fetchEmployeeJobs(String employeeId) {
@@ -95,4 +110,14 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
             }
         });
     }
+
+    /**
+     * the listener for getting the location
+     */
+    private final LocationPermissionManager.Listener getLocationListener = locationData -> {
+        this.userLatLng = new LatLng(locationData.getLatitude(), locationData.getLongitude());
+        // update the recycler view to reflect this new location and sorting
+        adapter.setUserLatLng(userLatLng);
+        adapter.notifyDataSetChanged();
+    };
 }
