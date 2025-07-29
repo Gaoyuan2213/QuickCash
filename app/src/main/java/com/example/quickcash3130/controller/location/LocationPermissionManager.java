@@ -246,4 +246,13 @@ public class LocationPermissionManager {
             listener.invoke(this.locationData);
         }
     }
+
+
+    /**
+     * method get the location last found for the user, or null if no location has been found
+     * @return the location latest stored in the manager instance, or null if none has been found
+     */
+    public LocationData getLocationLastFound() {
+        return this.locationData;
+    }
 }
