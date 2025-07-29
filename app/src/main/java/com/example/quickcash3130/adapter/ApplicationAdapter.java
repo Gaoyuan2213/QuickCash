@@ -1,9 +1,15 @@
 package com.example.quickcash3130.adapter;
 
+import static androidx.core.content.ContextCompat.startActivity;
+
+import android.content.Intent;
+import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.Space;
 import android.widget.TextView;
 import android.content.Context;
 import android.widget.Toast;
@@ -17,7 +23,12 @@ import com.example.quickcash3130.model.ApplicationStatus;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
+import com.example.quickcash3130.view.DashboardActivity;
+import com.example.quickcash3130.view.EmployerJobDetailsActivity;
+import com.example.quickcash3130.view.MainActivity;
+import com.google.android.material.button.MaterialButton;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -51,17 +62,84 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         holder.message.setText(application.getMessage());
         holder.employeeName.setText("Employee: " + application.getEmployeeName());
 
-        holder.acceptBtn.setOnClickListener(v -> {
-            updateApplicationStatus(application.getId(), ApplicationStatus.ACCEPTED);
-            applications.remove(position);
-            notifyItemRemoved(position);
-        });
+        holder.buttonContainer.removeAllViews(); // clears all buttons
 
-        holder.declineBtn.setOnClickListener(v -> {
-            updateApplicationStatus(application.getId(), ApplicationStatus.DECLINED);
+        // Here we are going to add all the buttons.
+
+        // Initializes the styles.
+        LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0.0f
+        );
+        LinearLayout.LayoutParams spaceParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f
+        );
+
+        // Creates buttons and adds to `buttons` array list.
+        ArrayList<Button> buttons = new ArrayList<>();
+        Context themedContext = new ContextThemeWrapper(context, com.google.android.material.R.style.Theme_Material3_Light);
+
+        MaterialButton acceptButton = new MaterialButton(themedContext);
+        acceptButton.setLayoutParams(buttonParams);
+        acceptButton.setText("Accept");
+        acceptButton.setOnClickListener(v -> {
+            ApplicationStatus newStatus = ApplicationStatus.ACCEPTED;
+            if (application.getStatus().equals(newStatus.toString())) {
+                return; // do nothing if the status didn't change.
+            }
+            updateApplicationStatus(application.getId(), newStatus);
             applications.remove(position);
             notifyItemRemoved(position);
         });
+        if (!application.getStatus().equals(ApplicationStatus.ACCEPTED.toString())) {
+            buttons.add(acceptButton);
+        }
+
+        MaterialButton payButton = new MaterialButton(themedContext);
+        payButton.setText("Pay \uD83D\uDCB8"); // Unicode for money emoji
+        payButton.setLayoutParams(buttonParams);
+        payButton.setOnClickListener(v -> {
+            Toast.makeText(context, "Clicked the pay button!", Toast.LENGTH_SHORT).show();
+            /*
+             *  Todo! make this go to another screen!
+             *  We should already have access to the `application` with all the details.
+             */
+        });
+        // Only add the pay button if this is an accepted application.
+        if (application.getStatus().equals(ApplicationStatus.ACCEPTED.toString())) {
+            buttons.add(payButton);
+        }
+
+        MaterialButton declineButton = new MaterialButton(themedContext);
+        declineButton.setText("Decline");
+        acceptButton.setLayoutParams(buttonParams);
+        declineButton.setOnClickListener(v -> {
+            ApplicationStatus newStatus = ApplicationStatus.DECLINED;
+            if (application.getStatus().equals(newStatus.toString())) {
+                return; // do nothing if the status didn't change.
+            }
+            updateApplicationStatus(application.getId(), newStatus);
+            applications.remove(position);
+            notifyItemRemoved(position);
+        });
+        if (!application.getStatus().equals(ApplicationStatus.DECLINED.toString())) {
+            buttons.add(declineButton);
+        }
+
+        // Adds the buttons and spaces.
+        for (int i = 0; i < buttons.size(); i++) {
+            Button btn = buttons.get(i);
+            boolean isLast = (i == buttons.size() - 1);
+            // Adds the button
+            holder.buttonContainer.addView(btn);
+            if (!isLast) {
+                // Sets up the space between
+                Space space = new Space(context);
+                space.setLayoutParams(spaceParams);
+                holder.buttonContainer.addView(space);
+            }
+
+        }
+
     }
 
     @Override
@@ -75,8 +153,7 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView message;
         TextView employeeName;
-        Button acceptBtn;
-        Button declineBtn;
+        LinearLayout buttonContainer;
 
         /**
          * Constructor for the View Holder
@@ -86,8 +163,7 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
             super(itemView);
             message = itemView.findViewById(R.id.application_message);
             employeeName = itemView.findViewById(R.id.employee_name_text);
-            acceptBtn = itemView.findViewById(R.id.accept_button);
-            declineBtn = itemView.findViewById(R.id.decline_button);
+            buttonContainer = itemView.findViewById(R.id.application_button_container);
         }
     }
 
