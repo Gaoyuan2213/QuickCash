@@ -1,6 +1,9 @@
 package com.example.quickcash3130.controller.firebase;
 
 // Add these imports if they are not already there
+import android.app.Application;
+
+import com.example.quickcash3130.model.ApplicationStatus;
 import com.example.quickcash3130.model.JobData;
 import java.util.List;
 import java.util.Map;
@@ -215,7 +218,7 @@ public class FirebaseManager {
      * @param status the new status of the application
      * @param callback the callback that is called when the set either succeeds or fails
      */
-    public void setApplicationStatus(String applicationId, String status, JobApplicationsManager.SetCallback callback) { // Assuming this callback is correctly defined in JobApplicationsManager
+    public void setApplicationStatus(String applicationId, ApplicationStatus status, JobApplicationsManager.SetCallback callback) { // Assuming this callback is correctly defined in JobApplicationsManager
         JobApplicationsManager.setApplicationStatus(applicationId, status, callback);
     }
 
