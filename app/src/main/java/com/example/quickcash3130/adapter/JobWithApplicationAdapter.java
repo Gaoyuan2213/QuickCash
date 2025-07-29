@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
@@ -68,7 +69,7 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
                     holder.markAsCompleteBtn.setOnClickListener(v -> {
                         holder.markAsCompleteBtn.setEnabled(false);
 
-                        JobApplicationsManager.setApplicationStatus(application.getId(), "complete", new JobApplicationsManager.SetCallback() {
+                        FirebaseManager.getInstance().setApplicationStatus(application.getId(), "COMPLETE", new JobApplicationsManager.SetCallback() {
                             @Override
                             public void resolve() {
                                 holder.status.setText("Status: COMPLETE");
