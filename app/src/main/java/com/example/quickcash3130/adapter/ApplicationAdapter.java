@@ -13,6 +13,7 @@ import com.example.quickcash3130.R;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.quickcash3130.model.ApplicationStatus;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
@@ -51,13 +52,13 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         holder.employeeName.setText("Employee: " + application.getEmployeeName());
 
         holder.acceptBtn.setOnClickListener(v -> {
-            updateApplicationStatus(application.getId(), "ACCEPTED");
+            updateApplicationStatus(application.getId(), ApplicationStatus.ACCEPTED);
             applications.remove(position);
             notifyItemRemoved(position);
         });
 
         holder.declineBtn.setOnClickListener(v -> {
-            updateApplicationStatus(application.getId(), "DECLINED");
+            updateApplicationStatus(application.getId(), ApplicationStatus.DECLINED);
             applications.remove(position);
             notifyItemRemoved(position);
         });
@@ -95,11 +96,11 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
      * @param applicationId  The ID of the application
      * @param status         The status.
      */
-    private void updateApplicationStatus(String applicationId, String status) {
+    private void updateApplicationStatus(String applicationId, ApplicationStatus status) {
         FirebaseManager.getInstance().setApplicationStatus(applicationId, status, new JobApplicationsManager.SetCallback() {
             @Override
             public void resolve() {
-                Toast.makeText(context, "Application " + status.toLowerCase(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "Application " + status.toString().toLowerCase(), Toast.LENGTH_SHORT).show();
             }
 
             @Override
