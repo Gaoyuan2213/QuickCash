@@ -16,7 +16,7 @@ import com.example.quickcash3130.view.PostJobActivity;
 import org.junit.Test;
 
 /**
- * test class tests the contents of the post job form page
+ * test class tests the contents of the post job form pages
  */
 public class PostJobEspressoTest extends EspressoTestInitializer<PostJobActivity> {
 
