@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
+import com.example.quickcash3130.model.ApplicationStatus;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.JobWithAppData;
@@ -84,7 +85,7 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
             if ("accepted".equalsIgnoreCase(application.getStatus())) {
                 holder.markAsCompleteBtn.setVisibility(View.VISIBLE);
 
-                if ("complete".equalsIgnoreCase(application.getStatus())) {
+                if (ApplicationStatus.COMPLETE.toString().equals(application.getStatus())) {
                     holder.markAsCompleteBtn.setEnabled(false);
                     holder.markAsCompleteBtn.setText("Completed");
                 }
@@ -93,7 +94,7 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
                     holder.markAsCompleteBtn.setOnClickListener(v -> {
                         holder.markAsCompleteBtn.setEnabled(false);
 
-                        FirebaseManager.getInstance().setApplicationStatus(application.getId(), "COMPLETE", new JobApplicationsManager.SetCallback() {
+                        FirebaseManager.getInstance().setApplicationStatus(application.getId(), ApplicationStatus.COMPLETE, new JobApplicationsManager.SetCallback() {
                             @Override
                             public void resolve() {
                                 holder.status.setText("Status: COMPLETE");
