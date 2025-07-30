@@ -1,82 +1,82 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/dashboardRoot"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:paddingHorizontal="24dp"
-    android:paddingVertical="48dp">
+    android:layout_height="match_parent">
+    <LinearLayout style="@style/qc_MainScreen">
 
-    <Button
-        android:id="@+id/settingsBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="right"
-        android:text="Settings" />
+        <Button
+            style="@style/qc_ButtonPrimary"
+            android:id="@+id/settingsBtn"
+            android:layout_gravity="right"
+            android:layout_width="wrap_content"
 
-    <TextView
-        android:id="@+id/roleTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Loading role..."
-        android:textSize="18sp" />
+            app:icon="@drawable/settings"
+            app:iconGravity="textEnd"
+            app:iconTint="@color/black"
 
-    <TextView
-        android:id="@+id/welcomeTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Welcome"
-        android:text="Welcome!"
-        android:textSize="22sp" />
+            android:text="@string/settings"
 
-    <TextView
-        android:id="@+id/locationTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="📍 Detecting your location for nearby jobs..."
-        android:layout_marginBottom="16dp"
-        android:textSize="16sp" />
+            android:backgroundTint="@android:color/transparent"
+            android:textColor="@color/black">
 
-    <Button
-        android:id="@+id/findJobBtn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Find a job"
-        android:visibility="gone" />
+        </Button>
 
-    <Button
-        android:id="@+id/postJobBtn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Post a job"
-        android:visibility="gone" />
+        <TextView
+            android:id="@+id/roleTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Loading role..."
+            android:textSize="18sp" />
 
-    <Button
-        android:id="@+id/myJobs"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="My Jobs"
-        android:visibility="gone" />
+        <TextView
+            android:id="@+id/welcomeTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Welcome"
+            android:text="Welcome!"
+            android:textSize="22sp" />
 
-    <Button
-        android:id="@+id/viewApplicationsBtn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="My Applications"
-        android:visibility="gone" />
+        <TextView
+            android:id="@+id/locationTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="📍 Detecting your location for nearby jobs..."
+            android:layout_marginBottom="16dp"
+            android:textSize="16sp" />
 
-    <LinearLayout
-        android:id="@+id/suggestedJobsContainer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:orientation="vertical"
-        android:visibility="gone">
+        <Button
+            style="@style/qc_ButtonPrimary"
+            android:id="@+id/findJobBtn"
+            android:layout_width="match_parent"
+            android:layout_marginTop="24dp"
+            android:text="Find a job"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/postJobBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Post a job"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/myJobs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="My Jobs"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/viewApplicationsBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="My Applications"
+            android:visibility="gone" />
+
 
         <TextView
             android:id="@+id/suggestedJobsDesc"
@@ -98,6 +98,6 @@
             android:layout_height="wrap_content"
             android:fadeScrollbars="false"
             android:scrollbars="vertical" />
-    </LinearLayout>
 
-</LinearLayout>
+    </LinearLayout>
+</ScrollView>

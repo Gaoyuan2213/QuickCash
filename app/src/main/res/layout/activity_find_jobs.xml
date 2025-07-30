@@ -1,46 +1,21 @@
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
-    <LinearLayout
-        android:id="@+id/findJobsPage"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="24dp"
-        >
-
-        <RelativeLayout
-            android:id="@+id/settingsHeader"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="22dp"
-            style="@style/Widget.AppCompat.Light.ActionBar"
-            >
-
-            <TextView
-                android:id="@+id/settingsTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="0dp"
-                android:paddingVertical="6dp"
-                android:text="Your Jobs"
-                android:textAlignment="center"
-                android:textSize="24sp"
-                android:textStyle="bold" />
-
-        </RelativeLayout>
+    <LinearLayout style="@style/qc_MainScreen">
 
         <TextView
+            style="@style/qc_CenterHeader"
+            android:id="@+id/textView4"
+            android:text="Your Jobs"
+            />
+
+        <TextView
+            style="@style/qc_BoldInputLabel"
             android:id="@+id/findJobsCategoryTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
             android:text="Category"
-            android:textSize="16sp" />
+            />
 
         <Spinner
             android:id="@+id/findJobsCategorySelect"
@@ -52,64 +27,53 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:layout_gravity="center_vertical"
+            >
 
             <TextView
+                style="@style/qc_BoldInputLabel"
                 android:id="@+id/findJobsLocationTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
                 android:layout_weight="1"
                 android:text="Location"
-                android:textSize="16sp" />
+                />
 
             <Button
+                style="@style/qc_ButtonSecondary"
                 android:id="@+id/findJobsUseYourLocationBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:backgroundTint="@color/buttonSecondary"
+                android:layout_weight="1"
                 android:text="Use your location?"
-                android:textColor="@color/black" />
+                />
 
         </LinearLayout>
 
         <EditText
+            style="@style/qc_TextInput"
             android:id="@+id/findJobsLocationText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:layout_marginBottom="22dp"
             android:hint="Any"
             android:inputType="text" />
 
         <TextView
+            style="@style/qc_BoldInputLabel"
             android:id="@+id/findJobsKeywordsTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
             android:text="Keywords"
-            android:textSize="16sp" />
+            />
 
         <TextView
+            style="@style/qc_InputLabelDescriptor"
             android:id="@+id/findJobsKeywordsDesc"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:text="Enter the keywords space separated (Dog Pet)"
-            android:textSize="12sp" />
+            />
 
         <EditText
+            style="@style/qc_TextInput"
             android:id="@+id/findJobsKeywordsText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
             android:hint="Any"
-            android:layout_marginBottom="22dp"
             android:inputType="text" />
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/findJobsSubmitBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:text="Search" />
 
 
@@ -127,5 +91,4 @@
             android:layout_height="wrap_content" />
 
     </LinearLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

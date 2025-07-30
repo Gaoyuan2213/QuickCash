@@ -1,97 +1,47 @@
-<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp"
-    tools:context=".view.EditJobActivity">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+    android:layout_height="match_parent">
+    <LinearLayout style="@style/qc_MainScreen">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/qc_HeaderSecondary"
+            android:id="@+id/textView"
             android:text="Edit Job"
-            android:textSize="24sp"
-            android:layout_marginBottom="16dp"
-            android:textStyle="bold"/>
+            />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobTitleEditText"
+            android:hint="Job Title"
+            android:inputType="textCapWords" />
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editJobTitleEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Job Title"
-                android:inputType="textCapWords" />
-        </com.google.android.material.textfield.TextInputLayout>
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobDescriptionEditText"
+            android:hint="Description"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobCategoryEditText"
+            android:hint="Category (e.g., Gardening, Delivery)"
+            android:inputType="textCapWords" />
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editJobDescriptionEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Description"
-                android:inputType="textMultiLine"
-                android:minLines="3"
-                android:gravity="top"/>
-        </com.google.android.material.textfield.TextInputLayout>
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobDurationEditText"
+            android:hint="Estimated Duration (e.g., 2 hours, 1 day)"
+            android:inputType="text" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editJobCategoryEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Category (e.g., Gardening, Delivery)"
-                android:inputType="textCapWords"/>
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editJobDurationEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Estimated Duration (e.g., 2 hours, 1 day)"
-                android:inputType="text"/>
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editJobLocationNameEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Location Name (e.g., Dalplex, My Home)"
-                android:inputType="textPostalAddress"/>
-        </com.google.android.material.textfield.TextInputLayout>
-
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobLocationNameEditText"
+            android:hint="Location Name (e.g., Dalplex, My Home)"
+            android:inputType="textPostalAddress" />
 
         <ProgressBar
             android:id="@+id/editJobProgressBar"
@@ -102,11 +52,10 @@
             android:layout_marginBottom="8dp"/>
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/saveJobChangesButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:text="Save Changes"
-            android:padding="12dp"/>
+            />
 
     </LinearLayout>
 </ScrollView>

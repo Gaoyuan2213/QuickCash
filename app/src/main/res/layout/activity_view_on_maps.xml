@@ -24,5 +24,6 @@
         android:minWidth="60dip"
         android:text="\u2715"
         android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        />
 </RelativeLayout>
