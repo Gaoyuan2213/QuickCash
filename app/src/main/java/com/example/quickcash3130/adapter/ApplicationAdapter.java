@@ -26,6 +26,7 @@ import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
 import com.example.quickcash3130.view.DashboardActivity;
 import com.example.quickcash3130.view.EmployerJobDetailsActivity;
 import com.example.quickcash3130.view.MainActivity;
+import com.example.quickcash3130.view.PayPalPaymentActivity;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
@@ -103,11 +104,11 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         payButton.setText("Pay \uD83D\uDCB8"); // Unicode for money emoji
         payButton.setLayoutParams(buttonParams);
         payButton.setOnClickListener(v -> {
-            Toast.makeText(context, "Clicked the pay button!", Toast.LENGTH_SHORT).show();
-            /*
-             *  Todo! make this go to another screen!
-             *  We should already have access to the `application` with all the details.
-             */
+            Intent intent = new Intent(context, PayPalPaymentActivity.class);
+            context.startActivity(intent);
+
+            // Mark application as complete after payment
+            updateApplicationStatus(application.getId(), ApplicationStatus.PAID);
         });
         // Only add the pay button if this is an accepted application.
         if (application.getStatus().equals(ApplicationStatus.ACCEPTED.toString())) {
