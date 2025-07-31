@@ -38,47 +38,43 @@
             android:text="Welcome!"
             android:textSize="22sp" />
 
+
+        <!-- This layout_marginBottom is 24dp (the button one) + 8dp -->
         <TextView
             android:id="@+id/locationTextView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="📍 Detecting your location for nearby jobs..."
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="32dp"
             android:textSize="16sp" />
 
         <Button
-            style="@style/qc_ButtonPrimary"
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/findJobBtn"
-            android:layout_width="match_parent"
-            android:layout_marginTop="24dp"
             android:text="Find a job"
             android:visibility="gone" />
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/postJobBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:text="Post a job"
             android:visibility="gone" />
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/myJobs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:text="My Jobs"
             android:visibility="gone" />
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/viewApplicationsBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
             android:text="My Applications"
             android:visibility="gone" />
 
-
         <TextView
+            android:layout_marginTop="12dp"
             android:id="@+id/suggestedJobsDesc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -87,12 +83,14 @@
             android:textStyle="bold" />
 
         <TextView
+            android:layout_marginTop="12dp"
             android:id="@+id/suggestedJobsStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Loading..." />
 
         <androidx.recyclerview.widget.RecyclerView
+            android:layout_marginTop="12dp"
             android:id="@+id/suggestedJobsRecyclerView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
