@@ -71,6 +71,35 @@ public final class FavouriteJobsManager {
         });
     }
 
+    public static void addFavourite(String jobId, SetCallback callback) {
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(UserData user) {
+                addFavourite(user.getId(), jobId, callback);
+            }
+
+            @Override
+            public void reject(Exception e) {
+                callback.reject(e);
+            }
+        });
+    }
+
+    public static void removeFavourite(String jobId, SetCallback callback) {
+        FirebaseManager.getInstance().getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(UserData user) {
+                removeFavourite(user.getId(), jobId, callback);
+            }
+
+            @Override
+            public void reject(Exception e) {
+                callback.reject(e);
+            }
+        });
+    }
+
+
     /**
      * Add a job to the user's favourites list
      */

@@ -206,17 +206,7 @@ public class FirebaseManager {
      * @param callback the callback that is called when favourite either succeeds or fails
      */
     public void addFavourite(String jobId, FavouriteJobsManager.SetCallback callback) {
-        getUser(new UserManager.Callback() {
-            @Override
-            public void resolve(UserData user) {
-                FavouriteJobsManager.addFavourite(user.getId(), jobId, callback);
-            }
-
-            @Override
-            public void reject(Exception e) {
-                callback.reject(e);
-            }
-        });
+        FavouriteJobsManager.addFavourite(jobId, callback);
     }
 
     /**
@@ -225,17 +215,7 @@ public class FirebaseManager {
      * @param callback the callback that is called when remove either succeeds or fails
      */
     public void removeFavourite(String jobId, FavouriteJobsManager.SetCallback callback) {
-        getUser(new UserManager.Callback() {
-            @Override
-            public void resolve(UserData user) {
-                FavouriteJobsManager.removeFavourite(user.getId(), jobId, callback);
-            }
-
-            @Override
-            public void reject(Exception e) {
-                callback.reject(e);
-            }
-        });
+        FavouriteJobsManager.removeFavourite(jobId, callback);
     }
 
     /**
