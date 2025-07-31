@@ -15,7 +15,9 @@ public enum ApplicationStatus implements Serializable {
     ACCEPTED,
     DECLINED,
     PENDING,
-    PAID;
+    PAID,
+    COMPLETED,
+    ;
 
     /**
      * Constructs a `ApplicationStatus` from a string.
