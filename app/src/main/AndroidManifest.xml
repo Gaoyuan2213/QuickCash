@@ -22,9 +22,6 @@
         <activity
             android:name=".view.SearchingMaps"
             android:exported="false" />
-        <activity
-            android:name=".view.PushNotificationActivity"
-            android:exported="false" />
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
