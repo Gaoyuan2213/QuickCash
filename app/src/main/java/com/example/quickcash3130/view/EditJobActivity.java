@@ -5,9 +5,11 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,8 +34,8 @@ public class EditJobActivity extends AppCompatActivity {
 
     private EditText titleEditText;
     private EditText descriptionEditText;
-    private EditText categoryEditText;
     private EditText durationEditText;
+    private Spinner categoryEditSelect;
     private EditText locationNameEditText;
     private Button saveChangesButton;
     private ProgressBar progressBar;
@@ -55,11 +57,16 @@ public class EditJobActivity extends AppCompatActivity {
 
         titleEditText = findViewById(R.id.editJobTitleEditText);
         descriptionEditText = findViewById(R.id.editJobDescriptionEditText);
-        categoryEditText = findViewById(R.id.editJobCategoryEditText);
+        categoryEditSelect = findViewById(R.id.editCategorySelect);
         durationEditText = findViewById(R.id.editJobDurationEditText);
         locationNameEditText = findViewById(R.id.editJobLocationNameEditText);
         saveChangesButton = findViewById(R.id.saveJobChangesButton);
         progressBar = findViewById(R.id.editJobProgressBar);
+
+        ArrayAdapter<CharSequence> categoriesAdapter =
+                ArrayAdapter.createFromResource(this, R.array.categories, android.R.layout.simple_spinner_item);
+        categoriesAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        categoryEditSelect.setAdapter(categoriesAdapter);
 
         if (getIntent() != null && getIntent().hasExtra("JOB_ID_EXTRA")) {
             currentJobId = getIntent().getStringExtra("JOB_ID_EXTRA");
@@ -105,9 +112,19 @@ public class EditJobActivity extends AppCompatActivity {
     }
 
     private void populateJobDetails(JobData job) {
+        // find the index of the job's category from the dropdown
+        String category = job.getCategory();
+        String[] categories = getResources().getStringArray(R.array.categories);
+        int categoryIndex = categories.length-1; // default is last category, which is misc.
+        for (int i = 0; i < categories.length; i++) {
+            if (category.equals(categories[i])) {
+                categoryIndex = i;
+            }
+        }
+
         titleEditText.setText(job.getTitle());
         descriptionEditText.setText(job.getDescription());
-        categoryEditText.setText(job.getCategory());
+        categoryEditSelect.setSelection(categoryIndex);
         durationEditText.setText(job.getDuration());
         if (job.getLocation() != null) {
             locationNameEditText.setText(job.getLocation().getName());
@@ -119,7 +136,7 @@ public class EditJobActivity extends AppCompatActivity {
     private void attemptSaveChanges() {
         String title = Objects.requireNonNull(titleEditText.getText()).toString().trim();
         String description = Objects.requireNonNull(descriptionEditText.getText()).toString().trim();
-        String category = Objects.requireNonNull(categoryEditText.getText()).toString().trim();
+        String category = Objects.requireNonNull(categoryEditSelect.getSelectedItem()).toString().trim();
         String duration = Objects.requireNonNull(durationEditText.getText()).toString().trim();
         String locationName = Objects.requireNonNull(locationNameEditText.getText()).toString().trim();
 

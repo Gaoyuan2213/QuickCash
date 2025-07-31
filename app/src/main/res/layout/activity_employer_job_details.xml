@@ -53,8 +53,12 @@
         <Button
             style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/viewOnMapBtn"
-            android:text="View on Map"
-            />
+            android:text="View on Map" />
+
+        <Button
+            style="@style/qc_ButtonPrimary_Wide"
+            android:id="@+id/editJobBtn"
+            android:text="Edit Job" />
 
         <!-- Here we add a horizontal line to split the UI -->
         <View style="@style/qc_HorizontalBar" />

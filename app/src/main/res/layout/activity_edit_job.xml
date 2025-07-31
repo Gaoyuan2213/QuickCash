@@ -27,15 +27,22 @@
 
         <EditText
             style="@style/qc_TextInput"
-            android:id="@+id/editJobCategoryEditText"
-            android:hint="Category (e.g., Gardening, Delivery)"
-            android:inputType="textCapWords" />
-
-        <EditText
-            style="@style/qc_TextInput"
             android:id="@+id/editJobDurationEditText"
             android:hint="Estimated Duration (e.g., 2 hours, 1 day)"
             android:inputType="text" />
+
+        <TextView
+            android:id="@+id/editCategoryTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Category"
+            android:textSize="16sp" />
+
+        <Spinner
+            android:id="@+id/editCategorySelect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" />
 
         <EditText
             style="@style/qc_TextInput"

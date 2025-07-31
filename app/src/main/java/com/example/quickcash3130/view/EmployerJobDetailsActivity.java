@@ -2,8 +2,10 @@ package com.example.quickcash3130.view;
 
 import static androidx.core.content.ContentProviderCompat.requireContext;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -12,12 +14,14 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash3130.R;
 import com.example.quickcash3130.adapter.ApplicationAdapter;
+import com.example.quickcash3130.controller.firebase.EditJobManager;
 import com.example.quickcash3130.model.ApplicationStatus;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.JobData;
@@ -42,16 +46,21 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
     private TextView jobLocationText;
     private TextView jobDurationText;
     private TextView jobDescriptionText;
+    private Button viewOnMapBtn;
+    private Button editJobBtn;
     private Spinner filterSelectionSpinner;
     /**
      * This is the value  that is currently filtering the job applications.
      */
     private ApplicationStatus filter = ApplicationStatus.PENDING;
-    private Button viewOnMapBtn;
     private RecyclerView recyclerView;
     private ApplicationAdapter adapter;
     private final List<JobApplicationData> applicationList = new ArrayList<>();
     private JobData job;
+
+    private static final String TAG = "EmployerJobDetails";
+    private static final int EDIT_JOB_REQUEST_CODE = 102;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +77,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
         getViewElements();
         loadJobInfo();
         initViewOnMapBtn();
+        initEditJobBtn();
         setupJobFilterSpinner();
 
     }
@@ -76,7 +86,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        // reload applications every time page reloaded
+        // reload job info and applications every time page reloaded
         loadApplications();
     }
 
@@ -90,6 +100,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
         jobDurationText = findViewById(R.id.jobDurationText);
         jobDescriptionText = findViewById(R.id.jobDescriptionText);
         viewOnMapBtn = findViewById(R.id.viewOnMapBtn);
+        editJobBtn = findViewById(R.id.editJobBtn);
 
         recyclerView = findViewById(R.id.recyclerViewApplications);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -128,6 +139,24 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
                 mapIntent.putExtra("locationName", jobLocation.getName());
                 startActivity(mapIntent);
             });
+        }
+    }
+
+    /**
+     * method initializes the edit job button, enabling editing job details if this job is posted
+     *    by this user
+     */
+    private void initEditJobBtn() {
+        if (FirebaseManager.getInstance().getUserId().equals(job.getEmployerId())) {
+            editJobBtn.setVisibility(View.VISIBLE);
+            editJobBtn.setOnClickListener(v -> {
+                Intent editIntent = new Intent(EmployerJobDetailsActivity.this, EditJobActivity.class);
+                editIntent.putExtra("JOB_ID_EXTRA", job.getJobId());
+                startActivityForResult(editIntent, EDIT_JOB_REQUEST_CODE);
+            });
+
+        } else {
+            editJobBtn.setVisibility(View.GONE);
         }
     }
 
@@ -183,8 +212,9 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
         final ApplicationStatus[] filterOptions = {
                 ApplicationStatus.PENDING,
                 ApplicationStatus.ACCEPTED,
-                ApplicationStatus.DECLINED,
+                ApplicationStatus.COMPLETE,
                 ApplicationStatus.PAID,
+                ApplicationStatus.DECLINED
         };
 
         ArrayAdapter<ApplicationStatus> adapter = new ArrayAdapter<>(
@@ -225,5 +255,33 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
         Serializable jobSerializable = intent.getSerializableExtra("job");
         if (!(jobSerializable instanceof JobData)) { return null; }
         return (JobData) jobSerializable;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == EDIT_JOB_REQUEST_CODE) {
+            if (resultCode == Activity.RESULT_OK) {
+                Toast.makeText(this, "Job data potentially changed. Refreshing list...", Toast.LENGTH_SHORT).show();
+                FirebaseManager.getInstance().getJobDetails(job.getJobId(), new EditJobManager.FetchJobDetailsCallback() {
+                    @Override
+                    public void onSuccess(JobData job) {
+                        EmployerJobDetailsActivity.this.job = job;
+                        loadJobInfo();
+                    }
+
+                    @Override
+                    public void onFailure(Exception e) {
+                        Log.d(TAG, "Failed to get updated job details");
+                        Toast.makeText(EmployerJobDetailsActivity.this, "Failed to get updated job details", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } else if (resultCode == Activity.RESULT_CANCELED) {
+                Log.d(TAG, "EditJobActivity was canceled.");
+                // No action needed, or specific logic if the user explicitly canceled.
+            }
+            // You could also handle other custom result codes from EditJobActivity if needed.
+        }
     }
 }
