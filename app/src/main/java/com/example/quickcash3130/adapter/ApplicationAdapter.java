@@ -74,6 +74,11 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f
         );
 
+        // We skipadding all buttons if the application is already paid
+        if (application.getStatus().equals(ApplicationStatus.PAID.toString())) {
+            return;
+        }
+
         // Creates buttons and adds to `buttons` array list.
         ArrayList<Button> buttons = new ArrayList<>();
         Context themedContext = new ContextThemeWrapper(context, com.google.android.material.R.style.Theme_Material3_Light);

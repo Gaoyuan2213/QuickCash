@@ -184,6 +184,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
                 ApplicationStatus.PENDING,
                 ApplicationStatus.ACCEPTED,
                 ApplicationStatus.DECLINED,
+                ApplicationStatus.PAID,
         };
 
         ArrayAdapter<ApplicationStatus> adapter = new ArrayAdapter<>(

@@ -85,7 +85,7 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
             if ("accepted".equalsIgnoreCase(application.getStatus())) {
                 holder.markAsCompleteBtn.setVisibility(View.VISIBLE);
 
-                if ("complete".equalsIgnoreCase(application.getStatus())) {
+                if (ApplicationStatus.COMPLETE.toString().equals(application.getStatus())) {
                     holder.markAsCompleteBtn.setEnabled(false);
                     holder.markAsCompleteBtn.setText("Completed");
                 }
@@ -94,7 +94,7 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
                     holder.markAsCompleteBtn.setOnClickListener(v -> {
                         holder.markAsCompleteBtn.setEnabled(false);
 
-                        FirebaseManager.getInstance().setApplicationStatus(application.getId(), ApplicationStatus.COMPLETED, new JobApplicationsManager.SetCallback() {
+                        FirebaseManager.getInstance().setApplicationStatus(application.getId(), ApplicationStatus.COMPLETE, new JobApplicationsManager.SetCallback() {
                             @Override
                             public void resolve() {
                                 holder.status.setText("Status: COMPLETE");
