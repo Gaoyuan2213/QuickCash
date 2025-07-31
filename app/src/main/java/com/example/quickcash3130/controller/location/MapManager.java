@@ -17,54 +17,27 @@ import java.util.List;
 
 public class MapManager {
     private GoogleMap mMap;
-    private Context context;
     private Geocoder geocoder;
-    Marker marker;
-    private List<Address> addressList;
 
 
     public MapManager(GoogleMap googleMap, Context context) {
         this.mMap = googleMap;
-        this.context = context;
         this.geocoder = new Geocoder(context);
     }
-    public void geocoderLocationFetch(Location location){
-        double latitude = location.getLatitude();
-        double longitude = location.getLongitude();
-        Log.d("location","latitude" + latitude + "longitute" + longitude);
-        try{
-            List<Address> addresses = geocoder.getFromLocation(latitude, longitude, 1);
-            String address = addresses.get(0).getLocality() + ":";
-            address += addresses.get(0).getCountryName();
-            LatLng latLng = new LatLng(latitude, longitude);
-            if (marker != null) {
-                marker.remove();
-            }
-            marker = mMap.addMarker(new MarkerOptions().position(latLng).title(address));
-            mMap.setMaxZoomPreference(15);
-            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 20));
 
-
-        }catch (IOException e) {
-            e.printStackTrace();
-        }
-
-
-        }
-    public void searchLocationAndMark(String location) {
+    public Address searchLocationAndMark(String location) {
         if (location == null || location.isEmpty()) {
-            return;
+            return null;
         }
 
-        Geocoder geocoder = new Geocoder(context);
-
         try{
-            addressList = geocoder.getFromLocationName(location, 1);
+            List<Address> addressList = geocoder.getFromLocationName(location, 1);
             if (!addressList.isEmpty()) {
                 Address address = addressList.get(0);
                 LatLng latLng = new LatLng(address.getLatitude(), address.getLongitude());
                 mMap.addMarker(new MarkerOptions().position(latLng).title(location));
                 mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15));
+                return address;
             }
 
 
@@ -72,15 +45,7 @@ public class MapManager {
             e.printStackTrace();
         }
 
-
-
+        return null;
     }
-    public Address getAddress(){
-        return addressList.get(0);
-    }
-
-
-
-
-    }
+}
 

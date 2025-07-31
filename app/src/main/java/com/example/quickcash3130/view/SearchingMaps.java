@@ -3,6 +3,7 @@ package com.example.quickcash3130.view;
 import android.content.Intent;
 import android.location.Address;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.SearchView;
 
@@ -38,16 +39,16 @@ public class SearchingMaps extends AppCompatActivity implements OnMapReadyCallba
 
             @Override
             public boolean onQueryTextSubmit(String query) {
-                if (mapManager != null) {
-                    mapManager.searchLocationAndMark(query);
-                    Address address = mapManager.getAddress();
-                    latitude = address.getLatitude();
-                    longitude = address.getLongitude();
-                    location = query;
-                }
+                if (mapManager == null) { return false; }
 
+                Address address = mapManager.searchLocationAndMark(query);
+                if (address == null) { return false; }
 
-                return false;
+                latitude = address.getLatitude();
+                longitude = address.getLongitude();
+                location = query;
+
+                return true;
             }
 
             @Override
@@ -65,12 +66,14 @@ public class SearchingMaps extends AppCompatActivity implements OnMapReadyCallba
     }
     private void setBtn(){
         upload.setOnClickListener(view->{
-            Intent back = new Intent();
-            back.putExtra("la",latitude);
-            back.putExtra("lo",longitude);
-            back.putExtra("name",location);
-            setResult(RESULT_OK, back);
-            finish();
+            if (location != null) {
+                Intent back = new Intent();
+                back.putExtra("la", latitude);
+                back.putExtra("lo", longitude);
+                back.putExtra("name", location);
+                setResult(RESULT_OK, back);
+                finish();
+            }
         });
     }
 }

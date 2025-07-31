@@ -106,7 +106,7 @@ public class PostJobActivity extends AppCompatActivity {
         String duration = inputDuration.getText().toString().trim();
         String category = inputCategory.getSelectedItem().toString().trim();
 
-        if (title.isEmpty() || description.isEmpty() || duration.isEmpty() || category.equals(CATEGORY_EMPTY_TEXT)) {
+        if (title.isEmpty() || description.isEmpty() || duration.isEmpty() || category.equals(CATEGORY_EMPTY_TEXT) || jobLocationData == null) {
             Toast.makeText(this, "Please fill all fields.", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -216,12 +216,13 @@ public class PostJobActivity extends AppCompatActivity {
                 result -> {
                     if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                          double latitude = result.getData().getDoubleExtra("la",0);
-                         double longtitude = result.getData().getDoubleExtra("lo",0);
+                         double longitude = result.getData().getDoubleExtra("lo",0);
                          String name = result.getData().getStringExtra("name");
-                         jobLocationData = new LocationData(latitude,longtitude,name);
-                         String loaction =name + ":" +  latitude + longtitude;
-                         search.setText(loaction);
+                         jobLocationData = new LocationData(latitude, longitude,name);
 
+                        locationDisplayText.setText("📍 " + jobLocationData.getName());
+                        locationDisplayText.setVisibility(View.VISIBLE);
+                        btnAddLocation.setText("Update location");
                     }
                 });
 
