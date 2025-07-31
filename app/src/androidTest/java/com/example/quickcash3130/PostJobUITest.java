@@ -76,6 +76,10 @@ public class PostJobUITest extends UIAutomatorTestInitializer {
         inputDescription.setText("You will be developing");
 
         UiObject inputCategory = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/inputCategory"));
+        inputCategory.click();
+        List<UiObject2> categories = device.findObjects(By.res("android:id/text1"));
+        categories.get(5).click();
+
         inputCategory.setText("IT");
 
         UiObject inputDuration = device.findObject(new UiSelector().resourceId(LAUNCHER_PACKAGE + ":id/inputDuration"));

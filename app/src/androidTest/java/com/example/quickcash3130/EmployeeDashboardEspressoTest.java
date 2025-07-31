@@ -41,14 +41,14 @@ public class EmployeeDashboardEspressoTest extends EspressoTestInitializer<Dashb
         Espresso.onView(withText("Suggested nearby jobs:"))
                 .check(matches(isDisplayed()));
 
-        // jobs 1, 3, and 5 are the 3 most nearby jobs, the other 3 are not nearby
+        // jobs 1 and 3, are the only 2 nearby jobs, the other 4 are not nearby
 
-        for (int i : new int[] { 1, 3, 5 }) {
+        for (int i : new int[] { 1, 3 }) {
             Espresso.onView(withText(String.format("Job %d", i)))
                     .check(matches(isDisplayed()));
         }
 
-        for (int i : new int[] { 2, 4, 6 }) {
+        for (int i : new int[] { 2, 4, 5, 6 }) {
             Espresso.onView(withText(String.format("Job %d", i)))
                     .check(doesNotExist());
         }

@@ -84,8 +84,10 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     public void employeeFindJobsCategoryFilterTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withId(R.id.findJobsCategoryText))
-                .perform(typeText("Grocery Shopper"));
+        Espresso.onView(withId(R.id.findJobsCategorySelect))
+                .perform(click());
+        Espresso.onView(withText("Grocery Shopper"))
+                .perform(click());
 
         Espresso.onView(withText("Search"))
                 .perform(click());
@@ -181,8 +183,10 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     public void employeeFindJobsCategoryAndLocationFiltersTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withId(R.id.findJobsCategoryText))
-                .perform(typeText("Grocery Shopper"));
+        Espresso.onView(withId(R.id.findJobsCategorySelect))
+                .perform(click());
+        Espresso.onView(withText("Grocery Shopper"))
+                .perform(click());
 
         Espresso.onView(withId(R.id.findJobsLocationText))
                 .perform(typeText("Dalhousie University"));
@@ -216,8 +220,10 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     public void employeeFindJobsCategoryAndKeywordsFiltersTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withId(R.id.findJobsCategoryText))
-                .perform(typeText("Grocery Shopper"));
+        Espresso.onView(withId(R.id.findJobsCategorySelect))
+                .perform(click());
+        Espresso.onView(withText("Grocery Shopper"))
+                .perform(click());
 
         Espresso.onView(withId(R.id.findJobsKeywordsText))
                 .perform(typeText("walk dog"));
@@ -286,8 +292,10 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     public void employeeFindJobsAllFiltersTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withId(R.id.findJobsCategoryText))
-                .perform(typeText("Grocery Shopper"));
+        Espresso.onView(withId(R.id.findJobsCategorySelect))
+                .perform(click());
+        Espresso.onView(withText("Grocery Shopper"))
+                .perform(click());
 
         Espresso.onView(withId(R.id.findJobsLocationText))
                 .perform(typeText("Dalhousie University"));
