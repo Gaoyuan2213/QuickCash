@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="qc_MainScreen">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_margin">32dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+    </style>
+
+    <style name="qc_CenterHeader">
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">25dp</item>
+    </style>
+
+    <style name="qc_HeaderSecondary">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:layout_marginBottom">68dp</item>item>
+    </style>
+
+    <style name="qc_ButtonPrimary">
+        <item name="android:layout_width">156dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">24dp</item>
+    </style>
+
+    <style name="qc_ButtonPrimary_Wide" parent="qc_ButtonPrimary">
+        <item name="android:layout_width">match_parent</item>
+    </style>
+
+    <style name="qc_ButtonSecondary">
+        <item name="android:layout_width">156dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/black</item>item>
+        <item name="android:backgroundTint">@color/buttonSecondary</item>item>
+    </style>
+
+    <style name="qc_ButtonSecondary_wide" parent="qc_ButtonSecondary">
+        <item name="android:layout_width">match_parent</item>
+    </style>
+
+    <style name="qc_TextInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">20dp</item>item>
+    </style>
+
+    <style name="qc_BoldInputLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>item>
+    </style>
+
+    <style name="qc_InputLabelDescriptor">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>item>
+    </style>
+
+
+
+    <style name="qc_HorizontalBar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginBottom">22dp</item>
+        <item name="android:background">?android:attr/textColorPrimary</item>item>
+    </style>
+
+</resources>

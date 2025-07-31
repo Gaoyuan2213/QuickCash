@@ -1,129 +1,125 @@
-<!-- In res/layout/activity_settings.xml -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".view.SettingsActivity">
+    android:layout_height="match_parent">
+    <LinearLayout android:id="@+id/settingsPage" style="@style/qc_MainScreen">
 
-    <LinearLayout
-        android:id="@+id/settingsPage"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <RelativeLayout
-            android:id="@+id/settingsHeader"
+        <!-- This is the header bar -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            style="@style/Widget.AppCompat.Light.ActionBar"
-            android:padding="10dp">
+            android:orientation="horizontal"
+            android:layout_marginBottom="25dp"
+            >
 
             <Button
                 android:id="@+id/closeSettingsBtn"
-                style="@style/Widget.AppCompat.Button.Borderless"
-                android:layout_width="wrap_content"
+                android:textColor="@color/black"
+                android:backgroundTint="@android:color/transparent"
+
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_marginStart="0dp"
-                android:minWidth="48dip"
-                android:nestedScrollingEnabled="false"
+                android:layout_weight="1"
+
                 android:text="\u2715"
-                android:textSize="20sp" />
+                android:textSize="22sp"
+                android:textStyle="bold"
+
+                android:gravity="left"
+                />
 
             <TextView
-                android:id="@+id/settingsTitle"
-                android:layout_width="match_parent"
+                style="@style/qc_CenterHeader"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="0dp"
-                android:paddingVertical="6dp"
+                android:id="@+id/settingsTitle"
                 android:text="Settings"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="24sp"
-                android:textStyle="bold" />
-        </RelativeLayout>
+                android:layout_gravity="center_vertical"
+                android:layout_marginVertical="7dp"
+                />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                />
+
+        </LinearLayout>
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/switchRoleBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="24dp"
-            android:layout_marginEnd="16dp"
             android:text="Switch Role" />
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/resetPasswordBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
             android:text="Reset Password" />
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/logoutBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
             android:text="Log Out" />
+
+        <!-- ****** LOGOUT CONFIRMATION POPUP ****** -->
+        <!-- previous value: android:layout_width="300dp" -->
+        <RelativeLayout
+            android:id="@+id/logoutConfirmationPopup"
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:background="@android:color/white"
+            android:elevation="4dp"
+            android:padding="20dp"
+            android:visibility="gone"
+            android:gravity="center"
+            >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                >
+
+                <TextView
+                    android:id="@+id/logoutConfirmationText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    android:text="@string/logoutConfirmation"
+                    android:textAlignment="center"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_horizontal"
+                    >
+
+                    <Button
+                        style="@style/qc_ButtonPrimary"
+                        android:id="@+id/logoutConfirmBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:layout_below="@id/logoutConfirmationText"
+                        android:text="@string/confirm" />
+
+                    <Button
+                        style="@style/qc_ButtonSecondary"
+                        android:id="@+id/logoutCancelBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:text="@string/cancel" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </RelativeLayout>
 
     </LinearLayout>
 
-    <!-- ****** LOGOUT CONFIRMATION POPUP ****** -->
-    <RelativeLayout
-        android:id="@+id/logoutConfirmationPopup"
-        android:layout_width="300dp"
-        android:layout_height="wrap_content"
-        android:background="@android:color/white"
-        android:elevation="4dp"
-        android:padding="20dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <TextView
-            android:id="@+id/logoutConfirmationText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentEnd="true"
-            android:layout_marginBottom="20dp"
-            android:text="@string/logoutConfirmation"
-            android:textAlignment="center"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/logoutCancelBtn"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/logoutConfirmationText"
-            android:layout_alignParentStart="true"
-            android:layout_marginTop="16dp"
-            android:text="@string/cancel" />
-
-        <Button
-            android:id="@+id/logoutConfirmBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/logoutConfirmationText"
-            android:layout_alignParentEnd="true"
-            android:layout_marginTop="16dp"
-            android:text="@string/confirm" />
-    </RelativeLayout>
-    <!-- *************************************** -->
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
