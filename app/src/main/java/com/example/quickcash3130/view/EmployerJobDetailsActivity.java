@@ -210,11 +210,11 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
 
         // These are the values that can be selected in the dropdown.
         final ApplicationStatus[] filterOptions = {
-                ApplicationStatus.PENDING,
-                ApplicationStatus.ACCEPTED,
-                ApplicationStatus.COMPLETE,
                 ApplicationStatus.PAID,
-                ApplicationStatus.DECLINED
+                ApplicationStatus.COMPLETE,
+                ApplicationStatus.ACCEPTED,
+                ApplicationStatus.PENDING,
+                ApplicationStatus.DECLINED,
         };
 
         ArrayAdapter<ApplicationStatus> adapter = new ArrayAdapter<>(

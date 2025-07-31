@@ -97,7 +97,7 @@ public class JobWithApplicationAdapter extends RecyclerView.Adapter<JobWithAppli
                         FirebaseManager.getInstance().setApplicationStatus(application.getId(), ApplicationStatus.COMPLETE, new JobApplicationsManager.SetCallback() {
                             @Override
                             public void resolve() {
-                                holder.status.setText("Status: COMPLETE");
+                                holder.status.setText("Status: PAID");
                                 holder.markAsCompleteBtn.setText("Completed");
                                 holder.markAsCompleteBtn.setEnabled(false);
 
