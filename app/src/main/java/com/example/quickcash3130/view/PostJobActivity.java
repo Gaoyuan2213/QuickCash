@@ -1,5 +1,6 @@
 package com.example.quickcash3130.view;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -11,6 +12,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.quickcash3130.R;
@@ -35,10 +37,12 @@ public class PostJobActivity extends AppCompatActivity {
     private Button btnAddLocation;
     private TextView locationDisplayText;
     private LocationData jobLocationData;
+    private  Button search;
     private ActivityResultLauncher<String[]> permissionRequestLauncher;
 
     private static final String TAG = "PostJobActivity";
     private static final String CATEGORY_EMPTY_TEXT = "Select a Category";
+    ActivityResultLauncher<Intent> launcher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +56,7 @@ public class PostJobActivity extends AppCompatActivity {
         postJobBtn = findViewById(R.id.postJobSubmitBtn);
         btnAddLocation = findViewById(R.id.btnAddLocation);
         locationDisplayText = findViewById(R.id.locationDisplayText);
+        search = findViewById(R.id.SearchLocation);
 
         CharSequence[] categories = getResources().getStringArray(R.array.categories);
         categories = ArrayUtils.concat(new String[] { CATEGORY_EMPTY_TEXT }, categories);
@@ -60,10 +65,12 @@ public class PostJobActivity extends AppCompatActivity {
         categoriesAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         inputCategory.setAdapter(categoriesAdapter);
 
+        search = findViewById(R.id.SearchLocation);
         postJobBtn.setOnClickListener(v -> postJobToFirebase());
         btnAddLocation.setOnClickListener(v -> addCurrentLocation());
-
+        setSearchingMaps();
         setupPermissionRequestLauncher();
+        setupSearchBtn();
     }
 
     @Override
@@ -99,7 +106,7 @@ public class PostJobActivity extends AppCompatActivity {
         String duration = inputDuration.getText().toString().trim();
         String category = inputCategory.getSelectedItem().toString().trim();
 
-        if (title.isEmpty() || description.isEmpty() || duration.isEmpty() || category.equals(CATEGORY_EMPTY_TEXT)) {
+        if (title.isEmpty() || description.isEmpty() || duration.isEmpty() || category.equals(CATEGORY_EMPTY_TEXT) || jobLocationData == null) {
             Toast.makeText(this, "Please fill all fields.", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -198,4 +205,26 @@ public class PostJobActivity extends AppCompatActivity {
         btnAddLocation.setText("Update location");
         btnAddLocation.setEnabled(true);
     };
+    private void setupSearchBtn(){
+        search.setOnClickListener(view->{
+            Intent intent = new Intent(this,SearchingMaps.class);
+            launcher.launch(intent);
+        });
+    }
+    private void setSearchingMaps(){
+        launcher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                         double latitude = result.getData().getDoubleExtra("la",0);
+                         double longitude = result.getData().getDoubleExtra("lo",0);
+                         String name = result.getData().getStringExtra("name");
+                         jobLocationData = new LocationData(latitude, longitude,name);
+
+                        locationDisplayText.setText("📍 " + jobLocationData.getName());
+                        locationDisplayText.setVisibility(View.VISIBLE);
+                        btnAddLocation.setText("Update location");
+                    }
+                });
+
+    }
 }

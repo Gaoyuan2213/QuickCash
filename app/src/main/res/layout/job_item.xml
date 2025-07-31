@@ -82,32 +82,38 @@
                     android:textStyle="bold"
                     android:visibility="visible" />
 
-                <Button
-                    android:id="@+id/jobMarkCompleteBtn"
-                    android:layout_width="189dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:text="Mark as Complete"
-                    android:textColor="@color/black"
-                    android:backgroundTint="@color/buttonSecondary"
-                    android:visibility="gone"/>
-
             </LinearLayout>
 
-            <Button
-                style="@style/qc_ButtonSecondary"
-                android:id="@+id/jobViewOnMapBtn"
-                android:text="View on Map"
-                />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <Button
+                    style="@style/qc_ButtonSecondary"
+                    android:id="@+id/jobViewOnMapBtn"
+                    android:text="View on Map"
+                    />
+
+            </LinearLayout>
 
         </LinearLayout>
 
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/jobEditBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
             android:text="Edit"
-            android:visibility="gone" />
+            android:layout_margin="5dp"
+            android:visibility="gone"
+            />
+
+        <Button
+            style="@style/qc_ButtonPrimary_Wide"
+            android:id="@+id/jobMarkCompleteBtn"
+            android:layout_margin="5dp"
+            android:text="Mark as Complete"
+            android:visibility="gone"
+            />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

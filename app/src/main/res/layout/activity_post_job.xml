@@ -65,6 +65,12 @@
             android:text="Add my location 📍"
             />
 
+        <Button
+            android:id="@+id/SearchLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Search for location" />
+
         <Space
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -77,9 +83,10 @@
             style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/postJobSubmitBtn"
             android:layout_marginTop="16dp"
-            android:textStyle="bold"
+            android:layout_marginBottom="48dp"
+            android:text="Post Job 📨"
             android:textSize="18dp"
-            android:text="Post Job 📨" />
+            android:textStyle="bold" />
 
     </LinearLayout>
 
