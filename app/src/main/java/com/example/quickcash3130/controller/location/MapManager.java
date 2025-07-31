@@ -18,19 +18,18 @@ import java.util.List;
 public class MapManager {
     private GoogleMap mMap;
     private Geocoder geocoder;
-
-
     public MapManager(GoogleMap googleMap, Context context) {
         this.mMap = googleMap;
         this.geocoder = new Geocoder(context);
     }
 
     public Address searchLocationAndMark(String location) {
+
         if (location == null || location.isEmpty()) {
             return null;
         }
 
-        try{
+        try {
             List<Address> addressList = geocoder.getFromLocationName(location, 1);
             if (!addressList.isEmpty()) {
                 Address address = addressList.get(0);
@@ -39,13 +38,14 @@ public class MapManager {
                 mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15));
                 return address;
             }
+            else {
+                Log.d("MapManager", "Failed to get location! Location: " + location);
+            }
 
-
-        }catch (IOException e) {
+        } catch (NullPointerException | IOException e) {
             e.printStackTrace();
         }
 
         return null;
     }
 }
-
