@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -19,9 +20,7 @@ import com.example.quickcash3130.controller.firebase.EditJobManager;
 import com.example.quickcash3130.controller.location.LocationConverterManager;
 import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.LocationData;
-import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.gms.maps.model.LatLng;
-
 
 import java.util.HashMap;
 import java.util.Map;
@@ -31,11 +30,11 @@ public class EditJobActivity extends AppCompatActivity {
 
     private static final String TAG = "EditJobActivity";
 
-    private TextInputEditText titleEditText;
-    private TextInputEditText descriptionEditText;
-    private TextInputEditText categoryEditText;
-    private TextInputEditText durationEditText;
-    private TextInputEditText locationNameEditText;
+    private EditText titleEditText;
+    private EditText descriptionEditText;
+    private EditText categoryEditText;
+    private EditText durationEditText;
+    private EditText locationNameEditText;
     private Button saveChangesButton;
     private ProgressBar progressBar;
 
