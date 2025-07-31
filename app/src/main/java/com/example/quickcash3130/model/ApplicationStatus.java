@@ -12,11 +12,11 @@ import java.io.Serializable;
   */
 public enum ApplicationStatus implements Serializable {
 
-    ACCEPTED,
     DECLINED,
     PENDING,
-    PAID,
+    ACCEPTED,
     COMPLETE,
+    PAID,
     ;
 
     /**
@@ -34,6 +34,32 @@ public enum ApplicationStatus implements Serializable {
 
         throw new IllegalArgumentException("Unknown status: " + status);
 
+    }
+
+    public boolean canPay() {
+        return (
+            this == COMPLETE
+        );
+    }
+
+    public boolean canDecline() {
+        return (
+                this == PENDING ||
+                this == ACCEPTED
+        );
+    }
+
+    public boolean canAccept() {
+        return (
+                this == PENDING ||
+                this == DECLINED
+        );
+    }
+
+    public boolean canReject() {
+        return (
+                this == COMPLETE
+        );
     }
 
 }

@@ -4,9 +4,9 @@ plugins {
     id 'com.google.firebase.crashlytics'
 }
 
-def credentialsPropertiesFile = rootProject.file("local.properties")
-def credentialsProperties = new Properties()
-credentialsProperties.load(new FileInputStream(credentialsPropertiesFile))
+def paypalPropertiesFile = rootProject.file("paypal.properties.secret")
+def paypalProperties = new Properties()
+paypalProperties.load(new FileInputStream(paypalPropertiesFile))
 
 android {
     namespace 'com.example.quickcash3130'
@@ -22,7 +22,7 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // PayPal sandbox client ID
-        buildConfigField "String", "PAYPAL_CLIENT_ID", ("\"".concat(credentialsProperties["PAYPAL_CLIENT_ID"]).concat("\""))
+        buildConfigField "String", "PAYPAL_CLIENT_ID", ("\"".concat(paypalProperties["PAYPAL_CLIENT_ID"]).concat("\""))
     }
 
     buildTypes {

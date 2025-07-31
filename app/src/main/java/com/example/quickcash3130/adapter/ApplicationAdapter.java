@@ -86,7 +86,7 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
 
         MaterialButton acceptButton = new MaterialButton(themedContext);
         acceptButton.setLayoutParams(buttonParams);
-        acceptButton.setText("Accept");
+        acceptButton.setText("Accept \u2705");
         acceptButton.setOnClickListener(v -> {
             ApplicationStatus newStatus = ApplicationStatus.ACCEPTED;
             if (application.getStatus().equals(newStatus.toString())) {
@@ -96,7 +96,7 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
             applications.remove(position);
             notifyItemRemoved(position);
         });
-        if (!application.getStatus().equals(ApplicationStatus.ACCEPTED.toString())) {
+        if (ApplicationStatus.fromString(application.getStatus()).canAccept()) {
             buttons.add(acceptButton);
         }
 
@@ -105,18 +105,19 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         payButton.setLayoutParams(buttonParams);
         payButton.setOnClickListener(v -> {
             Intent intent = new Intent(context, PayPalPaymentActivity.class);
+            intent.putExtra("application", application);
             context.startActivity(intent);
 
             // Mark application as complete after payment
             updateApplicationStatus(application.getId(), ApplicationStatus.PAID);
         });
         // Only add the pay button if this is an accepted application.
-        if (application.getStatus().equals(ApplicationStatus.ACCEPTED.toString())) {
+        if (ApplicationStatus.fromString(application.getStatus()).canPay()) {
             buttons.add(payButton);
         }
 
         MaterialButton declineButton = new MaterialButton(themedContext);
-        declineButton.setText("Decline");
+        declineButton.setText("Decline \u274C");
         acceptButton.setLayoutParams(buttonParams);
         declineButton.setOnClickListener(v -> {
             ApplicationStatus newStatus = ApplicationStatus.DECLINED;
@@ -127,8 +128,24 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
             applications.remove(position);
             notifyItemRemoved(position);
         });
-        if (!application.getStatus().equals(ApplicationStatus.DECLINED.toString())) {
+        if (ApplicationStatus.fromString(application.getStatus()).canDecline()) {
             buttons.add(declineButton);
+        }
+
+        MaterialButton rejectButton = new MaterialButton(themedContext);
+        rejectButton.setText("Reject \u274C");
+        acceptButton.setLayoutParams(buttonParams);
+        rejectButton.setOnClickListener(v -> {
+            ApplicationStatus newStatus = ApplicationStatus.ACCEPTED;
+            if (application.getStatus().equals(newStatus.toString())) {
+                return; // do nothing if the status didn't change.
+            }
+            updateApplicationStatus(application.getId(), newStatus);
+            applications.remove(position);
+            notifyItemRemoved(position);
+        });
+        if (ApplicationStatus.fromString(application.getStatus()).canReject()) {
+            buttons.add(rejectButton);
         }
 
         // Adds the buttons and spaces.
