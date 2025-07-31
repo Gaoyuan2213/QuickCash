@@ -40,12 +40,11 @@ public final class EditJobManager {
     }
 
     public static void getJobsForCurrentEmployer(FetchJobsCallback callback) {
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser == null) {
+        String currentEmployerId = FirebaseManager.getInstance().getUserId();
+        if (currentEmployerId == null) {
             callback.onFailure(new Exception("User not logged in."));
             return;
         }
-        String currentEmployerId = currentUser.getUid();
 
         DatabaseReference jobsRef = FirebaseDatabase.getInstance().getReference("jobs");
         jobsRef.orderByChild("employerId").equalTo(currentEmployerId)
@@ -142,13 +141,13 @@ public final class EditJobManager {
     }
 
     public static void updateJob(String jobIdToUpdate, Map<String, Object> updatedJobDataMap, String originalEmployerId, UpdateJobCallback callback) {
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser == null) {
+        String currentEmployerId = FirebaseManager.getInstance().getUserId();
+        if (currentEmployerId == null) {
             callback.onFailure(new Exception("User not logged in. Cannot update job."));
             return;
         }
 
-        if (!currentUser.getUid().equals(originalEmployerId)) {
+        if (!currentEmployerId.equals(originalEmployerId)) {
             callback.onFailure(new Exception("User is not authorized to update this job."));
             return;
         }

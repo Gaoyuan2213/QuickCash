@@ -102,7 +102,7 @@ public class EmployerPostings extends AppCompatActivity {
 
     private void fetchEmployerJobs() {
         // Optional: Show a loading indicator (e.g., ProgressBar)
-        EditJobManager.getJobsForCurrentEmployer(new EditJobManager.FetchJobsCallback() {
+        FirebaseManager.getInstance().getJobsForCurrentEmployer(new EditJobManager.FetchJobsCallback() {
             @Override
             public void onSuccess(List<JobData> jobs) {
                 // Optional: Hide loading indicator

@@ -32,10 +32,12 @@ public class EmployerPostingsUITest extends UIAutomatorTestInitializer {
         defineApplications(FAKE_JOB_DATA[FAKE_APPLICATION_JOB_INDEX].getJobId(), FAKE_APPLICATION_DATA);
 
         // change the user to have the same user ID as the job posting's employer, so that it shows up
+        final String USER_ID = FAKE_JOB_DATA[FAKE_APPLICATION_JOB_INDEX].getEmployerId();
+        Mockito.when(mockFirebaseManager.getUserId()).thenReturn(USER_ID);
         Mockito.doAnswer(invocation -> {
             UserManager.Callback callback = invocation.getArgument(0);
             callback.resolve(new UserData(
-                FAKE_JOB_DATA[FAKE_APPLICATION_JOB_INDEX].getEmployerId(),
+                USER_ID,
                 FAKE_USER_NAME,
                 FAKE_USER_EMAIL,
                 Role.EMPLOYER

@@ -6,6 +6,7 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withSubstring;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -66,13 +67,15 @@ public class EmployerNewJobNotificationEspressoTest extends EspressoTestInitiali
         onView(withId(R.id.inputDescription))
             .perform(typeText("You will be developing"));
 
-        onView(withId(R.id.inputCategory))
-            .perform(typeText("IT"));
-
         onView(withId(R.id.inputDuration))
             .perform(typeText("4 months"));
 
         closeSoftKeyboard();
+
+        onView(withId(R.id.inputCategory))
+                .perform(click());
+        onView(withText("Miscellaneous"))
+                .perform(click());
 
         onView(withSubstring("Add my location"))
             .perform(click());
@@ -85,7 +88,7 @@ public class EmployerNewJobNotificationEspressoTest extends EspressoTestInitiali
             argThat(job ->
                 job.getTitle().equals("Software Developer") &&
                 job.getDescription().equals("You will be developing") &&
-                job.getCategory().equals("IT") &&
+                job.getCategory().equals("Miscellaneous") &&
                 job.getDuration().equals("4 months") &&
                 job.getLocationName().equals(FAKE_LOCATION.getName())
             ),
