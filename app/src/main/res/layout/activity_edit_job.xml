@@ -1,0 +1,68 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout style="@style/qc_MainScreen">
+
+        <TextView
+            style="@style/qc_HeaderSecondary"
+            android:id="@+id/textView"
+            android:text="Edit Job"
+            />
+
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobTitleEditText"
+            android:hint="Job Title"
+            android:inputType="textCapWords" />
+
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobDescriptionEditText"
+            android:hint="Description"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            />
+
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobDurationEditText"
+            android:hint="Estimated Duration (e.g., 2 hours, 1 day)"
+            android:inputType="text" />
+
+        <TextView
+            android:id="@+id/editCategoryTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Category"
+            android:textSize="16sp" />
+
+        <Spinner
+            android:id="@+id/editCategorySelect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" />
+
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/editJobLocationNameEditText"
+            android:hint="Location Name (e.g., Dalplex, My Home)"
+            android:inputType="textPostalAddress" />
+
+        <ProgressBar
+            android:id="@+id/editJobProgressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            style="@style/qc_ButtonPrimary_Wide"
+            android:id="@+id/saveJobChangesButton"
+            android:text="Save Changes"
+            />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

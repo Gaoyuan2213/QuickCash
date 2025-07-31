@@ -1,129 +1,116 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".view.Registration">
+    android:layout_height="match_parent">
+    <LinearLayout style="@style/qc_MainScreen">
 
-    <Button
-        android:id="@+id/registrationClearBtn"
-        android:layout_width="148dp"
-        android:layout_height="51dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="48dp"
-        android:text="Clear"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.019"
-        app:layout_constraintStart_toEndOf="@+id/registrationSubmitBtn"
-        app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
+        <TextView
+            style="@style/qc_HeaderSecondary"
+            android:id="@+id/textView"
+            android:text="Create Your Account"
+            />
 
-    <Button
-        android:id="@+id/registrationSubmitBtn"
-        android:layout_width="156dp"
-        android:layout_height="53dp"
-        android:layout_marginStart="48dp"
-        android:layout_marginTop="48dp"
-        android:text="Submit"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/registrationUsernameInputField"
+            android:hint="Username"
+            android:inputType="text"
+            />
 
-    <EditText
-        android:id="@+id/registrationPasswordInputField"
-        android:layout_width="317dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="20dp"
-        android:ems="10"
-        android:hint="Password"
-        android:inputType="textPassword"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/resetPasswordEmail" />
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/resetPasswordEmail"
+            android:hint="Email"
+            android:inputType="textEmailAddress"
+            />
 
-    <EditText
-        android:id="@+id/registrationConfirmPasswordInputField"
-        android:layout_width="317dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="20dp"
-        android:ems="10"
-        android:hint="Confirm Password"
-        android:inputType="textPassword"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/registrationPasswordInputField" />
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/registrationPasswordInputField"
+            android:hint="Password"
+            android:inputType="textPassword"
+            />
 
-    <EditText
-        android:id="@+id/registrationUsernameInputField"
-        android:layout_width="317dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="68dp"
-        android:ems="10"
-        android:hint="Username"
-        android:inputType="text"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView" />
+        <EditText
+            style="@style/qc_TextInput"
+            android:id="@+id/registrationConfirmPasswordInputField"
+            android:hint="Confirm Password"
+            android:inputType="textPassword"
+            />
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="56dp"
-        android:text="Create Your Account"
-        android:textSize="24sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <EditText
-        android:id="@+id/resetPasswordEmail"
-        android:layout_width="317dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="20dp"
-        android:ems="10"
-        android:hint="Email"
-        android:inputType="textEmailAddress"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/registrationUsernameInputField" />
-
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="317dp"
-        android:layout_height="24dp"
-        android:layout_marginTop="15dp"
-        android:text="Select your role"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/registrationConfirmPasswordInputField" />
-
-    <RadioGroup
-        android:id="@+id/radioGroup"
-        android:layout_width="310dp"
-        android:layout_height="52dp"
-        android:layout_marginTop="5dp"
-        android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView2">
-
-        <RadioButton
-            android:id="@+id/employerRadioBtn"
-            android:layout_width="wrap_content"
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Employer" />
+            android:layout_marginBottom="5dp"
+            android:text="Select your role"
+            />
 
-        <RadioButton
-            android:id="@+id/employeeRadioButton"
-            android:layout_width="wrap_content"
+        <RadioGroup
+            android:id="@+id/radioGroup"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:checked="true"
-            android:text="Employee" />
+            android:orientation="horizontal">
 
-    </RadioGroup>
+            <RadioButton
+                android:id="@+id/employerRadioBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Employer" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <RadioButton
+                android:id="@+id/employeeRadioButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Employee" />
+
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toEndOf="@+id/registrationSubmitBtn"
+            app:layout_constraintTop_toBottomOf="@+id/radioGroup"
+            android:layout_marginTop="68dp"
+            >
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                />
+
+            <Button
+                style="@style/qc_ButtonPrimary"
+                android:id="@+id/registrationClearBtn"
+                android:text="Clear"
+                />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                />
+
+            <Button
+                android:id="@+id/registrationSubmitBtn"
+                style="@style/qc_ButtonPrimary"
+                android:text="Submit"
+                />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                />
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

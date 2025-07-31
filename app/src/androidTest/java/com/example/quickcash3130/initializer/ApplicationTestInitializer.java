@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.eq;
 
 import android.util.Log;
 
+import com.example.quickcash3130.controller.firebase.EditJobManager;
 import com.example.quickcash3130.controller.firebase.FindJobsManager;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
 import com.example.quickcash3130.controller.firebase.JobApplicationsManager;
@@ -25,6 +26,7 @@ import org.mockito.Mockito;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * helper class implements mock functionality into tests, to be inherited
@@ -139,9 +141,21 @@ public abstract class ApplicationTestInitializer {
             JobApplicationData.newJobApplication(
                     "id",
                     FAKE_JOB_DATA[FAKE_APPLICATION_JOB_INDEX].getJobId(),
-                    "employeeId",
+                    FAKE_USER_ID,
                     "Tester",
                     "Can you see my application?"
+            ).unwrap()
+    };
+
+    // fake application data 2
+    protected static final int FAKE_APPLICATION_JOB_INDEX_2 = 3;
+    protected static final JobApplicationData[] FAKE_APPLICATION_DATA_2 = {
+            JobApplicationData.newJobApplication(
+                    "id",
+                    FAKE_JOB_DATA[FAKE_APPLICATION_JOB_INDEX_2].getJobId(),
+                    FAKE_USER_ID,
+                    "Tester",
+                    "Can you see this application?"
             ).unwrap()
     };
 
@@ -208,6 +222,7 @@ public abstract class ApplicationTestInitializer {
     protected final void defineLoggedIn(Role role) {
         Mockito.when(mockFirebaseManager.isLoggedIn()).thenReturn(true);
         Mockito.when(mockFirebaseManager.getUserEmail()).thenReturn(FAKE_USER_EMAIL.getInner());
+        Mockito.when(mockFirebaseManager.getUserId()).thenReturn(FAKE_USER_ID);
         Mockito.doAnswer(invocation -> {
             UserManager.Callback callback = invocation.getArgument(0);
             callback.resolve(new UserData(FAKE_USER_ID, FAKE_USER_NAME, FAKE_USER_EMAIL, role));
@@ -226,6 +241,13 @@ public abstract class ApplicationTestInitializer {
             callback.resolve(jobs);
             return null;
         }).when(mockFirebaseManager).findJobs(any());
+
+        Mockito.doAnswer(invocation -> {
+            EditJobManager.FetchJobsCallback callback = invocation.getArgument(0);
+            String uid = mockFirebaseManager.getUserId();
+            callback.onSuccess(jobs.stream().filter(job -> job.getEmployerId().equals(uid)).collect(Collectors.toList()));
+            return null;
+        }).when(mockFirebaseManager).getJobsForCurrentEmployer(any());
     }
 
     /**
@@ -243,13 +265,18 @@ public abstract class ApplicationTestInitializer {
      * @param applications the list of applications to return
      */
     protected final void defineApplications(String jobId, List<JobApplicationData> applications) {
-        Log.d("AA", jobId);
         Mockito.doAnswer(invocation -> {
-            Log.d("AAA", "call?");
             JobApplicationsManager.GetCallback callback = invocation.getArgument(1);
             callback.resolve(applications);
             return null;
         }).when(mockFirebaseManager).getJobJobApplications(eq(jobId), any());
+
+        Mockito.doAnswer(invocation -> {
+            JobApplicationsManager.GetCallback callback = invocation.getArgument(0);
+            String uid = mockFirebaseManager.getUserId();
+            callback.resolve(applications.stream().filter(app -> app.getEmployeeId().equals(uid)).collect(Collectors.toList()));
+            return null;
+        }).when(mockFirebaseManager).getEmployeeJobApplications(any());
     }
 
     /**

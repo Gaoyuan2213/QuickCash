@@ -4,7 +4,10 @@
     <!-- Location permissions for GPS functionality -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- PayPal permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -58,6 +61,9 @@
         <activity
             android:name=".view.JobDetailsActivity"
             android:exported="false" />
+        <activity
+            android:name=".view.FavouriteJobsActivity"
+            android:exported="false" />
         <!--
             android:exported="false" is good practice here as this activity
             is likely only launched from within your app.
@@ -76,7 +82,14 @@
             android:exported="false" />
         <activity
             android:name=".view.EmployerJobDetailsActivity"
-            android:exported="false" /> <!-- registering the service, adding intent filter to it, helps in running it in the background -->
+            android:exported="false" />
+        <activity
+            android:name=".view.EmployeeViewApplicationsActivity"
+            android:exported="false" />
+        <activity android:name=".view.EditJobActivity"
+            android:label="Edit Job Posting"/>
+
+        <!--registering the service, adding intent filter to it, helps in running it in the background-->
         <service
             android:name=".view.MyFirebaseMessagingService"
             android:exported="true">
@@ -84,6 +97,40 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
+        <!-- PayPal Payment Activity -->
+        <activity
+            android:name=".view.PayPalPaymentActivity"
+            android:exported="false" />
+
+        <!-- PayPal Activities -->
+        <activity
+            android:name="com.paypal.android.sdk.payments.PaymentActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.paypal.android.sdk.payments.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.paypal.android.sdk.payments.PaymentMethodActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.paypal.android.sdk.payments.PaymentConfirmActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.paypal.android.sdk.payments.PayPalFuturePaymentActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.paypal.android.sdk.payments.FuturePaymentConsentActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.paypal.android.sdk.payments.FuturePaymentInfoActivity"
+            android:exported="false" />
+
+        <!-- PayPal Service -->
+        <service
+            android:name="com.paypal.android.sdk.payments.PayPalService"
+            android:exported="false" />
+
+
     </application>
 
 </manifest>

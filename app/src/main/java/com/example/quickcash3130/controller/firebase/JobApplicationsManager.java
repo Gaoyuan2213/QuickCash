@@ -2,6 +2,7 @@ package com.example.quickcash3130.controller.firebase;
 
 import androidx.annotation.NonNull;
 
+import com.example.quickcash3130.model.ApplicationStatus;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.userattribute.Role;
@@ -98,7 +99,8 @@ public final class JobApplicationsManager {
                 List<JobApplicationData> applications = new ArrayList<>();
                 for (DataSnapshot applicationSnap : snapshot.getChildren()) {
                     JobApplicationData application = applicationSnap.getValue(JobApplicationData.class);
-                    if (application != null && application.getStatus().equals("PENDING")) {
+                    // if (application != null && application.getStatus().equals("PENDING")) {
+                    if (application != null) { // we want all the applications and will handle if they're not pending elsewhere.
                         applications.add(application);
                     }
                 }
@@ -127,7 +129,7 @@ public final class JobApplicationsManager {
      * @param status the new status of the application
      * @param callback the callback that is called when the set either succeeds or fails
      */
-    public static void setApplicationStatus(String applicationId, String status, SetCallback callback) {
+    public static void setApplicationStatus(String applicationId, ApplicationStatus status, SetCallback callback) {
         DatabaseReference ref = FirebaseDatabase.getInstance()
                 .getReference(JOB_APPLICATION_REFERENCE_NAME)
                 .child(applicationId)

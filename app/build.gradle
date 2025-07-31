@@ -4,6 +4,10 @@ plugins {
     id 'com.google.firebase.crashlytics'
 }
 
+def paypalPropertiesFile = rootProject.file("paypal.properties.secret")
+def paypalProperties = new Properties()
+paypalProperties.load(new FileInputStream(paypalPropertiesFile))
+
 android {
     namespace 'com.example.quickcash3130'
     compileSdk 35
@@ -16,6 +20,9 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // PayPal sandbox client ID
+        buildConfigField "String", "PAYPAL_CLIENT_ID", ("\"".concat(paypalProperties["PAYPAL_CLIENT_ID"]).concat("\""))
     }
 
     buildTypes {
@@ -35,6 +42,7 @@ android {
     }
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 }
 
@@ -81,4 +89,6 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
     androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.3.0'
     androidTestImplementation 'org.mockito:mockito-android:5.18.0'
+    // Paypal Dependencies
+    implementation 'com.paypal.sdk:paypal-android-sdk:2.16.0'
 }

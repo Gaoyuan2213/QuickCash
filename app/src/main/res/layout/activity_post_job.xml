@@ -1,66 +1,52 @@
-<!-- In res/layout/activity_settings.xml -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".SettingsActivity">
+    android:layout_height="match_parent">
+    <LinearLayout style="@style/qc_MainScreen">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <RelativeLayout
-            android:id="@+id/settingsHeader"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="22dp"
-            style="@style/Widget.AppCompat.Light.ActionBar"
-            >
-
-            <TextView
-                android:id="@+id/settingsTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="0dp"
-                android:paddingVertical="6dp"
-                android:text="Create Listing"
-                android:textAlignment="center"
-                android:textSize="24sp"
-                android:textStyle="bold" />
-
-        </RelativeLayout>
+        <TextView
+            style="@style/qc_HeaderSecondary"
+            android:id="@+id/settingsTitle"
+            android:text="Create Listing"
+            />
 
         <EditText
+            style="@style/qc_TextInput"
             android:id="@+id/inputTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
             android:hint="Job Title" />
 
         <EditText
+            style="@style/qc_TextInput"
             android:id="@+id/inputDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
             android:hint="Description" />
 
         <EditText
-            android:id="@+id/inputCategory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:hint="Category" />
-
-        <EditText
+            style="@style/qc_TextInput"
             android:id="@+id/inputDuration"
+            android:hint="Duration" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:hint="Duration" />
+            >
+
+            <TextView
+                style="@style/qc_BoldInputLabel"
+                android:id="@+id/CategoryTitle"
+                android:text="Category"
+                android:layout_weight="1"
+                />
+
+            <Spinner
+                android:id="@+id/inputCategory"
+                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/locationDisplayText"
@@ -74,13 +60,10 @@
             android:visibility="gone" />
 
         <Button
+            style="@style/qc_ButtonSecondary_wide"
             android:id="@+id/btnAddLocation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="@color/buttonSecondary"
             android:text="Add my location 📍"
-            android:textColor="@color/black" />
+            />
 
         <Button
             android:id="@+id/SearchLocation"
@@ -95,10 +78,10 @@
             />
 
 
+        <!-- Special button with some extra styling -->
         <Button
+            style="@style/qc_ButtonPrimary_Wide"
             android:id="@+id/postJobSubmitBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="48dp"
             android:text="Post Job 📨"
@@ -107,4 +90,4 @@
 
     </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

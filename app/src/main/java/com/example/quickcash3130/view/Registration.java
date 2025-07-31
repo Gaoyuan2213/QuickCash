@@ -140,7 +140,7 @@ public class Registration extends AppCompatActivity {
             public void resolve(UserData user) {
                 Toast.makeText(Registration.this,"Account Created Successfully.", Toast.LENGTH_SHORT).show();
                 // Navigate to Main Activity
-                startActivity(new Intent(Registration.this, MainActivity.class));
+                startActivity(new Intent(Registration.this, DashboardActivity.class));
                 // Finish Registration Activity
                 finish();
             }

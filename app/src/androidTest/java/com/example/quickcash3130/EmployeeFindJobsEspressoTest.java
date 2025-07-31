@@ -1,6 +1,7 @@
 package com.example.quickcash3130;
 
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
@@ -8,6 +9,8 @@ import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+
+import static java.lang.Thread.sleep;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.Espresso;
@@ -60,6 +63,7 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     @Test
     public void employeeFindJobsNoFiltersTest() {
         Espresso.closeSoftKeyboard();
+
         Espresso.onView(withText("Search"))
             .perform(click());
 
@@ -67,13 +71,15 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
                 .check(matches(isDisplayed()));
 
         for (int i = 1; i <= 6; i++) {
-            Espresso.onView(withId(R.id.jobRecyclerView))
-                .perform(RecyclerViewActions.scrollTo(
-                    hasDescendant(withText(String.format("Job %d", i)))
-                ));
-
             Espresso.onView(withText(String.format("Job %d", i)))
-                .check(matches(isDisplayed()));
+                    .perform(scrollTo())
+                    .check(matches(isDisplayed()));
+//                .perform(RecyclerViewActions.scrollTo(
+//                    hasDescendant(withText(String.format("Job %d", i)))
+//                ));
+
+//            Espresso.onView(withText(String.format("Job %d", i)))
+//                .check(matches(isDisplayed()));
         }
     }
 
@@ -84,8 +90,10 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     public void employeeFindJobsCategoryFilterTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withId(R.id.findJobsCategoryText))
-                .perform(typeText("Grocery Shopper"));
+        Espresso.onView(withId(R.id.findJobsCategorySelect))
+                .perform(click());
+        Espresso.onView(withText("Grocery Shopper"))
+                .perform(click());
 
         Espresso.onView(withText("Search"))
                 .perform(click());
@@ -94,12 +102,8 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
                 .check(matches(isDisplayed()));
 
         for (int i : new int[] { 3, 6 }) {
-            Espresso.onView(withId(R.id.jobRecyclerView))
-                    .perform(RecyclerViewActions.scrollTo(
-                            hasDescendant(withText(String.format("Job %d", i)))
-                    ));
-
             Espresso.onView(withText(String.format("Job %d", i)))
+                    .perform(scrollTo())
                     .check(matches(isDisplayed()));
         }
 
@@ -126,12 +130,8 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
                 .check(matches(isDisplayed()));
 
         for (int i : new int[] { 1, 3, 5 }) {
-            Espresso.onView(withId(R.id.jobRecyclerView))
-                    .perform(RecyclerViewActions.scrollTo(
-                            hasDescendant(withText(String.format("Job %d", i)))
-                    ));
-
             Espresso.onView(withText(String.format("Job %d", i)))
+                    .perform(scrollTo())
                     .check(matches(isDisplayed()));
         }
 
@@ -158,12 +158,8 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
                 .check(matches(isDisplayed()));
 
         for (int i : new int[] { 2, 6 }) {
-            Espresso.onView(withId(R.id.jobRecyclerView))
-                    .perform(RecyclerViewActions.scrollTo(
-                            hasDescendant(withText(String.format("Job %d", i)))
-                    ));
-
             Espresso.onView(withText(String.format("Job %d", i)))
+                    .perform(scrollTo())
                     .check(matches(isDisplayed()));
         }
 
@@ -181,8 +177,10 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     public void employeeFindJobsCategoryAndLocationFiltersTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withId(R.id.findJobsCategoryText))
-                .perform(typeText("Grocery Shopper"));
+        Espresso.onView(withId(R.id.findJobsCategorySelect))
+                .perform(click());
+        Espresso.onView(withText("Grocery Shopper"))
+                .perform(click());
 
         Espresso.onView(withId(R.id.findJobsLocationText))
                 .perform(typeText("Dalhousie University"));
@@ -194,12 +192,8 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
                 .check(matches(isDisplayed()));
 
         for (int i : new int[] { 3 }) {
-            Espresso.onView(withId(R.id.jobRecyclerView))
-                    .perform(RecyclerViewActions.scrollTo(
-                            hasDescendant(withText(String.format("Job %d", i)))
-                    ));
-
             Espresso.onView(withText(String.format("Job %d", i)))
+                    .perform(scrollTo())
                     .check(matches(isDisplayed()));
         }
 
@@ -216,8 +210,10 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     public void employeeFindJobsCategoryAndKeywordsFiltersTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withId(R.id.findJobsCategoryText))
-                .perform(typeText("Grocery Shopper"));
+        Espresso.onView(withId(R.id.findJobsCategorySelect))
+                .perform(click());
+        Espresso.onView(withText("Grocery Shopper"))
+                .perform(click());
 
         Espresso.onView(withId(R.id.findJobsKeywordsText))
                 .perform(typeText("walk dog"));
@@ -229,12 +225,8 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
                 .check(matches(isDisplayed()));
 
         for (int i : new int[] { 6 }) {
-            Espresso.onView(withId(R.id.jobRecyclerView))
-                    .perform(RecyclerViewActions.scrollTo(
-                            hasDescendant(withText(String.format("Job %d", i)))
-                    ));
-
             Espresso.onView(withText(String.format("Job %d", i)))
+                    .perform(scrollTo())
                     .check(matches(isDisplayed()));
         }
 
@@ -264,12 +256,8 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
                 .check(matches(isDisplayed()));
 
         for (int i : new int[] { 3 }) {
-            Espresso.onView(withId(R.id.jobRecyclerView))
-                    .perform(RecyclerViewActions.scrollTo(
-                            hasDescendant(withText(String.format("Job %d", i)))
-                    ));
-
             Espresso.onView(withText(String.format("Job %d", i)))
+                    .perform(scrollTo())
                     .check(matches(isDisplayed()));
         }
 
@@ -286,8 +274,10 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
     public void employeeFindJobsAllFiltersTest() {
         Espresso.closeSoftKeyboard();
 
-        Espresso.onView(withId(R.id.findJobsCategoryText))
-                .perform(typeText("Grocery Shopper"));
+        Espresso.onView(withId(R.id.findJobsCategorySelect))
+                .perform(click());
+        Espresso.onView(withText("Grocery Shopper"))
+                .perform(click());
 
         Espresso.onView(withId(R.id.findJobsLocationText))
                 .perform(typeText("Dalhousie University"));
