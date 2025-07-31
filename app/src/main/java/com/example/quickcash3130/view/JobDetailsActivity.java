@@ -13,6 +13,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.quickcash3130.R;
+import com.example.quickcash3130.controller.firebase.FavouriteJobsManager;
 import com.example.quickcash3130.model.JobApplicationData;
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.model.UserData;
@@ -38,6 +39,8 @@ public class JobDetailsActivity extends AppCompatActivity {
      private Button viewOnMapBtn; // Keep if you use it
     private JobData job;
     private boolean hasApplied = false;
+    private Button favouriteBtn;
+    private boolean isFavourited = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +60,7 @@ public class JobDetailsActivity extends AppCompatActivity {
         loadJobInfo();
         initViewOnMapBtn();
         initApplyBtn();
+        initFavouriteBtn();
     }
 
     @Override
@@ -102,6 +106,20 @@ public class JobDetailsActivity extends AppCompatActivity {
                 updateApplyBtn();
             }
         });
+
+        FirebaseManager.getInstance().getEmployeeFavouritedJobs(new FavouriteJobsManager.GetCallback() {
+            @Override
+            public void resolve(List<String> favourites) {
+                isFavourited = favourites.contains(job.getJobId());
+                updateFavouriteBtn();
+            }
+
+            @Override
+            public void reject(Exception e) {
+                isFavourited = false;
+                updateFavouriteBtn();
+            }
+        });
     }
 
     /**
@@ -115,6 +133,7 @@ public class JobDetailsActivity extends AppCompatActivity {
         durationView = findViewById(R.id.jobDurationText);
         applyNowBtn = findViewById(R.id.applyNowBtn);
         viewOnMapBtn = findViewById(R.id.viewOnMapBtn);
+        favouriteBtn = findViewById(R.id.favouriteBtn);
     }
 
     /**
@@ -178,6 +197,65 @@ public class JobDetailsActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * method initializes the favourite button to commence the application process on click
+     */
+    private void initFavouriteBtn() {
+        favouriteBtn.setEnabled(false);
+
+        FirebaseManager.getInstance().getEmployeeFavouritedJobs(new FavouriteJobsManager.GetCallback() {
+            @Override
+            public void resolve(List<String> favourites) {
+                isFavourited = favourites.contains(job.getJobId());
+                updateFavouriteBtn();
+            }
+
+            @Override
+            public void reject(Exception e) {
+                Toast.makeText(JobDetailsActivity.this, "Could not load favourites", Toast.LENGTH_SHORT).show();
+                isFavourited = false;
+                updateFavouriteBtn();
+            }
+        });
+    }
+
+    /**
+     * method updates the text on the favourite button, being either "Unfavourite" or "Favourite"
+     */
+    private void updateFavouriteBtn() {
+        favouriteBtn.setText(isFavourited ? "Unfavourite" : "Favourite");
+        favouriteBtn.setEnabled(true);
+
+        favouriteBtn.setOnClickListener(v -> {
+            if (isFavourited) {
+                FirebaseManager.getInstance().removeFavourite(job.getJobId(), new FavouriteJobsManager.SetCallback() {
+                    @Override
+                    public void resolve() {
+                        isFavourited = false;
+                        updateFavouriteBtn();
+                    }
+
+                    @Override
+                    public void reject(Exception e) {
+                        Toast.makeText(JobDetailsActivity.this, "Failed to unfavourite job", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } else {
+                FirebaseManager.getInstance().addFavourite(job.getJobId(), new FavouriteJobsManager.SetCallback() {
+                    @Override
+                    public void resolve() {
+                        isFavourited = true;
+                        updateFavouriteBtn();
+                    }
+
+                    @Override
+                    public void reject(Exception e) {
+                        Toast.makeText(JobDetailsActivity.this, "Failed to favourite job", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        });
+    }
 
     /**
      * method shows the application dialog which prompts the user to enter a message and send the application

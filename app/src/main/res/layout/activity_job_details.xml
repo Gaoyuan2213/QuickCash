@@ -1,6 +1,6 @@
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
+    android:id="@+id/jobDetailsLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
     <LinearLayout style="@style/qc_MainScreen">
@@ -72,6 +72,13 @@
             android:id="@+id/applyNowBtn"
             android:layout_marginTop="16dp"
             android:text="Apply Now"
+            />
+
+        <Button
+            style='@style/qc_ButtonPrimary_Wide'
+            android:id="@+id/favouriteBtn"
+            android:layout_marginTop="12dp"
+            android:text="Favourite"
             />
 
     </LinearLayout>

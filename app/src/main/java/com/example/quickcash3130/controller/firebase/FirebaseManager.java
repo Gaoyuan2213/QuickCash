@@ -1,14 +1,13 @@
 package com.example.quickcash3130.controller.firebase;
 
 // Add these imports if they are not already there
-import android.app.Application;
 
 import com.example.quickcash3130.model.ApplicationStatus;
-import com.example.quickcash3130.model.JobData;
-import java.util.List;
+
 import java.util.Map;
 
 import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.userattribute.Email;
 import com.example.quickcash3130.model.userattribute.Password;
 import com.example.quickcash3130.model.userattribute.Role;
@@ -200,6 +199,33 @@ public class FirebaseManager {
     public void getEmployeeJobApplications(JobApplicationsManager.GetCallback callback) { // Assuming this callback is correctly defined in JobApplicationsManager
         JobApplicationsManager.getEmployeeJobApplications(callback);
     }
+
+    /**
+     * method favourites a job to the Firebase
+     * @param jobId the ID of the job to favourite
+     * @param callback the callback that is called when favourite either succeeds or fails
+     */
+    public void addFavourite(String jobId, FavouriteJobsManager.SetCallback callback) {
+        FavouriteJobsManager.addFavourite(jobId, callback);
+    }
+
+    /**
+     * method remove favourite from the Firebase
+     * @param jobId the ID of the job to favourite
+     * @param callback the callback that is called when remove either succeeds or fails
+     */
+    public void removeFavourite(String jobId, FavouriteJobsManager.SetCallback callback) {
+        FavouriteJobsManager.removeFavourite(jobId, callback);
+    }
+
+    /**
+     * method gets all job that the user favourited, if they are an employee
+     * @param callback the callback that is called when the fetch either succeeds or fails
+     */
+    public void getEmployeeFavouritedJobs(FavouriteJobsManager.GetCallback callback) {
+        FavouriteJobsManager.getEmployeeFavouritedJobs(callback);
+    }
+
 
 
     /**
