@@ -1,9 +1,6 @@
 package com.example.quickcash3130.controller.firebase;
 
-import androidx.annotation.NonNull;
-
 import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -16,11 +13,11 @@ import java.util.List;
 /**
  * utility class defines methods to get and update favourite jobs
  */
-public final class UserFavouritesManager {
+public final class FavouriteJobsManager {
 
     private static final String USERS_REFERENCE_NAME = "users";
 
-    private UserFavouritesManager() { }
+    private FavouriteJobsManager() { }
 
     /**
      * Interface for getting favourited jobs

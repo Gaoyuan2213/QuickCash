@@ -11,7 +11,7 @@ import com.example.quickcash3130.R;
 import com.example.quickcash3130.adapter.JobAdapter;
 import com.example.quickcash3130.controller.firebase.FindJobsManager;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;
-import com.example.quickcash3130.controller.firebase.UserFavouritesManager;
+import com.example.quickcash3130.controller.firebase.FavouriteJobsManager;
 import com.example.quickcash3130.controller.firebase.UserManager;
 import com.example.quickcash3130.controller.location.LocationPermissionManager;
 import com.example.quickcash3130.model.JobData;
@@ -77,7 +77,7 @@ public class FavouriteJobsActivity extends AppCompatActivity {
     }
 
     private void getFavouritedJobs() {
-        FirebaseManager.getInstance().getEmployeeFavouritedJobs(new UserFavouritesManager.GetCallback() {
+        FirebaseManager.getInstance().getEmployeeFavouritedJobs(new FavouriteJobsManager.GetCallback() {
             @Override
             public void resolve(List<String> favouriteJobIds) {
                 FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {

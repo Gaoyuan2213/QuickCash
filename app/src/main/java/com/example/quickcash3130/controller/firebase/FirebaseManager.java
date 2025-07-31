@@ -1,11 +1,9 @@
 package com.example.quickcash3130.controller.firebase;
 
 // Add these imports if they are not already there
-import android.app.Application;
 
 import com.example.quickcash3130.model.ApplicationStatus;
-import com.example.quickcash3130.model.JobData;
-import java.util.List;
+
 import java.util.Map;
 
 import com.example.quickcash3130.model.LocationData;
@@ -207,11 +205,11 @@ public class FirebaseManager {
      * @param jobId the ID of the job to favourite
      * @param callback the callback that is called when favourite either succeeds or fails
      */
-    public void addFavourite(String jobId, UserFavouritesManager.SetCallback callback) {
+    public void addFavourite(String jobId, FavouriteJobsManager.SetCallback callback) {
         getUser(new UserManager.Callback() {
             @Override
             public void resolve(UserData user) {
-                UserFavouritesManager.addFavourite(user.getId(), jobId, callback);
+                FavouriteJobsManager.addFavourite(user.getId(), jobId, callback);
             }
 
             @Override
@@ -226,11 +224,11 @@ public class FirebaseManager {
      * @param jobId the ID of the job to favourite
      * @param callback the callback that is called when remove either succeeds or fails
      */
-    public void removeFavourite(String jobId, UserFavouritesManager.SetCallback callback) {
+    public void removeFavourite(String jobId, FavouriteJobsManager.SetCallback callback) {
         getUser(new UserManager.Callback() {
             @Override
             public void resolve(UserData user) {
-                UserFavouritesManager.removeFavourite(user.getId(), jobId, callback);
+                FavouriteJobsManager.removeFavourite(user.getId(), jobId, callback);
             }
 
             @Override
@@ -244,8 +242,8 @@ public class FirebaseManager {
      * method gets all job that the user favourited, if they are an employee
      * @param callback the callback that is called when the fetch either succeeds or fails
      */
-    public void getEmployeeFavouritedJobs(UserFavouritesManager.GetCallback callback) {
-        UserFavouritesManager.getEmployeeFavouritedJobs(callback);
+    public void getEmployeeFavouritedJobs(FavouriteJobsManager.GetCallback callback) {
+        FavouriteJobsManager.getEmployeeFavouritedJobs(callback);
     }
 
 
