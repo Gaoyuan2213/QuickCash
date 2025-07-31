@@ -81,6 +81,16 @@
             app:layout_constraintTop_toBottomOf="@id/jobDescriptionText" />
 
         <!-- Here we add a horizontal line to split the UI -->
+        <Button
+            android:id="@+id/editJobBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Edit Job"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/jobDescriptionText" />
+
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
