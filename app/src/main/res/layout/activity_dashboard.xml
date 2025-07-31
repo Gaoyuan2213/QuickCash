@@ -70,6 +70,15 @@
         android:text="My Applications"
         android:visibility="gone" />
 
+    <Button
+        android:id="@+id/viewFavouritesBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="My Favourites"
+        android:visibility="gone" />
+
+
     <LinearLayout
         android:id="@+id/suggestedJobsContainer"
         android:layout_width="match_parent"

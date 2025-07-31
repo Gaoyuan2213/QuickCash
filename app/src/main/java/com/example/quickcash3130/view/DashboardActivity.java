@@ -51,6 +51,7 @@ public class DashboardActivity extends AppCompatActivity {
     private Button jobPostBtn;
     private Button myJobsBtn;
     private Button viewApplicationsBtn;
+    private Button viewFavouritesBtn;
 
     private JobAdapter suggestedJobAdapter;
     private List<JobData> nearbyJobList;
@@ -68,6 +69,7 @@ public class DashboardActivity extends AppCompatActivity {
         initJobPostBtn();
         initMyJobsBtn();
         initViewApplicationsBtn();
+        initViewFavouritesBtn();
 
         requestLocationPermission();
         requestNotificationPermission();
@@ -100,6 +102,7 @@ public class DashboardActivity extends AppCompatActivity {
         jobPostBtn = findViewById(R.id.postJobBtn);
         myJobsBtn = findViewById(R.id.myJobs);
         viewApplicationsBtn = findViewById(R.id.viewApplicationsBtn);
+        viewFavouritesBtn = findViewById(R.id.viewFavouritesBtn);
 
         suggestedJobsRecyclerView = findViewById(R.id.suggestedJobsRecyclerView);
         suggestedJobsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -133,6 +136,7 @@ public class DashboardActivity extends AppCompatActivity {
                     jobPostBtn.setVisibility(View.VISIBLE);
                     myJobsBtn.setVisibility(View.VISIBLE);
                     viewApplicationsBtn.setVisibility(View.GONE);
+                    viewFavouritesBtn.setVisibility(View.GONE);
 
                     // if this is an employer, do not receive notifications for nearby jobs
                     AppNotificationManager.getInstance(DashboardActivity.this).unsubscribeFromNearbyJobs();
@@ -144,6 +148,7 @@ public class DashboardActivity extends AppCompatActivity {
                     jobPostBtn.setVisibility(View.GONE);
                     myJobsBtn.setVisibility(View.GONE);
                     viewApplicationsBtn.setVisibility(View.VISIBLE);
+                    viewFavouritesBtn.setVisibility(View.VISIBLE);
 
                     // if this is an employee, receive notifications for nearby jobs
                     AppNotificationManager.getInstance(DashboardActivity.this).subscribeToNearbyJobs();
@@ -211,6 +216,17 @@ public class DashboardActivity extends AppCompatActivity {
             startActivity(intent);
         });
     }
+
+    /**
+     * method initializes the view favourite button to redirect to the favourite jobs page on click
+     */
+    private void initViewFavouritesBtn() {
+        viewFavouritesBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, FavouriteJobsActivity.class);
+            startActivity(intent);
+        });
+    }
+
 
     /**
      * method updates the suggested jobs based on closest distance to a given location

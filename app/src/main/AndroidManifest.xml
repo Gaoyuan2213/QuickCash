@@ -51,6 +51,9 @@
         <activity
             android:name=".view.JobDetailsActivity"
             android:exported="false" />
+        <activity
+            android:name=".view.FavouriteJobsActivity"
+            android:exported="false" />
         <!--
             android:exported="false" is good practice here as this activity
             is likely only launched from within your app.

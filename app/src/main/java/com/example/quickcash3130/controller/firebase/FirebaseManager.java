@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.example.quickcash3130.model.LocationData;
+import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.userattribute.Email;
 import com.example.quickcash3130.model.userattribute.Password;
 import com.example.quickcash3130.model.userattribute.Role;
@@ -200,6 +201,53 @@ public class FirebaseManager {
     public void getEmployeeJobApplications(JobApplicationsManager.GetCallback callback) { // Assuming this callback is correctly defined in JobApplicationsManager
         JobApplicationsManager.getEmployeeJobApplications(callback);
     }
+
+    /**
+     * method favourites a job to the Firebase
+     * @param jobId the ID of the job to favourite
+     * @param callback the callback that is called when favourite either succeeds or fails
+     */
+    public void addFavourite(String jobId, UserFavouritesManager.SetCallback callback) {
+        getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(UserData user) {
+                UserFavouritesManager.addFavourite(user.getId(), jobId, callback);
+            }
+
+            @Override
+            public void reject(Exception e) {
+                callback.reject(e);
+            }
+        });
+    }
+
+    /**
+     * method remove favourite from the Firebase
+     * @param jobId the ID of the job to favourite
+     * @param callback the callback that is called when remove either succeeds or fails
+     */
+    public void removeFavourite(String jobId, UserFavouritesManager.SetCallback callback) {
+        getUser(new UserManager.Callback() {
+            @Override
+            public void resolve(UserData user) {
+                UserFavouritesManager.removeFavourite(user.getId(), jobId, callback);
+            }
+
+            @Override
+            public void reject(Exception e) {
+                callback.reject(e);
+            }
+        });
+    }
+
+    /**
+     * method gets all job that the user favourited, if they are an employee
+     * @param callback the callback that is called when the fetch either succeeds or fails
+     */
+    public void getEmployeeFavouritedJobs(UserFavouritesManager.GetCallback callback) {
+        UserFavouritesManager.getEmployeeFavouritedJobs(callback);
+    }
+
 
 
     /**

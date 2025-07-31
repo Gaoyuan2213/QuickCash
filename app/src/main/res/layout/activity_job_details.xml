@@ -83,5 +83,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/viewOnMapBtn" />
 
+    <Button
+        android:id="@+id/favouriteBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Favourite"
+        android:layout_marginTop="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/applyNowBtn" />
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
