@@ -44,7 +44,7 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView welcomeTextView;
     private TextView locationTextView;
     private Button settingsBtn;
-    // private LinearLayout suggestedJobsContainer;
+    private LinearLayout suggestedJobsContainer;
     private TextView suggestedJobsStatus;
     private RecyclerView suggestedJobsRecyclerView;
     private Button jobSearchBtn;
@@ -94,7 +94,7 @@ public class DashboardActivity extends AppCompatActivity {
         welcomeTextView = findViewById(R.id.welcomeTextView);
         locationTextView = findViewById(R.id.locationTextView);
         settingsBtn = findViewById(R.id.settingsBtn);
-        // suggestedJobsContainer = findViewById(R.id.suggestedJobsContainer);
+        suggestedJobsContainer = findViewById(R.id.suggestedJobsContainer);
         suggestedJobsStatus = findViewById(R.id.suggestedJobsStatus);
         jobSearchBtn = findViewById(R.id.findJobBtn);
         jobPostBtn = findViewById(R.id.postJobBtn);
@@ -128,7 +128,7 @@ public class DashboardActivity extends AppCompatActivity {
 
                 if (role == Role.EMPLOYER) {
                     // show employer-specific UI
-                    // suggestedJobsContainer.setVisibility(View.GONE);
+                    suggestedJobsContainer.setVisibility(View.GONE);
                     jobSearchBtn.setVisibility(View.GONE);
                     jobPostBtn.setVisibility(View.VISIBLE);
                     myJobsBtn.setVisibility(View.VISIBLE);
@@ -139,7 +139,7 @@ public class DashboardActivity extends AppCompatActivity {
 
                 } else if (role == Role.EMPLOYEE) {
                     // show employee-specific UI
-                    // suggestedJobsContainer.setVisibility(View.VISIBLE);
+                    suggestedJobsContainer.setVisibility(View.VISIBLE);
                     jobSearchBtn.setVisibility(View.VISIBLE);
                     jobPostBtn.setVisibility(View.GONE);
                     myJobsBtn.setVisibility(View.GONE);

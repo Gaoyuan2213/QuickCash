@@ -75,29 +75,39 @@
             android:text="My Applications"
             android:visibility="gone" />
 
-        <TextView
-            android:layout_marginTop="12dp"
-            android:id="@+id/suggestedJobsDesc"
+        <LinearLayout
+            android:id="@+id/suggestedJobsContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Suggested nearby jobs:"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            >
 
-        <TextView
-            android:layout_marginTop="12dp"
-            android:id="@+id/suggestedJobsStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Loading..." />
+            <TextView
+                android:layout_marginTop="12dp"
+                android:id="@+id/suggestedJobsDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Suggested nearby jobs:"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:layout_marginTop="12dp"
-            android:id="@+id/suggestedJobsRecyclerView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fadeScrollbars="false"
-            android:scrollbars="vertical" />
+            <TextView
+                android:layout_marginTop="12dp"
+                android:id="@+id/suggestedJobsStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Loading..." />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:layout_marginTop="12dp"
+                android:id="@+id/suggestedJobsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fadeScrollbars="false"
+                android:scrollbars="vertical" />
+
+
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>
