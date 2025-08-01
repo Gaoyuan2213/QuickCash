@@ -26,12 +26,12 @@ public final class Password {
      */
     public static Result<Password> fromString(@NonNull String password) {
 
-        String trimmed_password = password.trim();
+        String trimmedPassword = password.trim();
 
         String passwordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$";
         Pattern pattern = Pattern.compile(passwordRegex);
-        if (pattern.matcher(trimmed_password).matches()) {
-            return Result.ok(new Password(trimmed_password));
+        if (pattern.matcher(trimmedPassword).matches()) {
+            return Result.ok(new Password(trimmedPassword));
         }
         else {
             return Result.err(new RuntimeException(

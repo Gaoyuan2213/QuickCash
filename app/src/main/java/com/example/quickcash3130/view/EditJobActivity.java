@@ -176,7 +176,7 @@ public class EditJobActivity extends AppCompatActivity {
                     locationNameEditText.requestFocus();
                     return;
                 }
-            } else if (currentJobData != null && currentJobData.getLocation() != null) {
+            } else if (currentJobData.getLocation() != null) {
                 newLocationData = currentJobData.getLocation();
             }
         }

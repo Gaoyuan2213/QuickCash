@@ -74,12 +74,6 @@ public class EmployeeFindJobsEspressoTest extends EspressoTestInitializer<FindJo
             Espresso.onView(withText(String.format("Job %d", i)))
                     .perform(scrollTo())
                     .check(matches(isDisplayed()));
-//                .perform(RecyclerViewActions.scrollTo(
-//                    hasDescendant(withText(String.format("Job %d", i)))
-//                ));
-
-//            Espresso.onView(withText(String.format("Job %d", i)))
-//                .check(matches(isDisplayed()));
         }
     }
 

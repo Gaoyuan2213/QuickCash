@@ -1,5 +1,7 @@
 package com.example.quickcash3130.controller.firebase;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -7,8 +9,6 @@ import com.example.quickcash3130.model.JobData;
 import com.example.quickcash3130.model.LocationData;
 import com.example.quickcash3130.util.rusttype.Result; // Ensure this import is correct
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -75,10 +75,10 @@ public final class EditJobManager {
                                 if (maybeJob.isOk()) {
                                     jobsList.add(maybeJob.unwrap());
                                 } else {
-                                    System.err.println("Skipping job due to creation error: " + firebaseKey + " - " + (maybeJob.getError() != null ? maybeJob.getError().getMessage() : "Unknown error"));
+                                    Log.e("EditJob", "Skipping job due to creation error: " + firebaseKey + " - " + (maybeJob.getError() != null ? maybeJob.getError().getMessage() : "Unknown error"));
                                 }
                             } else {
-                                System.err.println("Skipping job due to missing key or employerId: " + firebaseKey);
+                                Log.e("EditJob", "Skipping job due to missing key or employerId: " + firebaseKey);
                             }
                         }
                         callback.onSuccess(jobsList);

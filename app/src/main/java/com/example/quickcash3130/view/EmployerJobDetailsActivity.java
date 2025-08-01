@@ -50,7 +50,7 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
     private Button editJobBtn;
     private Spinner filterSelectionSpinner;
     /**
-     * This is the value  that is currently filtering the job applications.
+     * This is the value that is currently filtering the job applications.
      */
     private ApplicationStatus filter = ApplicationStatus.PENDING;
     private RecyclerView recyclerView;
@@ -176,7 +176,6 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
                 }
 
                 applicationList.clear();
-                // applicationList.addAll(applications);
                 applicationList.addAll(filteredApplications);
 
                 adapter.notifyDataSetChanged();
@@ -217,14 +216,14 @@ public class EmployerJobDetailsActivity extends AppCompatActivity {
                 ApplicationStatus.DECLINED,
         };
 
-        ArrayAdapter<ApplicationStatus> adapter = new ArrayAdapter<>(
+        ArrayAdapter<ApplicationStatus> filterAdapter = new ArrayAdapter<>(
                 getApplicationContext(),
                 android.R.layout.simple_spinner_item,
                 filterOptions
         );
 
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        filterSelectionSpinner.setAdapter(adapter);
+        filterAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        filterSelectionSpinner.setAdapter(filterAdapter);
 
         filterSelectionSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override

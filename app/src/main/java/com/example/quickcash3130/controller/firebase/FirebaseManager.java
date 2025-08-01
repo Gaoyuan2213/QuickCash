@@ -7,7 +7,6 @@ import com.example.quickcash3130.model.ApplicationStatus;
 import java.util.Map;
 
 import com.example.quickcash3130.model.LocationData;
-import com.example.quickcash3130.model.UserData;
 import com.example.quickcash3130.model.userattribute.Email;
 import com.example.quickcash3130.model.userattribute.Password;
 import com.example.quickcash3130.model.userattribute.Role;

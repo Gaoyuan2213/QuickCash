@@ -6,10 +6,6 @@ import com.example.quickcash3130.model.ApplicationStatus;
 
 import org.junit.Test;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.ObjectOutputStream;
-
 public class ApplicationStatusTest {
 
     /**
