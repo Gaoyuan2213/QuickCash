@@ -39,10 +39,10 @@ import java.util.Map;
 @RunWith(AndroidJUnit4.class)
 public class EditJobsEspressoTest {
 
-    private final String TEST_JOB_ID = "espressoJobEdit123";
-    private final String TEST_EMPLOYER_ID = "espressoEmployerABC";
-    private final String INITIAL_TITLE = "Initial Job Title";
-    private final String NEW_TITLE_TEXT = "Updated Espresso Job Title";
+    private static final String TEST_JOB_ID = "espressoJobEdit123";
+    private static final String TEST_EMPLOYER_ID = "espressoEmployerABC";
+    private static final String INITIAL_TITLE = "Initial Job Title";
+    private static final String NEW_TITLE_TEXT = "Updated Espresso Job Title";
     private FirebaseManager mockFirebaseManager;
 
     @Before

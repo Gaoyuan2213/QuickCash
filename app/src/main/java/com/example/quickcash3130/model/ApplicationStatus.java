@@ -2,9 +2,6 @@ package com.example.quickcash3130.model;
 
 import androidx.annotation.NonNull;
 
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;
 
 /**

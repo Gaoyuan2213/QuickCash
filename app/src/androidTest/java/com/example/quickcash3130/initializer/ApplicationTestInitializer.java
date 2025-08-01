@@ -3,8 +3,6 @@ package com.example.quickcash3130.initializer;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 
-import android.util.Log;
-
 import com.example.quickcash3130.controller.firebase.EditJobManager;
 import com.example.quickcash3130.controller.firebase.FindJobsManager;
 import com.example.quickcash3130.controller.firebase.FirebaseManager;

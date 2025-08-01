@@ -23,6 +23,8 @@ import java.util.Map;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
+    private static final String TAG = "NotificationReceived";
+
     //creating a token, registering with the firebase messaging service
     @Override
     public void onNewToken(@NonNull String token) {
@@ -46,7 +48,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
         //getting the data
         final Map<String, String> data = message.getData();
-        Log.d("NotificationReceived", "Title: " + title + ", Body: " + body + ", Data: " + data);
+        Log.d(TAG, "Title: " + title + ", Body: " + body + ", Data: " + data);
 
         // get and decode the job data from the message
         JobData job;
@@ -59,12 +61,12 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             jobBais.close();
             jobOis.close();
         } catch (Exception e) {
-            Log.e("NotificationReceived", "Failed to parse job data");
+            Log.e(TAG, "Failed to parse job data");
             return;
         }
 
         if (!AppNotificationManager.getInstance(this).isNearby(this, job.getLocation())) {
-            Log.d("NotificationReceived", "Notification for job that is not nearby");
+            Log.d(TAG, "Notification for job that is not nearby");
             return;
         }
 

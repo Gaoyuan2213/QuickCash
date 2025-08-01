@@ -16,6 +16,7 @@ import java.util.List;
 public final class FavouriteJobsManager {
 
     private static final String USERS_REFERENCE_NAME = "users";
+    private static final String FAVOURITES_REFERENCE_NAME = "favourites";
 
     private FavouriteJobsManager() { }
 
@@ -50,7 +51,7 @@ public final class FavouriteJobsManager {
                 DatabaseReference userRef = FirebaseDatabase.getInstance()
                         .getReference(USERS_REFERENCE_NAME)
                         .child(user.getId())
-                        .child("favourites");
+                        .child(FAVOURITES_REFERENCE_NAME);
 
                 userRef.get().addOnSuccessListener(snapshot -> {
                     List<String> favourites = new ArrayList<>();
@@ -107,7 +108,7 @@ public final class FavouriteJobsManager {
         DatabaseReference ref = FirebaseDatabase.getInstance()
                 .getReference(USERS_REFERENCE_NAME)
                 .child(userId)
-                .child("favourites");
+                .child(FAVOURITES_REFERENCE_NAME);
 
         ref.get().addOnSuccessListener(snapshot -> {
             List<String> favs = new ArrayList<>();
@@ -131,7 +132,7 @@ public final class FavouriteJobsManager {
         DatabaseReference ref = FirebaseDatabase.getInstance()
                 .getReference(USERS_REFERENCE_NAME)
                 .child(userId)
-                .child("favourites");
+                .child(FAVOURITES_REFERENCE_NAME);
 
         ref.get().addOnSuccessListener(snapshot -> {
             List<String> favs = new ArrayList<>();

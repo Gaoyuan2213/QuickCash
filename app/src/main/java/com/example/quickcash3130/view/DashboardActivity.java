@@ -247,8 +247,9 @@ public class DashboardActivity extends AppCompatActivity {
                 nearbyJobList.clear();
                 // get the nearest 3 elements, or all jobs if there are less, and pass them to the adapter
                 for (int i = 0; i < 3 && i < nearbyJobs.size(); i++) {
-                    // this is never empty, since the size of the nearbyJobs list is guaranteed to be at least 1
-                    JobData mostRecentJob = nearbyJobs.stream().max(Comparator.comparingLong(JobData::getTimestamp)).get();
+                    Optional<JobData> maybeMostRecentJob = nearbyJobs.stream().max(Comparator.comparingLong(JobData::getTimestamp));
+                    if (maybeMostRecentJob.isEmpty()) { break; }
+                    JobData mostRecentJob = maybeMostRecentJob.get();
                     nearbyJobList.add(mostRecentJob);
                     nearbyJobs.remove(mostRecentJob);
                 }

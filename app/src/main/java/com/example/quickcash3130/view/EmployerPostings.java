@@ -31,13 +31,10 @@ public class EmployerPostings extends AppCompatActivity {
     private RecyclerView recyclerView;
     private JobAdapter jobAdapter;
     private final List<JobData> jobList = new ArrayList<>();
+
+    private static final String TAG = "EmployerPostings";
     private static final int EDIT_JOB_REQUEST_CODE = 101;
 
-    // The JobManagementActionsListener interface you defined earlier might be redundant
-    // if JobAdapter.JobItemActionsListener serves the same purpose directly.
-    // If you want EmployerPostings to implement JobAdapter.JobItemActionsListener directly,
-    // you can do that instead of having a separate interface here.
-    // For this example, I'll use an anonymous inner class for the listener.
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,29 +48,18 @@ public class EmployerPostings extends AppCompatActivity {
         jobAdapter = new JobAdapter(jobList, this, null, Role.EMPLOYER, new JobAdapter.JobItemActionsListener() {
             @Override
             public void onEditJobClicked(JobData job) {
-                if (job.getJobId() == null || job.getJobId().isEmpty()) {
+                if (job == null || job.getJobId().isEmpty()) {
                     Toast.makeText(EmployerPostings.this, "Cannot edit job: Job ID is missing.", Toast.LENGTH_SHORT).show();
-                    Log.e("EmployerPostings", "Attempted to edit job with null or empty ID: " + job.getTitle());
+                    Log.e(TAG, "Attempted to edit job with null or empty ID: " + job.getTitle());
                     return;
                 }
-                Log.d("EmployerPostings", "Edit job clicked: " + job.getTitle() + " (ID: " + job.getJobId() + ")");
+                Log.d(TAG, "Edit job clicked: " + job.getTitle() + " (ID: " + job.getJobId() + ")");
                 Intent editIntent = new Intent(EmployerPostings.this, EditJobActivity.class);
                 editIntent.putExtra("JOB_ID_EXTRA", job.getJobId());
                 // You might also want to pass job.getEmployerId() if EditJobActivity needs it for verification,
                 // though EditJobManager should ideally handle authorization based on the current Firebase user.
                 startActivityForResult(editIntent, EDIT_JOB_REQUEST_CODE);
             }
-
-            // If you add onDeleteJobClicked to the interface in JobAdapter:
-            /*
-            @Override
-            public void onDeleteJobClicked(JobData job) {
-                // Implement delete confirmation and logic here
-                // e.g., show AlertDialog, then call a method in EditJobManager to delete
-                Log.d("EmployerPostings", "Delete job clicked: " + job.getTitle());
-                // Example: new AlertDialog.Builder(EmployerPostings.this) ... show();
-            }
-            */
         });
         recyclerView.setAdapter(jobAdapter);
     }
@@ -119,7 +105,7 @@ public class EmployerPostings extends AppCompatActivity {
             public void onFailure(Exception e) {
                 // Optional: Hide loading indicator
                 Toast.makeText(EmployerPostings.this, "Failed to fetch jobs: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                Log.e("EmployerPostings", "Error fetching employer jobs", e);
+                Log.e(TAG, "Error fetching employer jobs", e);
             }
         });
     }
@@ -133,7 +119,7 @@ public class EmployerPostings extends AppCompatActivity {
                 Toast.makeText(this, "Job data potentially changed. Refreshing list...", Toast.LENGTH_SHORT).show();
                 fetchEmployerJobs(); // Refresh the list
             } else if (resultCode == Activity.RESULT_CANCELED) {
-                Log.d("EmployerPostings", "EditJobActivity was canceled.");
+                Log.d(TAG, "EditJobActivity was canceled.");
                 // No action needed, or specific logic if the user explicitly canceled.
             }
             // You could also handle other custom result codes from EditJobActivity if needed.

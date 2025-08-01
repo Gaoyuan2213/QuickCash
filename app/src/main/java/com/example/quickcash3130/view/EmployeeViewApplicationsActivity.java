@@ -56,7 +56,7 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
                     return;
                 }
 
-                fetchEmployeeJobs(user.getId());
+                fetchEmployeeJobs();
             }
 
             @Override
@@ -78,7 +78,7 @@ public class EmployeeViewApplicationsActivity extends AppCompatActivity {
         LocationPermissionManager.getInstance(this).removeListener(getLocationListener);
     }
 
-    private void fetchEmployeeJobs(String employeeId) {
+    private void fetchEmployeeJobs() {
         FirebaseManager.getInstance().findJobs(new FindJobsManager.Callback() {
             @Override
             public void resolve(List<JobData> jobs) {
