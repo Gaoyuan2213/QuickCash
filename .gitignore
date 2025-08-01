@@ -9,3 +9,7 @@
 .cxx
 local.properties
 .settings/*
+
+app/src/main/assets/key.json
+
+paypal.properties.secret
